@@ -10,3 +10,4 @@ public enum AnswerOption {
         return valueOf(text.trim().toUpperCase());
     }
 }
+

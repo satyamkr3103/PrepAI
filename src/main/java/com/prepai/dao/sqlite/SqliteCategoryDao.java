@@ -70,3 +70,4 @@ public class SqliteCategoryDao implements CategoryDao {
         }
     }
 }
+

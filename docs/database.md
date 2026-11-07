@@ -105,3 +105,4 @@ Key-value preferences for each user (such as active UI theme: `LIGHT` or `DARK`)
 2. `idx_quiz_attempts_user_submitted`: Supports user analytics, recent history filtering, and score progression graphs.
 3. `idx_attempt_answers_attempt_id`: Accelerates the quiz review screen and answer comparison lookups.
 4. `idx_attempt_answers_question_id`: Supports aggregate category accuracy and difficulty calibration queries.
+

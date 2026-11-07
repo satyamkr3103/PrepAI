@@ -66,3 +66,4 @@ CREATE INDEX IF NOT EXISTS idx_questions_category_difficulty ON questions(catego
 CREATE INDEX IF NOT EXISTS idx_quiz_attempts_user_submitted ON quiz_attempts(user_id, submitted_at);
 CREATE INDEX IF NOT EXISTS idx_attempt_answers_attempt_id ON attempt_answers(attempt_id);
 CREATE INDEX IF NOT EXISTS idx_attempt_answers_question_id ON attempt_answers(question_id);
+

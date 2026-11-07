@@ -168,3 +168,4 @@ public class SqliteAnalyticsDao implements AnalyticsDao {
         return quizAttemptDao.findPage(userId, null, null, AttemptSort.DATE, SortDirection.DESC, 1, limit);
     }
 }
+

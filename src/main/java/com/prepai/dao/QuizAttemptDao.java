@@ -28,3 +28,4 @@ public interface QuizAttemptDao {
 
     List<ReviewItem> findReviewItems(int attemptId) throws DatabaseException;
 }
+

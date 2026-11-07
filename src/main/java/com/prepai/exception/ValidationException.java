@@ -10,3 +10,4 @@ public class ValidationException extends PrepAIException {
         super(message, cause);
     }
 }
+

@@ -28,3 +28,4 @@ class SqlScriptRunnerTest {
         assertTrue(DatabaseManager.splitSqlStatements("   \n\t  ").isEmpty());
     }
 }
+

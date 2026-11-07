@@ -15,3 +15,4 @@ public interface UserDao {
 
     boolean emailExists(String email) throws DatabaseException;
 }
+

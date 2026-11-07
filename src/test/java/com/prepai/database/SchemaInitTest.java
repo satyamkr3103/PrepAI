@@ -26,3 +26,4 @@ class SchemaInitTest {
         assertEquals(firstCount, secondCount, "Second initialization must not duplicate records");
     }
 }
+

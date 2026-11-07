@@ -98,3 +98,4 @@ class DaoIntegrityTest {
         assertEquals("LIGHT", theme2.get());
     }
 }
+

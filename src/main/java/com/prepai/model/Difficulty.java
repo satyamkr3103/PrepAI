@@ -27,3 +27,4 @@ public enum Difficulty {
         throw new IllegalArgumentException("Unknown difficulty: " + text);
     }
 }
+

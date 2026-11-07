@@ -10,3 +10,4 @@ public class AuthenticationException extends PrepAIException {
         super(message, cause);
     }
 }
+

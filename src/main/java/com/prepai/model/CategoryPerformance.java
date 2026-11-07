@@ -13,3 +13,4 @@ public record CategoryPerformance(
         return (double) correct / answered * 100.0;
     }
 }
+

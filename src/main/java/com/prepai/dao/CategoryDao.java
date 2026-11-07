@@ -13,3 +13,4 @@ public interface CategoryDao {
 
     Map<Integer, Map<Difficulty, Integer>> questionCountsByCategoryAndDifficulty() throws DatabaseException;
 }
+

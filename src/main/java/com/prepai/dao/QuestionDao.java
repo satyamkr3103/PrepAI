@@ -14,3 +14,4 @@ public interface QuestionDao {
 
     int countAvailable(Set<Integer> categoryIds, Difficulty difficulty) throws DatabaseException;
 }
+

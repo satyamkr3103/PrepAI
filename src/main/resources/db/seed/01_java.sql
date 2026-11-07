@@ -32,3 +32,4 @@ INSERT INTO questions (category_id, difficulty, question_text, option_a, option_
 (1, 'HARD', 'Which modern garbage collector in the OpenJDK aims for ultra-low pause times (typically sub-millisecond) across terabyte-scale heaps?', 'ZGC (Z Garbage Collector)', 'Serial GC', 'Parallel GC', 'CMS (Concurrent Mark Sweep)', 'A', 'ZGC is a scalable, low-latency concurrent garbage collector designed to keep pause times well under one millisecond regardless of heap size.'),
 (1, 'HARD', 'In Java''s ForkJoinPool, what mechanism allows idle worker threads to take tasks from the deques of busy worker threads?', 'Round-robin task stealing', 'Work-stealing from the tail of another thread''s deque', 'Priority-inversion scheduling', 'Semaphore rendezvous transfer', 'B', 'The ForkJoinPool employs a work-stealing algorithm where idle workers steal tasks from the opposite end (tail) of busy workers'' double-ended queues.')
 ;
+

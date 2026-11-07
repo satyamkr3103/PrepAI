@@ -32,3 +32,4 @@ INSERT INTO questions (category_id, difficulty, question_text, option_a, option_
 (3, 'HARD', 'In a Fibonacci Heap, what is the amortized time complexity of the decrease-key operation?', 'O(1)', 'O(log N)', 'O(N)', 'O(log log N)', 'A', 'Fibonacci heaps achieve amortized O(1) decrease-key by cutting the modified node from its parent and cascading cuts, making them optimal for Dijkstra''s algorithm.'),
 (3, 'HARD', 'In a 1-indexed Fenwick Tree (Binary Indexed Tree), what bitwise arithmetic formula computes the parent/next index to update after updating index i?', 'i - 1', 'i + (i & -i)', 'i * 2', 'i | (i >> 1)', 'B', 'A Fenwick Tree propagates updates to responsible ancestor intervals by repeatedly adding the lowest set bit (least significant 1-bit), computed as i + (i & -i).')
 ;
+

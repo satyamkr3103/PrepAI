@@ -23,3 +23,4 @@ public interface AnalyticsDao {
 
     List<AttemptSummary> recentAttempts(int userId, int limit) throws DatabaseException;
 }
+

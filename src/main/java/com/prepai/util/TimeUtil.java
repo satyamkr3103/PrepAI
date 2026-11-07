@@ -38,3 +38,4 @@ public final class TimeUtil {
                 Instant.now().minus(days, ChronoUnit.DAYS).truncatedTo(ChronoUnit.SECONDS));
     }
 }
+

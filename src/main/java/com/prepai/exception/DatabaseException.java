@@ -10,3 +10,4 @@ public class DatabaseException extends PrepAIException {
         super(message, cause);
     }
 }
+
