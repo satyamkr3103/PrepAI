@@ -210,3 +210,4 @@ class QuizServiceTest {
         assertEquals(0.0, sub.attempt().getScorePercent(), 0.001);
     }
 }
+

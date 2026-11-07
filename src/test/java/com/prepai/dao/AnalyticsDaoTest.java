@@ -169,4 +169,33 @@ class AnalyticsDaoTest {
         int sumPerfAnswered = perfs.stream().mapToInt(CategoryPerformance::answered).sum();
         assertEquals(stats.questionsAnswered(), sumPerfAnswered);
     }
+
+    @Test
+    void testCategoryPerformanceStrictSortOrder() throws DatabaseException {
+        List<CategoryPerformance> perfs = analyticsDao.categoryPerformance(testUser.getId());
+        assertEquals(8, perfs.size());
+        for (int i = 0; i < perfs.size(); i++) {
+            assertEquals(i + 1, perfs.get(i).categoryId());
+        }
+    }
+
+    @Test
+    void testBestAttemptTieBreakSubmittedAtDesc() throws DatabaseException {
+        QuizAttempt tieAttempt = new QuizAttempt(
+                0, testUser.getId(), Difficulty.HARD, 3, 225, 150,
+                3, 0, 0, 100.0, false, "2026-11-08T09:00:00Z"
+        );
+        List<AttemptAnswer> ansTie = List.of(
+                new AttemptAnswer(0, 0, 1, 1, AnswerOption.A, true),
+                new AttemptAnswer(0, 0, 31, 2, AnswerOption.C, true),
+                new AttemptAnswer(0, 0, 61, 3, AnswerOption.A, true)
+        );
+        int tieId = quizAttemptDao.saveAttempt(tieAttempt, Set.of(1, 2, 3), ansTie);
+
+        List<AttemptSummary> top = quizAttemptDao.findPage(
+                testUser.getId(), null, null, AttemptSort.SCORE, SortDirection.DESC, 1, 10);
+
+        assertEquals(tieId, top.get(0).id());
+        assertEquals(attemptId3, top.get(1).id());
+    }
 }

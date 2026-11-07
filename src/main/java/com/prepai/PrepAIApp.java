@@ -32,16 +32,44 @@ public class PrepAIApp extends Application {
 
     @Override
     public void init() {
-        isSnapshotMode = getParameters().getRaw().contains("--snapshot")
-                || getParameters().getUnnamed().contains("--snapshot");
-        isDevMode = isSnapshotMode
-                || getParameters().getRaw().contains("--dev")
-                || getParameters().getUnnamed().contains("--dev");
+        java.util.List<String> tokens = new java.util.ArrayList<>();
+        for (String r : getParameters().getRaw()) {
+            for (String part : r.split("\\s+")) {
+                String clean = part.replace("'", "").replace("\"", "").trim();
+                if (!clean.isEmpty()) {
+                    tokens.add(clean);
+                }
+            }
+        }
+        for (String r : getParameters().getUnnamed()) {
+            for (String part : r.split("\\s+")) {
+                String clean = part.replace("'", "").replace("\"", "").trim();
+                if (!clean.isEmpty()) {
+                    tokens.add(clean);
+                }
+            }
+        }
+
+        isSnapshotMode = tokens.contains("--snapshot");
+        isDevMode = isSnapshotMode || tokens.contains("--dev");
         AppConfig.setDevMode(isDevMode);
         if (isDevMode) {
             LOGGER.info("=== PrepAI running in DEVELOPER MODE (--dev) ===");
             LOGGER.info("Shortcut: Ctrl+Shift+D -> Toggle Theme (Light / Dark)");
             LOGGER.info("Shortcut: Ctrl+Shift+S -> Toggle View (Sign In / AppShell)");
+
+            for (String token : tokens) {
+                if (token.startsWith("--seconds-per-question=")) {
+                    try {
+                        int sec = Integer.parseInt(token.substring("--seconds-per-question=".length()).trim());
+                        if (sec > 0) {
+                            AppConfig.setDevSecondsPerQuestion(sec);
+                            LOGGER.info("DEV: seconds per question = " + sec);
+                        }
+                    } catch (NumberFormatException ignored) {
+                    }
+                }
+            }
         }
 
         FontLoader.loadFonts();
@@ -53,8 +81,7 @@ public class PrepAIApp extends Application {
             int cCount = dbManager.getCategoryCount();
             LOGGER.info("Database ready: " + qCount + " questions in " + cCount + " categories");
 
-            boolean isSeedDemo = getParameters().getRaw().contains("--seed-demo")
-                    || getParameters().getUnnamed().contains("--seed-demo");
+            boolean isSeedDemo = tokens.contains("--seed-demo");
             if (isSeedDemo) {
                 com.prepai.database.DemoDataSeeder.seed(AppContext.getInstance());
             }

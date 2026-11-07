@@ -56,3 +56,4 @@ class QuizTimerTest {
         timer.cancel();
     }
 }
+

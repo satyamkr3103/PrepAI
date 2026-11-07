@@ -1,8 +1,11 @@
 package com.prepai.component;
 
 import javafx.geometry.Insets;
+import javafx.scene.Node;
 import javafx.scene.control.Label;
 import javafx.scene.layout.VBox;
+import javafx.scene.text.Text;
+import javafx.scene.text.TextFlow;
 
 import java.util.ArrayList;
 import java.util.List;
@@ -39,12 +42,49 @@ public class QuestionTextView extends VBox {
                 codeBox.getChildren().add(codeLabel);
                 getChildren().add(codeBox);
             } else {
-                Label proseLabel = new Label(seg.content());
-                proseLabel.getStyleClass().add("quiz-question-prose");
-                proseLabel.setWrapText(true);
-                getChildren().add(proseLabel);
+                getChildren().add(buildProseNode(seg.content()));
             }
         }
+    }
+
+    private Node buildProseNode(String prose) {
+        if (!prose.contains("`")) {
+            Label proseLabel = new Label(prose);
+            proseLabel.getStyleClass().add("quiz-question-prose");
+            proseLabel.setWrapText(true);
+            return proseLabel;
+        }
+
+        TextFlow flow = new TextFlow();
+        flow.getStyleClass().add("quiz-prose-flow");
+        int idx = 0;
+        while (idx < prose.length()) {
+            int backtick = prose.indexOf('`', idx);
+            if (backtick == -1) {
+                Text text = new Text(prose.substring(idx));
+                text.getStyleClass().add("quiz-prose-text");
+                flow.getChildren().add(text);
+                break;
+            }
+            if (backtick > idx) {
+                Text text = new Text(prose.substring(idx, backtick));
+                text.getStyleClass().add("quiz-prose-text");
+                flow.getChildren().add(text);
+            }
+            int nextBacktick = prose.indexOf('`', backtick + 1);
+            if (nextBacktick == -1) {
+                Text text = new Text(prose.substring(backtick));
+                text.getStyleClass().add("quiz-prose-text");
+                flow.getChildren().add(text);
+                break;
+            }
+            String inlineCode = prose.substring(backtick + 1, nextBacktick);
+            Text codeText = new Text(inlineCode);
+            codeText.getStyleClass().add("quiz-inline-code-text");
+            flow.getChildren().add(codeText);
+            idx = nextBacktick + 1;
+        }
+        return flow;
     }
 
     private record ParsedSegment(String content, boolean isCode) {
@@ -97,3 +137,4 @@ public class QuestionTextView extends VBox {
         return result;
     }
 }
+

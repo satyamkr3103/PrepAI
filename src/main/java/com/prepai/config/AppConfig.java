@@ -18,6 +18,7 @@ public final class AppConfig {
     public static final int PBKDF2_ITERATIONS = 600000;
 
     private static boolean devMode = false;
+    private static Integer devSecondsPerQuestion = null;
 
     public static boolean isDevMode() {
         return devMode;
@@ -27,18 +28,13 @@ public final class AppConfig {
         devMode = dev;
     }
 
+    public static void setDevSecondsPerQuestion(Integer seconds) {
+        devSecondsPerQuestion = seconds;
+    }
+
     public static int getSecondsPerQuestion() {
-        if (devMode) {
-            String prop = System.getProperty("prepai.dev.secondsPerQuestion");
-            if (prop != null) {
-                try {
-                    int val = Integer.parseInt(prop.trim());
-                    if (val > 0) {
-                        return val;
-                    }
-                } catch (NumberFormatException ignored) {
-                }
-            }
+        if (devMode && devSecondsPerQuestion != null && devSecondsPerQuestion > 0) {
+            return devSecondsPerQuestion;
         }
         return SECONDS_PER_QUESTION;
     }

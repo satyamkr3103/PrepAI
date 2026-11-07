@@ -2,13 +2,17 @@ package com.prepai.database;
 
 import com.prepai.config.AppContext;
 import com.prepai.exception.DatabaseException;
+import com.prepai.model.AnswerOption;
 import com.prepai.model.AttemptSort;
 import com.prepai.model.AttemptSummary;
+import com.prepai.model.CategoryPerformance;
 import com.prepai.model.McqQuestion;
+import com.prepai.model.OverallStats;
 import com.prepai.model.QuizAttempt;
 import com.prepai.model.ReviewItem;
 import com.prepai.model.SortDirection;
 import com.prepai.model.User;
+import com.prepai.util.TimeUtil;
 import org.junit.jupiter.api.Test;
 import org.junit.jupiter.api.io.TempDir;
 
@@ -87,5 +91,45 @@ public class DemoDataSeederTest {
         assertFalse(seededSecond);
 
         assertEquals(23, context.getQuizAttemptDao().countFiltered(demoUser.getId(), null, null));
+    }
+
+    @Test
+    public void testDemoDataConsistency(@TempDir Path tempDir) throws DatabaseException {
+        String dbPath = tempDir.resolve("demo_consistency.db").toString();
+        DatabaseManager dbManager = new DatabaseManager(dbPath);
+        dbManager.initialize();
+        AppContext context = new AppContext(dbManager);
+        DemoDataSeeder.seed(context);
+
+        User demoUser = context.getUserDao().findByEmail(DemoDataSeeder.DEMO_EMAIL).orElseThrow();
+        OverallStats stats = context.getAnalyticsDao().overallStats(demoUser.getId());
+
+        List<CategoryPerformance> catPerf = context.getAnalyticsDao().categoryPerformance(demoUser.getId());
+        int sumCatAnswered = 0;
+        for (CategoryPerformance cp : catPerf) {
+            sumCatAnswered += cp.answered();
+        }
+
+        String cutoff7Days = TimeUtil.cutoffDaysAgo(7);
+        int answered7Days = context.getAnalyticsDao().questionsAnsweredSince(demoUser.getId(), cutoff7Days);
+
+        int sumQuestionCount = 0;
+        int sumUnanswered = 0;
+        List<AttemptSummary> allAttempts = context.getQuizAttemptDao().findPage(demoUser.getId(), null, null, AttemptSort.DATE, SortDirection.DESC, 1, 100);
+        for (AttemptSummary s : allAttempts) {
+            QuizAttempt a = context.getQuizAttemptDao().findById(s.id()).orElseThrow();
+            sumQuestionCount += a.getQuestionCount();
+            sumUnanswered += a.getUnansweredCount();
+        }
+
+        System.out.println("DEMO STATS PRINT:");
+        System.out.println("sum(question_count) = " + sumQuestionCount);
+        System.out.println("answered = " + stats.questionsAnswered());
+        System.out.println("unanswered = " + sumUnanswered);
+        System.out.println("answered in the last 7 days = " + answered7Days);
+        System.out.println("sum(categoryPerformance.answered) = " + sumCatAnswered);
+
+        assertEquals(stats.questionsAnswered(), sumCatAnswered);
+        assertEquals(sumQuestionCount, stats.questionsAnswered() + sumUnanswered);
     }
 }

@@ -505,7 +505,6 @@
     -fx-background-color: -color-card-raised;
     -fx-text-fill: -color-text-primary;
     -fx-font-weight: bold;
-    -fx-effect: dropshadow(three-pass-box, rgba(0,0,0,0.06), 2, 0, 0, 1);
 }
 
 .pill-tag {
@@ -858,8 +857,24 @@
     -fx-line-spacing: 4px;
 }
 
+.quiz-prose-flow {
+    -fx-line-spacing: 4px;
+}
+
+.quiz-prose-text {
+    -fx-font-family: -font-serif;
+    -fx-font-size: 24px;
+    -fx-fill: -color-text-primary;
+}
+
+.quiz-inline-code-text {
+    -fx-font-family: -font-mono;
+    -fx-font-size: 18px;
+    -fx-fill: -color-text-primary;
+}
+
 .code-snippet-box {
-    -fx-background-color: -color-sidebar-bg;
+    -fx-background-color: -color-card-raised;
     -fx-border-color: -color-card-border;
     -fx-border-width: 1px;
     -fx-border-radius: 6px;
@@ -869,7 +884,7 @@
 .code-snippet-text {
     -fx-font-family: -font-mono;
     -fx-font-size: 13px;
-    -fx-text-fill: -color-sidebar-text;
+    -fx-text-fill: -color-text-primary;
     -fx-line-spacing: 2px;
 }
 
@@ -983,5 +998,4 @@
     -fx-border-radius: 8px;
     -fx-background-radius: 8px;
     -fx-padding: 28px 32px;
-    -fx-effect: dropshadow(gaussian, rgba(0, 0, 0, 0.15), 20, 0.2, 0, 8);
 }

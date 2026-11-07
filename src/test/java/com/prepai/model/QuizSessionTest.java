@@ -107,3 +107,4 @@ class QuizSessionTest {
         assertThrows(IndexOutOfBoundsException.class, () -> session.clear(0));
     }
 }
+

@@ -38,16 +38,27 @@ def load_all_questions():
 
 def run_java_snippets():
     results = []
-    
+    questions = load_all_questions()
+    java_questions = [q for q in questions if q["file"] == "01_java.sql"]
+
+    def extract_fence(text):
+        m = re.search(r"```(?:java)?\s*\n(.*?)\n```", text, re.DOTALL)
+        return m.group(1).strip() if m else None
+
+    q11_code = extract_fence(java_questions[10]["text"])
+    q15_code = extract_fence(java_questions[14]["text"])
+    q21_code = extract_fence(java_questions[20]["text"])
+    q25_code = extract_fence(java_questions[24]["text"])
+
     code_snippets = [
         {
-            "name": "Java Q11 (String concatenation precedence)",
-            "code": """public class Snippet11 { public static void main(String[] args) { System.out.println(10 + 20 + "PrepAI" + 10 + 20); } }""",
+            "name": "Java Q11 (From Seed Fenced Code)",
+            "code": f"public class Snippet11 {{ public static void main(String[] args) {{ {q11_code} }} }}",
             "expected_output": "30PrepAI1020"
         },
         {
-            "name": "Java Q15 (String reference equality)",
-            "code": """public class Snippet15 { public static void main(String[] args) { String s1 = new String("abc"); String s2 = new String("abc"); System.out.println(s1 == s2); } }""",
+            "name": "Java Q15 (From Seed Fenced Code)",
+            "code": f"public class Snippet15 {{ public static void main(String[] args) {{ {q15_code} }} }}",
             "expected_output": "false"
         },
         {
@@ -56,13 +67,13 @@ def run_java_snippets():
             "expected_output": "UnsupportedOperationException"
         },
         {
-            "name": "Java Q21 (IntegerCache -128..127)",
-            "code": """public class Snippet21 { public static void main(String[] args) { Integer a = 127, b = 127; Integer c = 128, d = 128; System.out.println((a == b) + " " + (c == d)); } }""",
+            "name": "Java Q21 (From Seed Fenced Code)",
+            "code": f"public class Snippet21 {{ public static void main(String[] args) {{ {q21_code} }} }}",
             "expected_output": "true false"
         },
         {
-            "name": "Java Q25 (Return in finally overrides try)",
-            "code": """public class Snippet25 { public static int test() { try { return 1; } finally { return 2; } } public static void main(String[] args) { System.out.println(test()); } }""",
+            "name": "Java Q25 (From Seed Fenced Code)",
+            "code": f"public class Snippet25 {{ public static int test() {{ {q25_code} }} public static void main(String[] args) {{ System.out.println(test()); }} }}",
             "expected_output": "2"
         }
     ]

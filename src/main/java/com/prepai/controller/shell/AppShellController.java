@@ -321,7 +321,7 @@ public class AppShellController extends BaseController {
 
         Node node = createPlaceholderNode(
                 "Mock Interview",
-                "AI-powered mock interview module is planned for a future release.",
+                "AI-powered mock interviews are planned for a future release.",
                 "Voice-enabled technical and HR interview simulation."
         );
         setContent(node);

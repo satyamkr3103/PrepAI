@@ -165,7 +165,7 @@ public class PracticeSetupController extends BaseController {
         if (item.isAttempted()) {
             HBox accRow = new HBox();
             accRow.setAlignment(Pos.CENTER_LEFT);
-            Label accTitle = new Label("ACCURACY");
+            Label accTitle = new Label("YOUR ACCURACY");
             accTitle.getStyleClass().addAll("label-mono-sm", "text-muted");
             Region accSpacer = new Region();
             HBox.setHgrow(accSpacer, Priority.ALWAYS);
@@ -501,3 +501,4 @@ public class PracticeSetupController extends BaseController {
         }
     }
 }
+

@@ -89,6 +89,6 @@ public class DisplayFormat {
     }
 
     public static String timeLimit(int questionCount) {
-        return formatMmSs(questionCount * AppConfig.SECONDS_PER_QUESTION);
+        return formatMmSs(questionCount * AppConfig.getSecondsPerQuestion());
     }
 }

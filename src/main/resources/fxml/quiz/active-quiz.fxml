@@ -102,7 +102,7 @@
                                                         <HBox alignment="CENTER_LEFT" spacing="8.0">
                                                             <children>
                                                                 <StackPane styleClass="legend-indicator-current" minWidth="14.0" minHeight="14.0" maxWidth="14.0" maxHeight="14.0"/>
-                                                                <Label text="Current active" styleClass="body-xs, text-muted"/>
+                                                                <Label text="Current" styleClass="body-xs, text-muted"/>
                                                             </children>
                                                         </HBox>
                                                         <HBox alignment="CENTER_LEFT" spacing="8.0">
@@ -139,3 +139,4 @@
         <ModalOverlay fx:id="modalOverlay"/>
     </children>
 </StackPane>
+

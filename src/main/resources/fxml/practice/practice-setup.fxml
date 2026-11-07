@@ -28,7 +28,7 @@
                         <VBox spacing="6.0">
                             <children>
                                 <Label text="Set up your quiz" styleClass="headline-lg"/>
-                                <Label text="Configure custom focus drills across technical placement modules. Timed and evaluated against standard interview cutoffs."
+                                <Label text="Pick your subjects, difficulty and number of questions."
                                        styleClass="body-md, text-muted"/>
                             </children>
                         </VBox>
@@ -209,3 +209,4 @@
         </VBox>
     </content>
 </ScrollPane>
+
