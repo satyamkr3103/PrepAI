@@ -1,0 +1,116 @@
+package com.prepai.config;
+
+import com.prepai.dao.AnalyticsDao;
+import com.prepai.dao.CategoryDao;
+import com.prepai.dao.QuestionDao;
+import com.prepai.dao.QuizAttemptDao;
+import com.prepai.dao.UserDao;
+import com.prepai.dao.UserPreferenceDao;
+import com.prepai.dao.sqlite.SqliteAnalyticsDao;
+import com.prepai.dao.sqlite.SqliteCategoryDao;
+import com.prepai.dao.sqlite.SqliteQuestionDao;
+import com.prepai.dao.sqlite.SqliteQuizAttemptDao;
+import com.prepai.dao.sqlite.SqliteUserDao;
+import com.prepai.dao.sqlite.SqliteUserPreferenceDao;
+import com.prepai.database.DatabaseManager;
+import com.prepai.service.AuthService;
+import com.prepai.service.SessionManager;
+import com.prepai.util.AppExecutor;
+import com.prepai.util.PasswordHasher;
+
+public class AppContext {
+
+    private static AppContext instance;
+
+    private final DatabaseManager databaseManager;
+    private final UserDao userDao;
+    private final CategoryDao categoryDao;
+    private final QuestionDao questionDao;
+    private final QuizAttemptDao quizAttemptDao;
+    private final AnalyticsDao analyticsDao;
+    private final UserPreferenceDao userPreferenceDao;
+    private final PasswordHasher passwordHasher;
+    private final AuthService authService;
+    private final SessionManager sessionManager;
+    private final AppExecutor appExecutor;
+
+    public AppContext() {
+        this(DatabaseManager.getInstance());
+    }
+
+    public AppContext(DatabaseManager databaseManager) {
+        this.databaseManager = databaseManager;
+        this.userDao = new SqliteUserDao(databaseManager);
+        this.categoryDao = new SqliteCategoryDao(databaseManager);
+        this.questionDao = new SqliteQuestionDao(databaseManager);
+        this.quizAttemptDao = new SqliteQuizAttemptDao(databaseManager);
+        this.analyticsDao = new SqliteAnalyticsDao(databaseManager, this.quizAttemptDao);
+        this.userPreferenceDao = new SqliteUserPreferenceDao(databaseManager);
+
+        this.passwordHasher = new PasswordHasher();
+        this.authService = new AuthService(this.userDao, this.passwordHasher);
+        this.sessionManager = new SessionManager();
+        this.appExecutor = new AppExecutor();
+    }
+
+    public static synchronized AppContext getInstance() {
+        if (instance == null) {
+            instance = new AppContext();
+        }
+        return instance;
+    }
+
+    public static synchronized void setInstance(AppContext context) {
+        instance = context;
+    }
+
+    public DatabaseManager getDatabaseManager() {
+        return databaseManager;
+    }
+
+    public UserDao getUserDao() {
+        return userDao;
+    }
+
+    public CategoryDao getCategoryDao() {
+        return categoryDao;
+    }
+
+    public QuestionDao getQuestionDao() {
+        return questionDao;
+    }
+
+    public QuizAttemptDao getQuizAttemptDao() {
+        return quizAttemptDao;
+    }
+
+    public AnalyticsDao getAnalyticsDao() {
+        return analyticsDao;
+    }
+
+    public UserPreferenceDao getUserPreferenceDao() {
+        return userPreferenceDao;
+    }
+
+    public PasswordHasher getPasswordHasher() {
+        return passwordHasher;
+    }
+
+    public AuthService getAuthService() {
+        return authService;
+    }
+
+    public SessionManager getSessionManager() {
+        return sessionManager;
+    }
+
+    public AppExecutor getAppExecutor() {
+        return appExecutor;
+    }
+
+    public void shutdown() {
+        if (appExecutor != null) {
+            appExecutor.shutdown();
+        }
+    }
+}

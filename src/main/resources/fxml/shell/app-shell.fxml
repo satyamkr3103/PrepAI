@@ -52,6 +52,9 @@
             </VBox>
 
             <HBox alignment="CENTER_LEFT" spacing="12.0" styleClass="sidebar-user-block">
+                <StackPane styleClass="avatar-circle">
+                    <Label fx:id="userInitialsLabel" text="AK" styleClass="avatar-text"/>
+                </StackPane>
                 <VBox spacing="2.0" HBox.hgrow="ALWAYS">
                     <Label fx:id="userNameLabel" text="" styleClass="sidebar-user-name"/>
                     <Label fx:id="userEmailLabel" text="" styleClass="sidebar-user-email"/>
@@ -69,8 +72,8 @@
             </padding>
             <VBox spacing="24.0" maxWidth="1100.0" alignment="TOP_LEFT">
                 <VBox spacing="4.0">
-                    <Label text="Good evening." styleClass="headline-lg"/>
-                    <Label text="PrepAI Desktop Application Shell Preview (Phase 1)" styleClass="body-sm"/>
+                    <Label fx:id="greetingLabel" text="Good evening." styleClass="headline-lg"/>
+                    <Label text="AI-Powered Technical Assessment &amp; Placement Practice" styleClass="body-sm"/>
                 </VBox>
 
                 <HBox fx:id="statsCardsContainer" spacing="16.0">

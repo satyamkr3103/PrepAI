@@ -12,6 +12,7 @@ public final class AppConfig {
     public static final double MIN_WINDOW_HEIGHT = 800.0;
 
     public static final int SECONDS_PER_QUESTION = 75;
+    public static final int PBKDF2_ITERATIONS = 600000;
 
     private static boolean devMode = false;
 

@@ -1,6 +1,7 @@
 package com.prepai;
 
 import com.prepai.config.AppConfig;
+import com.prepai.config.AppContext;
 import com.prepai.database.DatabaseManager;
 import com.prepai.exception.DatabaseException;
 import com.prepai.util.FontLoader;
@@ -110,6 +111,11 @@ public class PrepAIApp extends Application {
                 event.consume();
             }
         });
+    }
+
+    @Override
+    public void stop() {
+        AppContext.getInstance().shutdown();
     }
 
     public static void main(String[] args) {

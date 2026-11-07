@@ -1,10 +1,9 @@
 # PrepAI Development Stubs Register
 
-This document registers temporary developer preview stubs introduced for Phase 1 visual verification. All stubs are strictly gated behind the `--dev` CLI flag and will be removed in subsequent implementation phases.
+This document registers temporary developer preview stubs. As features are implemented end-to-end, stubs are replaced with verified production components.
 
-| File | Component / Stub | Description | Planned Removal Phase |
+| File | Component / Stub | Description | Status |
 |---|---|---|---|
-| `com.prepai.controller.auth.SignInController` | Dev Sign In Bypass | When launched with `--dev`, clicking `Sign in →` skips authentication validation and navigates directly to `AppShell`. In standard launches, an informative Phase 3 activation prompt is displayed instead. | Phase 3 (Authentication & Session Management) |
-| `com.prepai.controller.shell.AppShellController` | Mock Sidebar User Identity | Under `--dev`, populates the sidebar footer block with stub student profile ("Ananya Kumar", `ananya@university.edu`). In standard mode, labels remain blank until populated by an authenticated user session. | Phase 3 (Authentication & Session Management) |
-| `src/main/resources/fxml/shell/app-shell.fxml` | Preview Metric Cards | Displays static preview metrics ("412 questions", "23 quizzes", "72% avg", "94% best") and developer shortcut hints within the content area. Visible only in `--dev` mode. | Phase 4 (Dashboard & Navigation Routing) |
-
+| `com.prepai.controller.auth.SignInController` | Dev Sign In Bypass | When launched with `--dev`, clicking `Sign in →` previously bypassed auth. Removed in Phase 3; sign in now performs real asynchronous database authentication and session creation. | REMOVED in Phase 3 |
+| `com.prepai.controller.shell.AppShellController` | Mock Sidebar User Identity | Sidebar previously defaulted to hardcoded profile ("Ananya Kumar"). Removed in Phase 3; user block now dynamically binds to `SessionManager.getCurrentUser()` with initials avatar and personalized greeting. | REMOVED in Phase 3 |
+| `src/main/resources/fxml/shell/app-shell.fxml` | Preview Metric Cards | Displays static preview metrics ("412 questions", "23 quizzes", "72% avg", "94% best") and developer shortcut hints within the content area. Visible only in `--dev` mode. | Scheduled for Phase 4 (Dashboard & Navigation Routing) |

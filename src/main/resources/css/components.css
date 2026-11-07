@@ -416,3 +416,39 @@
     -fx-background-radius: 4px;
     -fx-padding: 32px;
 }
+
+.input-error-msg {
+    -fx-font-family: -font-sans;
+    -fx-font-size: 12px;
+    -fx-text-fill: -color-vermilion;
+}
+
+.checklist-item {
+    -fx-font-family: -font-sans;
+    -fx-font-size: 12px;
+}
+
+.checklist-item-valid {
+    -fx-text-fill: -color-lime;
+}
+
+.checklist-item-invalid {
+    -fx-text-fill: -color-text-muted;
+}
+
+.avatar-circle {
+    -fx-background-color: -color-vermilion;
+    -fx-background-radius: 18px;
+    -fx-min-width: 36px;
+    -fx-min-height: 36px;
+    -fx-max-width: 36px;
+    -fx-max-height: 36px;
+    -fx-alignment: center;
+}
+
+.avatar-text {
+    -fx-font-family: -font-sans-medium;
+    -fx-font-size: 13px;
+    -fx-font-weight: bold;
+    -fx-text-fill: white;
+}

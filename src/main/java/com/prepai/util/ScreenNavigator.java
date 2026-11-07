@@ -1,5 +1,7 @@
 package com.prepai.util;
 
+import com.prepai.config.AppConfig;
+import com.prepai.config.AppContext;
 import com.prepai.controller.BaseController;
 import com.prepai.controller.shell.AppShellController;
 import javafx.fxml.FXMLLoader;
@@ -15,25 +17,38 @@ public class ScreenNavigator {
     private static final Logger LOGGER = Logger.getLogger(ScreenNavigator.class.getName());
 
     public enum Screen {
-        SIGN_IN("/fxml/auth/sign-in.fxml"),
-        APP_SHELL("/fxml/shell/app-shell.fxml");
+        SIGN_IN("/fxml/auth/sign-in.fxml", false),
+        CREATE_ACCOUNT("/fxml/auth/create-account.fxml", false),
+        APP_SHELL("/fxml/shell/app-shell.fxml", true);
 
         private final String fxmlPath;
+        private final boolean authRequired;
 
-        Screen(String fxmlPath) {
+        Screen(String fxmlPath, boolean authRequired) {
             this.fxmlPath = fxmlPath;
+            this.authRequired = authRequired;
         }
 
         public String getFxmlPath() {
             return fxmlPath;
         }
+
+        public boolean isAuthRequired() {
+            return authRequired;
+        }
     }
 
     private final Scene mainScene;
+    private final AppContext appContext;
     private AppShellController appShellController;
 
     public ScreenNavigator(Scene mainScene) {
+        this(mainScene, AppContext.getInstance());
+    }
+
+    public ScreenNavigator(Scene mainScene, AppContext appContext) {
         this.mainScene = mainScene;
+        this.appContext = appContext;
     }
 
     public void setAppShellController(AppShellController appShellController) {
@@ -41,6 +56,12 @@ public class ScreenNavigator {
     }
 
     public void showFullScreen(Screen screen) {
+        if (!isAuthorized(screen)) {
+            LOGGER.warning("Access denied to " + screen + ": authentication required. Redirecting to SIGN_IN.");
+            showFullScreen(Screen.SIGN_IN);
+            return;
+        }
+
         try {
             FXMLLoader loader = new FXMLLoader(getClass().getResource(screen.getFxmlPath()));
             Parent root = loader.load();
@@ -48,6 +69,7 @@ public class ScreenNavigator {
             Object controller = loader.getController();
             if (controller instanceof BaseController baseController) {
                 baseController.setNavigator(this);
+                baseController.setAppContext(appContext);
                 baseController.onInit();
             }
 
@@ -60,12 +82,19 @@ public class ScreenNavigator {
     }
 
     public void showAppShell() {
+        if (!isAuthorized(Screen.APP_SHELL)) {
+            LOGGER.warning("Access denied to AppShell: authentication required. Redirecting to SIGN_IN.");
+            showFullScreen(Screen.SIGN_IN);
+            return;
+        }
+
         try {
             FXMLLoader loader = new FXMLLoader(getClass().getResource(Screen.APP_SHELL.getFxmlPath()));
             Parent root = loader.load();
 
             AppShellController shell = loader.getController();
             shell.setNavigator(this);
+            shell.setAppContext(appContext);
             shell.onInit();
             this.appShellController = shell;
 
@@ -75,6 +104,24 @@ public class ScreenNavigator {
         } catch (IOException e) {
             LOGGER.log(Level.SEVERE, "Failed to load AppShell", e);
         }
+    }
+
+    public boolean isAuthorized(Screen screen) {
+        if (!screen.isAuthRequired()) {
+            return true;
+        }
+        if (appContext != null && appContext.getSessionManager() != null && appContext.getSessionManager().isLoggedIn()) {
+            return true;
+        }
+        return AppConfig.isDevMode();
+    }
+
+    public Scene getMainScene() {
+        return mainScene;
+    }
+
+    public AppContext getAppContext() {
+        return appContext;
     }
 
     public AppShellController getAppShellController() {

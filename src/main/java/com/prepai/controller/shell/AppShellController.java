@@ -1,8 +1,11 @@
 package com.prepai.controller.shell;
 
 import com.prepai.config.AppConfig;
+import com.prepai.config.AppContext;
 import com.prepai.controller.BaseController;
+import com.prepai.model.User;
 import com.prepai.util.Icons;
+import com.prepai.util.ScreenNavigator;
 import javafx.fxml.FXML;
 import javafx.scene.Node;
 import javafx.scene.control.Button;
@@ -12,6 +15,7 @@ import javafx.scene.layout.StackPane;
 import javafx.scene.layout.VBox;
 import javafx.scene.shape.SVGPath;
 
+import java.time.LocalTime;
 import java.util.logging.Logger;
 
 public class AppShellController extends BaseController {
@@ -28,10 +32,12 @@ public class AppShellController extends BaseController {
     @FXML private Button navMock;
     @FXML private Button navSettings;
 
+    @FXML private Label userInitialsLabel;
     @FXML private Label userNameLabel;
     @FXML private Label userEmailLabel;
     @FXML private Button logoutButton;
 
+    @FXML private Label greetingLabel;
     @FXML private HBox statsCardsContainer;
     @FXML private VBox devNoticeBox;
 
@@ -50,8 +56,10 @@ public class AppShellController extends BaseController {
         setIcon(navMock, Icons.IconType.MOCK_INTERVIEW);
         setIcon(navSettings, Icons.IconType.SETTINGS);
 
-        SVGPath logoutIcon = Icons.create(Icons.IconType.LOGOUT, 16, "-color-sidebar-muted");
-        logoutButton.setGraphic(logoutIcon);
+        if (logoutButton != null) {
+            SVGPath logoutIcon = Icons.create(Icons.IconType.LOGOUT, 16, "-color-sidebar-muted");
+            logoutButton.setGraphic(logoutIcon);
+        }
     }
 
     private void setIcon(Button button, Icons.IconType iconType) {
@@ -62,12 +70,36 @@ public class AppShellController extends BaseController {
     }
 
     private void setupUserBlock() {
-        if (AppConfig.isDevMode()) {
+        AppContext context = appContext != null ? appContext : AppContext.getInstance();
+        User currentUser = context != null && context.getSessionManager() != null
+                ? context.getSessionManager().getCurrentUser()
+                : null;
+
+        if (currentUser != null) {
+            if (userNameLabel != null) {
+                userNameLabel.setText(currentUser.getFullName());
+            }
+            if (userEmailLabel != null) {
+                userEmailLabel.setText(currentUser.getEmail());
+            }
+            if (userInitialsLabel != null) {
+                userInitialsLabel.setText(currentUser.getInitials());
+            }
+            if (greetingLabel != null) {
+                greetingLabel.setText(computeGreeting(currentUser.getFirstName()));
+            }
+        } else if (AppConfig.isDevMode()) {
             if (userNameLabel != null) {
                 userNameLabel.setText("Ananya Kumar");
             }
             if (userEmailLabel != null) {
                 userEmailLabel.setText("ananya@university.edu");
+            }
+            if (userInitialsLabel != null) {
+                userInitialsLabel.setText("AK");
+            }
+            if (greetingLabel != null) {
+                greetingLabel.setText(computeGreeting("Ananya"));
             }
         } else {
             if (userNameLabel != null) {
@@ -76,7 +108,30 @@ public class AppShellController extends BaseController {
             if (userEmailLabel != null) {
                 userEmailLabel.setText("");
             }
+            if (userInitialsLabel != null) {
+                userInitialsLabel.setText("--");
+            }
+            if (greetingLabel != null) {
+                greetingLabel.setText(computeGreeting(""));
+            }
         }
+    }
+
+    private String computeGreeting(String firstName) {
+        int hour = LocalTime.now().getHour();
+        String salutation;
+        if (hour < 12) {
+            salutation = "Good morning";
+        } else if (hour < 17) {
+            salutation = "Good afternoon";
+        } else {
+            salutation = "Good evening";
+        }
+
+        if (firstName != null && !firstName.trim().isEmpty()) {
+            return salutation + ", " + firstName.trim() + ".";
+        }
+        return salutation + ".";
     }
 
     private void setupDevContent() {
@@ -124,8 +179,12 @@ public class AppShellController extends BaseController {
 
     @FXML
     private void onLogoutClick() {
+        AppContext context = appContext != null ? appContext : AppContext.getInstance();
+        if (context != null && context.getSessionManager() != null) {
+            context.getSessionManager().clear();
+        }
         if (navigator != null) {
-            navigator.showFullScreen(com.prepai.util.ScreenNavigator.Screen.SIGN_IN);
+            navigator.showFullScreen(ScreenNavigator.Screen.SIGN_IN);
         }
     }
 
