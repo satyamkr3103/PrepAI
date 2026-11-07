@@ -304,14 +304,20 @@ public class AppShellController extends BaseController {
     }
 
     private void setActiveNav(Button activeButton) {
-        Button[] buttons = new Button[]{navDashboard, navPractice, navHistory, navAnalytics, navMock, navSettings};
-        for (Button btn : buttons) {
-            if (btn != null) {
-                btn.getStyleClass().remove("sidebar-nav-item-active");
-            }
-        }
+        clearNavActive(navDashboard);
+        clearNavActive(navPractice);
+        clearNavActive(navHistory);
+        clearNavActive(navAnalytics);
+        clearNavActive(navMock);
+        clearNavActive(navSettings);
         if (activeButton != null) {
             activeButton.getStyleClass().add("sidebar-nav-item-active");
+        }
+    }
+
+    private void clearNavActive(Button button) {
+        if (button != null) {
+            button.getStyleClass().remove("sidebar-nav-item-active");
         }
     }
 

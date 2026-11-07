@@ -12,3 +12,4 @@ public record QuizSetup(
         categoryIds = categoryIds != null ? Collections.unmodifiableSet(categoryIds) : Collections.emptySet();
     }
 }
+

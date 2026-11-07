@@ -39,3 +39,4 @@ public class NavigationState {
         this.targetSection = null;
     }
 }
+

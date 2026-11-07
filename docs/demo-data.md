@@ -31,3 +31,4 @@ Enables demo seeding alongside developer shortcuts (Ctrl+Shift+D for theme switc
 - **Auto-Submission**: Exactly 2 attempts (attempts #5 and #16) simulate time expiration auto-submission.
 - **Recency**: The most recent attempt is stamped 3 hours prior to current execution, ensuring the dashboard "Today" date formatting is verified.
 - **Idempotency**: Running `--seed-demo` multiple times detects existing records and safely logs `"Demo data already present"` without duplicates.
+
