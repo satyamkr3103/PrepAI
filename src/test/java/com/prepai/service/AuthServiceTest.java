@@ -7,6 +7,7 @@ import com.prepai.exception.AuthenticationException;
 import com.prepai.exception.DatabaseException;
 import com.prepai.exception.ValidationException;
 import com.prepai.model.User;
+import com.prepai.util.Messages;
 import com.prepai.util.PasswordHasher;
 import org.junit.jupiter.api.BeforeEach;
 import org.junit.jupiter.api.Test;
@@ -78,7 +79,7 @@ class AuthServiceTest {
         );
 
         assertEquals("email", ex.getField());
-        assertEquals("An account with this email already exists.", ex.getMessage());
+        assertEquals(Messages.EMAIL_EXISTS, ex.getMessage());
     }
 
     @Test
@@ -93,7 +94,7 @@ class AuthServiceTest {
         );
 
         assertEquals("confirm", ex.getField());
-        assertEquals("Passwords do not match.", ex.getMessage());
+        assertEquals(Messages.PASSWORDS_DONT_MATCH, ex.getMessage());
     }
 
     @Test

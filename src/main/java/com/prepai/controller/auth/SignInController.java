@@ -5,6 +5,7 @@ import com.prepai.controller.BaseController;
 import com.prepai.exception.AuthenticationException;
 import com.prepai.exception.ValidationException;
 import com.prepai.model.User;
+import com.prepai.util.Messages;
 import com.prepai.util.ScreenNavigator;
 import com.prepai.util.ThemeManager;
 import com.prepai.util.Validator;
@@ -119,16 +120,8 @@ public class SignInController extends BaseController {
         String email = emailField != null ? emailField.getText() : "";
         String password = getActivePasswordText();
 
-        if (email == null || email.trim().isEmpty()) {
-            showEmailError("Email address is required.");
-            if (emailField != null) {
-                emailField.requestFocus();
-            }
-            return;
-        }
-
-        if (!Validator.isValidEmail(email)) {
-            showEmailError("Enter a valid email address (e.g. student@university.edu).");
+        if (email == null || email.trim().isEmpty() || !Validator.isValidEmail(email)) {
+            showEmailError(Messages.EMAIL_INVALID);
             if (emailField != null) {
                 emailField.requestFocus();
             }
@@ -136,7 +129,7 @@ public class SignInController extends BaseController {
         }
 
         if (password == null || password.isEmpty()) {
-            showAuthMessage("Password cannot be empty.");
+            showAuthMessage(Messages.PASSWORD_BLANK);
             if (isPasswordVisible && plainPasswordField != null) {
                 plainPasswordField.requestFocus();
             } else if (passwordField != null) {
@@ -195,7 +188,7 @@ public class SignInController extends BaseController {
                 showAuthMessage(authEx.getMessage());
             } else {
                 LOGGER.log(Level.SEVERE, "Unexpected error during login", ex);
-                showAuthMessage("Unable to sign in. Please verify your connection.");
+                showAuthMessage(Messages.GENERIC_ERROR);
             }
         });
 
@@ -222,7 +215,7 @@ public class SignInController extends BaseController {
         }
         String text = emailField.getText();
         if (text != null && !text.trim().isEmpty() && !Validator.isValidEmail(text)) {
-            showEmailError("Enter a valid email address (e.g. student@university.edu).");
+            showEmailError(Messages.EMAIL_INVALID);
         } else {
             clearEmailError();
         }

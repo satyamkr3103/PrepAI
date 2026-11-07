@@ -31,7 +31,7 @@
                 <VBox fx:id="errorPane" alignment="CENTER" spacing="16.0" visible="false" managed="false" minHeight="500.0">
                     <children>
                         <Label text="Could not load dashboard data." styleClass="headline-sm"/>
-                        <Label text="Please check your connection and try again." styleClass="body-sm, text-muted"/>
+                        <Label text="Something went wrong while reading your data. Please try again." styleClass="body-sm, text-muted"/>
                         <Button text="Try again" styleClass="btn-secondary" onAction="#onRetryClick"/>
                     </children>
                 </VBox>

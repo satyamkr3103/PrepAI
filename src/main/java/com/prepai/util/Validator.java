@@ -22,11 +22,8 @@ public final class Validator {
     }
 
     public static void validateFullName(String fullName) throws ValidationException {
-        if (fullName == null || fullName.trim().isEmpty()) {
-            throw new ValidationException("name", "Full name is required.");
-        }
-        if (fullName.trim().length() > MAX_NAME_LENGTH) {
-            throw new ValidationException("name", "Full name cannot exceed " + MAX_NAME_LENGTH + " characters.");
+        if (!isValidFullName(fullName)) {
+            throw new ValidationException("name", Messages.NAME_REQUIRED);
         }
     }
 
@@ -42,43 +39,23 @@ public final class Validator {
     }
 
     public static void validateEmail(String email) throws ValidationException {
-        if (email == null || email.trim().isEmpty()) {
-            throw new ValidationException("email", "Email address is required.");
-        }
-        String trimmed = email.trim();
-        if (trimmed.length() > MAX_EMAIL_LENGTH) {
-            throw new ValidationException("email", "Email cannot exceed " + MAX_EMAIL_LENGTH + " characters.");
-        }
-        if (!EMAIL_PATTERN.matcher(trimmed).matches()) {
-            throw new ValidationException("email", "Enter a valid email address (e.g. student@university.edu).");
+        if (!isValidEmail(email)) {
+            throw new ValidationException("email", Messages.EMAIL_INVALID);
         }
     }
 
     public static void validatePassword(String password) throws ValidationException {
-        if (password == null || password.isEmpty()) {
-            throw new ValidationException("password", "Password is required.");
-        }
-        if (!PasswordRules.hasMinLength(password)) {
-            throw new ValidationException("password", "Password must be at least " + PasswordRules.MIN_LENGTH + " characters.");
-        }
-        if (!PasswordRules.hasDigit(password)) {
-            throw new ValidationException("password", "Password must contain at least one digit.");
-        }
-        if (!PasswordRules.hasUppercase(password)) {
-            throw new ValidationException("password", "Password must contain at least one uppercase letter.");
+        if (password == null || !PasswordRules.isValid(password)) {
+            throw new ValidationException("password", Messages.PASSWORD_INVALID);
         }
     }
 
     public static void validatePasswordConfirmation(String password, String confirmPassword) throws ValidationException {
-        if (confirmPassword == null || confirmPassword.isEmpty()) {
-            throw new ValidationException("confirm", "Please confirm your password.");
-        }
-        if (!confirmPassword.equals(password)) {
-            throw new ValidationException("confirm", "Passwords do not match.");
+        if (confirmPassword == null || !confirmPassword.equals(password)) {
+            throw new ValidationException("confirm", Messages.PASSWORDS_DONT_MATCH);
         }
     }
 
     private Validator() {
     }
 }
-

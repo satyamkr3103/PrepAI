@@ -193,6 +193,52 @@ public class DashboardServiceTest {
         assertEquals("NEEDS WORK", row2.tag());
     }
 
+    @Test
+    public void testSequenceNumberingWithTwentyThreeAttempts() throws DatabaseException {
+        User user = userDao.insert("TwentyThree User", "twentythree@example.com", "hash", TimeUtil.nowUtc());
+        Instant baseTime = Instant.parse("2026-08-01T10:00:00Z");
+
+        for (int i = 1; i <= 23; i++) {
+            String ts = baseTime.plus(i, ChronoUnit.DAYS).toString();
+            saveAttempt(user.getId(), 10, 60.0 + (i % 30), Difficulty.MEDIUM, ts, Set.of(1), 6);
+        }
+
+        DashboardService.DashboardData data = dashboardService.loadDashboard(user.getId());
+        assertEquals(23, data.overallStats().attemptsCount());
+        assertEquals(10, data.scoreHistory().size());
+        for (int i = 0; i < 10; i++) {
+            assertEquals(14 + i, data.scoreHistory().get(i).sequenceNumber());
+        }
+    }
+
+    @Test
+    public void testSubjectMapUnattemptedSortOrder() throws DatabaseException {
+        User user = userDao.insert("SortOrder User", "sortorder@example.com", "hash", TimeUtil.nowUtc());
+        DashboardService.DashboardData data = dashboardService.loadDashboard(user.getId());
+
+        assertEquals(8, data.subjectMap().size());
+        List<String> expectedNames = List.of(
+                "Java", "OOP", "DSA", "Algorithms", "DBMS",
+                "Operating Systems", "Computer Networks", "Aptitude"
+        );
+        for (int i = 0; i < 8; i++) {
+            assertEquals(expectedNames.get(i), data.subjectMap().get(i).performance().name());
+        }
+    }
+
+    @Test
+    public void testBestAttemptTieBreakBySubmittedAtDesc() throws DatabaseException {
+        User user = userDao.insert("TieBreak User", "tiebreak@example.com", "hash", TimeUtil.nowUtc());
+        saveAttempt(user.getId(), 10, 100.0, Difficulty.HARD, "2026-09-01T10:00:00Z", Set.of(1), 10);
+        saveAttempt(user.getId(), 10, 100.0, Difficulty.HARD, "2026-09-08T10:00:00Z", Set.of(5), 10);
+        saveAttempt(user.getId(), 10, 90.0, Difficulty.HARD, "2026-09-09T10:00:00Z", Set.of(2), 9);
+
+        DashboardService.DashboardData data = dashboardService.loadDashboard(user.getId());
+        assertNotNull(data.bestAttempt());
+        assertEquals("2026-09-08T10:00:00Z", data.bestAttempt().submittedAt());
+        assertEquals(100.0, data.bestAttempt().scorePercent(), 0.0001);
+    }
+
     private void saveAttempt(int userId, int questionCount, double scorePercent, Difficulty difficulty,
                              String submittedAt, Set<Integer> categoryIds, int correctCount) throws DatabaseException {
         int timeLimit = questionCount * 75;

@@ -13,4 +13,5 @@ This document registers temporary developer preview stubs and tooling. As featur
 | `PrepAIApp` Developer Shortcuts (`Ctrl+Shift+D`, `Ctrl+Shift+S`) | Keyboard shortcuts for rapid view and theme toggling during pair-programming. | Dev tool; scheduled for removal in Phase 8 |
 | `src/main/resources/fxml/shell/app-shell.fxml` (Preview Metric Cards) | Displays static preview metrics ("412 questions", "23 quizzes", "72% avg", "94% best") and developer shortcut hints. | REMOVED in Phase 4 |
 | `com.prepai.controller.auth.SignInController` (Dev Sign In Bypass) | Dev bypass skipping authentication validation. | REMOVED in Phase 3 |
+| `com.prepai.controller.shell.AppShellController` (Dev Fallback User Identity) | Fallback profile ("Ananya Kumar", `demo@example.com`, `AK`) for sidebar footer when opened without authentication strictly under `--dev` or `--snapshot`. Completely inaccessible in production builds without `--dev`. | Dev tool; scheduled for removal in Phase 8 |
 | `com.prepai.controller.shell.AppShellController` (Mock Sidebar User Identity) | Hardcoded profile ("Ananya Kumar") in sidebar footer. | REMOVED in Phase 3 |

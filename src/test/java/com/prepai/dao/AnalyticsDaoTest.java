@@ -161,4 +161,12 @@ class AnalyticsDaoTest {
         assertEquals(attemptId1, byScoreDesc.get(1).id());
         assertEquals(attemptId2, byScoreDesc.get(2).id());
     }
+
+    @Test
+    void testConsistencySumCategoryPerformanceEqualsOverallAnswered() throws DatabaseException {
+        OverallStats stats = analyticsDao.overallStats(testUser.getId());
+        List<CategoryPerformance> perfs = analyticsDao.categoryPerformance(testUser.getId());
+        int sumPerfAnswered = perfs.stream().mapToInt(CategoryPerformance::answered).sum();
+        assertEquals(stats.questionsAnswered(), sumPerfAnswered);
+    }
 }

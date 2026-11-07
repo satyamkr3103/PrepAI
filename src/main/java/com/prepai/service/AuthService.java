@@ -5,6 +5,7 @@ import com.prepai.exception.AuthenticationException;
 import com.prepai.exception.DatabaseException;
 import com.prepai.exception.ValidationException;
 import com.prepai.model.User;
+import com.prepai.util.Messages;
 import com.prepai.util.PasswordHasher;
 import com.prepai.util.TimeUtil;
 import com.prepai.util.Validator;
@@ -37,7 +38,7 @@ public class AuthService {
         String trimmedEmail = email.trim();
 
         if (userDao.emailExists(trimmedEmail)) {
-            throw new ValidationException("email", "An account with this email already exists.");
+            throw new ValidationException("email", Messages.EMAIL_EXISTS);
         }
 
         String passwordHash = passwordHasher.hash(password);
@@ -49,24 +50,24 @@ public class AuthService {
 
     public User login(String email, String password)
             throws ValidationException, AuthenticationException, DatabaseException {
-        if (email == null || email.trim().isEmpty()) {
-            throw new ValidationException("email", "Email cannot be empty.");
+        if (email == null || !Validator.isValidEmail(email)) {
+            throw new ValidationException("email", Messages.EMAIL_INVALID);
         }
         if (password == null || password.isEmpty()) {
-            throw new ValidationException("password", "Password cannot be empty.");
+            throw new ValidationException("password", Messages.PASSWORD_BLANK);
         }
 
         String trimmedEmail = email.trim();
         Optional<User> optionalUser = userDao.findByEmail(trimmedEmail);
 
         if (optionalUser.isEmpty()) {
-            throw new AuthenticationException("Incorrect email or password.");
+            throw new AuthenticationException(Messages.LOGIN_FAILED);
         }
 
         User user = optionalUser.get();
         boolean valid = passwordHasher.verify(password, user.getPasswordHash());
         if (!valid) {
-            throw new AuthenticationException("Incorrect email or password.");
+            throw new AuthenticationException(Messages.LOGIN_FAILED);
         }
 
         return user.withoutPasswordHash();

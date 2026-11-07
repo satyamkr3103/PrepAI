@@ -728,11 +728,9 @@ public class DashboardController extends BaseController {
         if (categories == null || categories.isEmpty()) {
             return "—";
         }
-        List<String> sorted = new ArrayList<>(categories);
-        sorted.sort(String.CASE_INSENSITIVE_ORDER);
-        if (sorted.size() <= 2) {
-            return String.join(", ", sorted);
+        if (categories.size() <= 2) {
+            return String.join(", ", categories);
         }
-        return sorted.get(0) + ", " + sorted.get(1) + " +" + (sorted.size() - 2);
+        return categories.get(0) + ", " + categories.get(1) + " +" + (categories.size() - 2);
     }
 }

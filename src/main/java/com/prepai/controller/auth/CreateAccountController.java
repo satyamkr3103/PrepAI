@@ -6,6 +6,7 @@ import com.prepai.exception.AuthenticationException;
 import com.prepai.exception.ValidationException;
 import com.prepai.model.User;
 import com.prepai.util.Icons;
+import com.prepai.util.Messages;
 import com.prepai.util.PasswordRules;
 import com.prepai.util.ScreenNavigator;
 import com.prepai.util.Validator;
@@ -232,32 +233,23 @@ public class CreateAccountController extends BaseController {
 
         boolean hasError = false;
 
-        if (fullName == null || fullName.trim().isEmpty()) {
-            showNameError("Full name is required.");
-            hasError = true;
-        } else if (!Validator.isValidFullName(fullName)) {
-            showNameError("Full name cannot exceed " + Validator.MAX_NAME_LENGTH + " characters.");
+        if (fullName == null || fullName.trim().isEmpty() || !Validator.isValidFullName(fullName)) {
+            showNameError(Messages.NAME_REQUIRED);
             hasError = true;
         }
 
-        if (email == null || email.trim().isEmpty()) {
-            showEmailError("Email address is required.");
-            hasError = true;
-        } else if (!Validator.isValidEmail(email)) {
-            showEmailError("Enter a valid email address (e.g. student@university.edu).");
+        if (email == null || email.trim().isEmpty() || !Validator.isValidEmail(email)) {
+            showEmailError(Messages.EMAIL_INVALID);
             hasError = true;
         }
 
         if (!PasswordRules.isValid(password)) {
-            showPasswordError("Password does not meet the requirements below.");
+            showPasswordError(Messages.PASSWORD_INVALID);
             hasError = true;
         }
 
-        if (confirm == null || confirm.isEmpty()) {
-            showConfirmError("Please confirm your password.");
-            hasError = true;
-        } else if (!confirm.equals(password)) {
-            showConfirmError("Passwords do not match.");
+        if (confirm == null || confirm.isEmpty() || !confirm.equals(password)) {
+            showConfirmError(Messages.PASSWORDS_DONT_MATCH);
             hasError = true;
         }
 
@@ -316,7 +308,7 @@ public class CreateAccountController extends BaseController {
                 showAuthMessage(authEx.getMessage());
             } else {
                 LOGGER.log(Level.SEVERE, "Unexpected error during account registration", ex);
-                showAuthMessage("Failed to create account. Please check your connection.");
+                showAuthMessage(Messages.GENERIC_ERROR);
             }
         });
 
@@ -371,7 +363,7 @@ public class CreateAccountController extends BaseController {
         }
         String text = fullNameField.getText();
         if (text != null && !text.trim().isEmpty() && !Validator.isValidFullName(text)) {
-            showNameError("Full name cannot exceed " + Validator.MAX_NAME_LENGTH + " characters.");
+            showNameError(Messages.NAME_REQUIRED);
         } else {
             clearNameError();
         }
@@ -383,7 +375,7 @@ public class CreateAccountController extends BaseController {
         }
         String text = emailField.getText();
         if (text != null && !text.trim().isEmpty() && !Validator.isValidEmail(text)) {
-            showEmailError("Enter a valid email address (e.g. student@university.edu).");
+            showEmailError(Messages.EMAIL_INVALID);
         } else {
             clearEmailError();
         }

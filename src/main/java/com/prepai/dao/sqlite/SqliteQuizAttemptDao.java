@@ -175,8 +175,11 @@ public class SqliteQuizAttemptDao implements QuizAttemptDao {
 
         String sortCol = (sort != null) ? sort.getColumnName() : "submitted_at";
         String dir = (direction == SortDirection.ASC) ? "ASC" : "DESC";
-        sql.append("ORDER BY qa.").append(sortCol).append(" ").append(dir).append(" ");
-        sql.append("LIMIT ? OFFSET ?");
+        sql.append("ORDER BY qa.").append(sortCol).append(" ").append(dir);
+        if (sort == AttemptSort.SCORE) {
+            sql.append(", qa.submitted_at DESC");
+        }
+        sql.append(" LIMIT ? OFFSET ?");
 
         int offset = Math.max(0, (page - 1) * pageSize);
         params.add(pageSize);

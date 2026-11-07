@@ -131,8 +131,6 @@ public class DashboardService {
             return a.name().compareToIgnoreCase(b.name());
         });
 
-        unattemptedList.sort((a, b) -> a.name().compareToIgnoreCase(b.name()));
-
         List<CategoryPerformance> combined = new ArrayList<>(attemptedList.size() + unattemptedList.size());
         combined.addAll(attemptedList);
         combined.addAll(unattemptedList);
