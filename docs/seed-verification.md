@@ -94,3 +94,9 @@ An automated scan of all 240 explanations (`tools/verify/scan_letters.py`) for l
 
 ## Corrections Made
 No erroneous keys, ambiguous phrasing, or incorrect explanations were identified during verification. All 240 question answer keys and explanations strictly adhere to factual standards, and `SeedValidationTest` runs with 100% pass rate.
+
+## Code Snippet Typography & Formatting Audit (Phase 5A)
+An exhaustive inspection across all 240 questions in the 8 seed SQL files (`src/main/resources/db/seed/01_java.sql` through `08_aptitude.sql`) was conducted using `tools/verify/find_code_questions.py`:
+- **Newline & Markdown Fencing Findings**: All 240 questions in seed SQL files are stored on single lines without newline characters (`\n`) or Markdown triple-backtick fences (` ``` `). Inline code snippets (e.g. `System.out.println(10 + 20 + "PrepAI" + 10 + 20);`) are embedded within the prose.
+- **Renderer Capability**: `QuestionTextView` was developed with dual formatting support: prose is formatted with serif typography (`Newsreader`), while any Markdown backtick fences (` ``` `) are parsed and rendered into a high-contrast dark code block card with `JetBrains Mono` font and rounded padding.
+- **Seed Integrity**: Because no newline-separated questions exist in the canonical seed database, zero seed rows required modification, preserving 100% compatibility with seed tests.

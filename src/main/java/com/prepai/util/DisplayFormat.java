@@ -79,10 +79,16 @@ public class DisplayFormat {
         return Math.round(scorePercent) + "%";
     }
 
-    public static String timeLimit(int questionCount) {
-        int totalSeconds = questionCount * AppConfig.SECONDS_PER_QUESTION;
-        int mins = totalSeconds / 60;
-        int secs = totalSeconds % 60;
+    public static String formatMmSs(int seconds) {
+        if (seconds < 0) {
+            seconds = 0;
+        }
+        int mins = seconds / 60;
+        int secs = seconds % 60;
         return String.format(Locale.ENGLISH, "%02d:%02d", mins, secs);
+    }
+
+    public static String timeLimit(int questionCount) {
+        return formatMmSs(questionCount * AppConfig.SECONDS_PER_QUESTION);
     }
 }

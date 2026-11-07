@@ -1,29 +1,36 @@
+import glob
+import os
 import re
 
-files = [
-    'src/main/java/com/prepai/util/Messages.java',
-    'src/main/java/com/prepai/util/Validator.java',
-    'src/main/java/com/prepai/service/AuthService.java',
-    'src/main/java/com/prepai/controller/auth/SignInController.java',
-    'src/main/java/com/prepai/controller/auth/CreateAccountController.java',
-    'src/main/java/com/prepai/controller/dashboard/DashboardController.java',
-    'src/main/java/com/prepai/dao/sqlite/SqliteQuizAttemptDao.java',
-    'src/main/java/com/prepai/service/DashboardService.java',
-    'src/main/resources/fxml/dashboard/dashboard.fxml',
-    'src/test/java/com/prepai/dao/AnalyticsDaoTest.java',
-    'src/test/java/com/prepai/service/AuthServiceTest.java',
-    'src/test/java/com/prepai/service/DashboardServiceTest.java'
-]
+extensions = ('.java', '.fxml', '.css', '.sql', '.xml')
+files = []
+for root, dirs, fnames in os.walk('src'):
+    for fname in fnames:
+        if fname.endswith(extensions):
+            files.append(os.path.join(root, fname))
 
-comment_pattern = re.compile(r'(//.*?$|/\*.*?\*/|<!--.*?-->)', re.DOTALL | re.MULTILINE)
+java_comment_pattern = re.compile(r'(//.*?$|/\*.*?\*/)', re.DOTALL | re.MULTILINE)
+xml_comment_pattern = re.compile(r'(<!--.*?-->)', re.DOTALL)
+sql_comment_pattern = re.compile(r'(--.*?$|/\*.*?\*/)', re.MULTILINE)
+css_comment_pattern = re.compile(r'(/\*.*?\*/)', re.DOTALL)
+
 found_any = False
-for f in files:
+for f in sorted(files):
     content = open(f, encoding='utf-8').read()
-    content_no_strings = re.sub(r'"(?:\\.|[^"\\])*"', '""', content)
-    matches = comment_pattern.findall(content_no_strings)
+    matches = []
+    if f.endswith('.java'):
+        content_no_strings = re.sub(r'"(?:\\.|[^"\\])*"', '""', content)
+        matches = java_comment_pattern.findall(content_no_strings)
+    elif f.endswith(('.fxml', '.xml')):
+        matches = xml_comment_pattern.findall(content)
+    elif f.endswith('.sql'):
+        matches = sql_comment_pattern.findall(content)
+    elif f.endswith('.css'):
+        matches = css_comment_pattern.findall(content)
+
     if matches:
-        print(f"COMMENT FOUND IN {f}: {matches}")
+        print(f"COMMENT FOUND IN {f}: {matches[:3]}")
         found_any = True
 
 if not found_any:
-    print("ZERO comments found in modified files!")
+    print(f"ZERO comments found across ALL {len(files)} source files in src/!")

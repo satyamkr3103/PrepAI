@@ -3,7 +3,9 @@ package com.prepai.util;
 import com.prepai.config.AppConfig;
 import com.prepai.config.AppContext;
 import com.prepai.controller.BaseController;
+import com.prepai.controller.quiz.ActiveQuizController;
 import com.prepai.controller.shell.AppShellController;
+import com.prepai.model.QuizSession;
 import javafx.fxml.FXMLLoader;
 import javafx.scene.Parent;
 import javafx.scene.Scene;
@@ -19,7 +21,8 @@ public class ScreenNavigator {
     public enum Screen {
         SIGN_IN("/fxml/auth/sign-in.fxml", false),
         CREATE_ACCOUNT("/fxml/auth/create-account.fxml", false),
-        APP_SHELL("/fxml/shell/app-shell.fxml", true);
+        APP_SHELL("/fxml/shell/app-shell.fxml", true),
+        ACTIVE_QUIZ("/fxml/quiz/active-quiz.fxml", true);
 
         private final String fxmlPath;
         private final boolean authRequired;
@@ -103,6 +106,31 @@ public class ScreenNavigator {
             LOGGER.info("Loaded AppShell");
         } catch (IOException e) {
             LOGGER.log(Level.SEVERE, "Failed to load AppShell", e);
+        }
+    }
+
+    public void startActiveQuiz(QuizSession session) {
+        if (!isAuthorized(Screen.ACTIVE_QUIZ)) {
+            LOGGER.warning("Access denied to Active Quiz: authentication required. Redirecting to SIGN_IN.");
+            showFullScreen(Screen.SIGN_IN);
+            return;
+        }
+
+        try {
+            FXMLLoader loader = new FXMLLoader(getClass().getResource(Screen.ACTIVE_QUIZ.getFxmlPath()));
+            Parent root = loader.load();
+
+            ActiveQuizController quizController = loader.getController();
+            quizController.setNavigator(this);
+            quizController.setAppContext(appContext);
+            quizController.onInit();
+            quizController.initQuizSession(session);
+
+            mainScene.setRoot(root);
+            ThemeManager.setTheme(mainScene, ThemeManager.getCurrentTheme());
+            LOGGER.info("Started Active Quiz with " + session.getTotalQuestions() + " questions");
+        } catch (IOException e) {
+            LOGGER.log(Level.SEVERE, "Failed to load Active Quiz screen", e);
         }
     }
 

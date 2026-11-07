@@ -4,7 +4,8 @@ This document registers temporary developer preview stubs and tooling. As featur
 
 | Component / File | Description | Status / Planned Removal |
 |---|---|---|
-| `Practice Placeholder Panel & NavigationState Hand-off` | Temporary placeholder card in AppShell displaying pending `QuizSetup` parameters. | Scheduled for Phase 5 (Practice Quiz & Execution Engine) |
+| `Practice Placeholder Panel & NavigationState Hand-off` | Replaced with full Practice Setup screen in Phase 5A | REMOVED in Phase 5A |
+| `Results Placeholder Panel` | Temporary card in AppShell displaying saved attempt ID, score, and questions until full Results screen is delivered in Phase 5B. Loads saved attempt from SQLite via findById. | Scheduled for Phase 5B (Quiz Results & Answer Review) |
 | `Review Placeholder Panel & NavigationState Hand-off` | Temporary placeholder card in AppShell displaying pending target attempt ID. | Scheduled for Phase 5 (Quiz Results & Answer Review) |
 | `Past Attempts Placeholder Panel` | Temporary placeholder card in AppShell for attempt history. | Scheduled for Phase 5 (Past Attempts Audit Desk) |
 | `Progress Analytics Placeholder Panel` | Temporary placeholder card in AppShell for analytics trends. | Scheduled for Phase 6 (Progress Analytics) |

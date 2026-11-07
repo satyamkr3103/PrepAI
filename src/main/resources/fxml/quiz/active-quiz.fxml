@@ -1,0 +1,141 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<?import com.prepai.component.ModalOverlay?>
+<?import com.prepai.component.QuestionTextView?>
+<?import javafx.geometry.Insets?>
+<?import javafx.scene.control.Button?>
+<?import javafx.scene.control.Label?>
+<?import javafx.scene.control.ProgressBar?>
+<?import javafx.scene.control.ScrollPane?>
+<?import javafx.scene.layout.GridPane?>
+<?import javafx.scene.layout.HBox?>
+<?import javafx.scene.layout.Priority?>
+<?import javafx.scene.layout.Region?>
+<?import javafx.scene.layout.StackPane?>
+<?import javafx.scene.layout.VBox?>
+
+<StackPane fx:id="quizRootStackPane" styleClass="active-quiz-root"
+           xmlns="http://javafx.com/javafx/21"
+           xmlns:fx="http://javafx.com/fxml/1"
+           fx:controller="com.prepai.controller.quiz.ActiveQuizController">
+    <children>
+        <VBox alignment="TOP_CENTER" VBox.vgrow="ALWAYS">
+            <children>
+                <HBox alignment="CENTER_LEFT" styleClass="active-quiz-top-bar" spacing="16.0">
+                    <padding>
+                        <Insets top="14.0" right="32.0" bottom="14.0" left="32.0"/>
+                    </padding>
+                    <children>
+                        <Button fx:id="exitQuizButton" text="← Exit quiz" styleClass="btn-secondary" onAction="#onExitQuizClick"/>
+                        <Region HBox.hgrow="ALWAYS"/>
+                        <Label fx:id="subjectSummaryLabel" text="DBMS · MEDIUM" styleClass="label-mono-sm"/>
+                        <Region HBox.hgrow="ALWAYS"/>
+                        <HBox fx:id="timerBox" styleClass="timer-box" alignment="CENTER">
+                            <children>
+                                <Label fx:id="timerLabel" text="25:00" styleClass="timer-label"/>
+                            </children>
+                        </HBox>
+                    </children>
+                </HBox>
+
+                <VBox spacing="4.0">
+                    <padding>
+                        <Insets top="8.0" right="32.0" bottom="8.0" left="32.0"/>
+                    </padding>
+                    <children>
+                        <HBox alignment="CENTER_LEFT">
+                            <children>
+                                <Label fx:id="progressTextLabel" text="0 of 20 answered" styleClass="label-mono-sm, text-muted"/>
+                            </children>
+                        </HBox>
+                        <ProgressBar fx:id="quizProgressBar" maxWidth="Infinity" styleClass="quiz-progress-bar" progress="0.0"/>
+                    </children>
+                </VBox>
+
+                <ScrollPane fitToWidth="true" VBox.vgrow="ALWAYS" styleClass="dashboard-scroll-pane">
+                    <content>
+                        <HBox spacing="36.0" alignment="TOP_LEFT">
+                            <padding>
+                                <Insets top="24.0" right="36.0" bottom="36.0" left="36.0"/>
+                            </padding>
+                            <children>
+                                <VBox spacing="24.0" HBox.hgrow="ALWAYS">
+                                    <children>
+                                        <Label fx:id="questionNumberLabel" text="QUESTION 01 / 20" styleClass="label-mono-sm, text-muted"/>
+                                        <QuestionTextView fx:id="questionTextView"/>
+                                        <VBox fx:id="optionsContainer" spacing="12.0"/>
+                                        <HBox alignment="CENTER_LEFT" spacing="16.0">
+                                            <padding>
+                                                <Insets top="12.0"/>
+                                            </padding>
+                                            <children>
+                                                <Button fx:id="prevButton" text="← Previous" styleClass="btn-secondary" onAction="#onPreviousClick"/>
+                                                <Button fx:id="clearButton" text="Clear selection" styleClass="btn-link" onAction="#onClearClick"/>
+                                                <Region HBox.hgrow="ALWAYS"/>
+                                                <Button fx:id="nextButton" text="Next →" styleClass="btn-primary" onAction="#onNextClick"/>
+                                            </children>
+                                        </HBox>
+                                    </children>
+                                </VBox>
+
+                                <VBox prefWidth="300.0" maxWidth="300.0" spacing="16.0">
+                                    <children>
+                                        <VBox styleClass="card" spacing="16.0">
+                                            <padding>
+                                                <Insets top="20.0" right="20.0" bottom="20.0" left="20.0"/>
+                                            </padding>
+                                            <children>
+                                                <Label text="Question navigator" styleClass="headline-sm"/>
+                                                <GridPane fx:id="navigatorGrid" hgap="8.0" vgap="8.0"/>
+                                                <VBox styleClass="divider-hairline"/>
+
+                                                <VBox spacing="8.0">
+                                                    <children>
+                                                        <HBox alignment="CENTER_LEFT" spacing="8.0">
+                                                            <children>
+                                                                <StackPane styleClass="legend-indicator-answered" minWidth="14.0" minHeight="14.0" maxWidth="14.0" maxHeight="14.0"/>
+                                                                <Label text="Answered" styleClass="body-xs, text-muted"/>
+                                                                <Region HBox.hgrow="ALWAYS"/>
+                                                                <Label fx:id="legendAnsweredCountLabel" text="0" styleClass="label-mono-sm"/>
+                                                            </children>
+                                                        </HBox>
+                                                        <HBox alignment="CENTER_LEFT" spacing="8.0">
+                                                            <children>
+                                                                <StackPane styleClass="legend-indicator-current" minWidth="14.0" minHeight="14.0" maxWidth="14.0" maxHeight="14.0"/>
+                                                                <Label text="Current active" styleClass="body-xs, text-muted"/>
+                                                            </children>
+                                                        </HBox>
+                                                        <HBox alignment="CENTER_LEFT" spacing="8.0">
+                                                            <children>
+                                                                <StackPane styleClass="legend-indicator-unanswered" minWidth="14.0" minHeight="14.0" maxWidth="14.0" maxHeight="14.0"/>
+                                                                <Label text="Unanswered" styleClass="body-xs, text-muted"/>
+                                                                <Region HBox.hgrow="ALWAYS"/>
+                                                                <Label fx:id="legendUnansweredCountLabel" text="20" styleClass="label-mono-sm"/>
+                                                            </children>
+                                                        </HBox>
+                                                    </children>
+                                                </VBox>
+
+                                                <VBox styleClass="divider-hairline"/>
+
+                                                <VBox spacing="8.0" alignment="CENTER">
+                                                    <children>
+                                                        <Button fx:id="submitQuizButton" text="Submit quiz" maxWidth="Infinity"
+                                                                styleClass="btn-secondary" onAction="#onSubmitQuizClick"/>
+                                                        <Label text="Auto-submits when time runs out" styleClass="body-xs, text-muted"/>
+                                                    </children>
+                                                </VBox>
+                                            </children>
+                                        </VBox>
+                                    </children>
+                                </VBox>
+                            </children>
+                        </HBox>
+                    </content>
+                </ScrollPane>
+            </children>
+        </VBox>
+
+        <ModalOverlay fx:id="modalOverlay"/>
+    </children>
+</StackPane>

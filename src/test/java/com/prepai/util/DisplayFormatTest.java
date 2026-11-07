@@ -72,4 +72,12 @@ public class DisplayFormatTest {
         assertEquals("25:00", DisplayFormat.timeLimit(20));
         assertEquals("37:30", DisplayFormat.timeLimit(30));
     }
+
+    @Test
+    public void testFormatMmSs() {
+        assertEquals("00:00", DisplayFormat.formatMmSs(0));
+        assertEquals("00:00", DisplayFormat.formatMmSs(-10));
+        assertEquals("01:45", DisplayFormat.formatMmSs(105));
+        assertEquals("25:00", DisplayFormat.formatMmSs(1500));
+    }
 }

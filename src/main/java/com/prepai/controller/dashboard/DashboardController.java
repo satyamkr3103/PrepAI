@@ -36,6 +36,7 @@ import javafx.scene.layout.VBox;
 import java.time.LocalDate;
 import java.time.format.DateTimeFormatter;
 import java.util.ArrayList;
+import java.util.HashMap;
 import java.util.HashSet;
 import java.util.LinkedHashMap;
 import java.util.LinkedHashSet;
@@ -96,6 +97,7 @@ public class DashboardController extends BaseController {
 
     private final Set<Integer> selectedCategoryIds = new LinkedHashSet<>();
     private final Map<Integer, Button> categoryButtons = new LinkedHashMap<>();
+    private Map<Integer, Map<Difficulty, Integer>> categoryQuestionCounts = new HashMap<>();
     private Difficulty selectedDifficulty = Difficulty.MEDIUM;
     private int selectedCount = 20;
     private DisplayFormat displayFormat = DisplayFormat.getDefault();
@@ -150,6 +152,7 @@ public class DashboardController extends BaseController {
 
         AppContext context = appContext != null ? appContext : AppContext.getInstance();
         try {
+            this.categoryQuestionCounts = context.getCategoryDao().questionCountsByCategoryAndDifficulty();
             List<Category> categories = context.getCategoryDao().findAll();
             for (Category cat : categories) {
                 Button chip = new Button(cat.getName());
@@ -205,6 +208,7 @@ public class DashboardController extends BaseController {
             subjectHintLabel.setVisible(!hasSelection);
             subjectHintLabel.setManaged(!hasSelection);
         }
+        updateTimeLimit();
     }
 
     @FXML
@@ -229,6 +233,7 @@ public class DashboardController extends BaseController {
         setSegmentedActive(diffEasyBtn, selectedDifficulty == Difficulty.EASY);
         setSegmentedActive(diffMedBtn, selectedDifficulty == Difficulty.MEDIUM);
         setSegmentedActive(diffHardBtn, selectedDifficulty == Difficulty.HARD);
+        updateTimeLimit();
     }
 
     @FXML
@@ -273,7 +278,15 @@ public class DashboardController extends BaseController {
 
     private void updateTimeLimit() {
         if (timeLimitLabel != null) {
-            timeLimitLabel.setText(DisplayFormat.timeLimit(selectedCount));
+            int available = 0;
+            for (Integer catId : selectedCategoryIds) {
+                Map<Difficulty, Integer> diffMap = categoryQuestionCounts.get(catId);
+                if (diffMap != null) {
+                    available += diffMap.getOrDefault(selectedDifficulty, 0);
+                }
+            }
+            int effectiveQuestions = selectedCategoryIds.isEmpty() ? selectedCount : Math.min(selectedCount, available);
+            timeLimitLabel.setText(DisplayFormat.timeLimit(effectiveQuestions));
         }
     }
 
@@ -287,7 +300,7 @@ public class DashboardController extends BaseController {
         context.getNavigationState().setPendingQuizSetup(setup);
 
         if (appShellController != null) {
-            appShellController.showPracticePlaceholder();
+            appShellController.showPractice();
         }
     }
 

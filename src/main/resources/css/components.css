@@ -655,3 +655,333 @@
     -fx-background-radius: 6px;
     -fx-padding: 6px;
 }
+
+.practice-tile {
+    -fx-background-color: -color-card-bg;
+    -fx-border-color: -color-card-border;
+    -fx-border-width: 1px;
+    -fx-border-radius: 6px;
+    -fx-background-radius: 6px;
+    -fx-cursor: hand;
+}
+
+.practice-tile:hover {
+    -fx-border-color: -color-text-muted;
+}
+
+.practice-tile-selected {
+    -fx-border-color: -color-vermilion;
+    -fx-border-width: 2px;
+}
+
+.practice-tile-name {
+    -fx-font-family: -font-sans-medium;
+    -fx-font-size: 15px;
+    -fx-text-fill: -color-text-primary;
+}
+
+.practice-tile-check-box {
+    -fx-border-color: -color-card-border;
+    -fx-border-width: 1px;
+    -fx-border-radius: 3px;
+    -fx-background-radius: 3px;
+    -fx-background-color: transparent;
+}
+
+.practice-tile-check-selected {
+    -fx-background-color: -color-vermilion;
+    -fx-border-color: -color-vermilion;
+}
+
+.accuracy-progress-bar {
+    -fx-accent: -color-lime-border;
+}
+
+.accuracy-progress-bar .track {
+    -fx-background-color: -color-hairline;
+    -fx-background-radius: 2px;
+}
+
+.accuracy-progress-bar .bar {
+    -fx-background-color: -color-lime-border;
+    -fx-background-radius: 2px;
+}
+
+.difficulty-card {
+    -fx-background-color: -color-card-bg;
+    -fx-border-color: -color-card-border;
+    -fx-border-width: 1px;
+    -fx-border-radius: 6px;
+    -fx-background-radius: 6px;
+    -fx-cursor: hand;
+}
+
+.difficulty-card:hover {
+    -fx-border-color: -color-text-muted;
+}
+
+.difficulty-card-selected {
+    -fx-border-color: -color-vermilion;
+    -fx-border-width: 2px;
+}
+
+.difficulty-title {
+    -fx-font-family: -font-sans-semibold;
+    -fx-font-size: 14px;
+    -fx-text-fill: -color-text-primary;
+}
+
+.stepper-box {
+    -fx-border-color: -color-card-border;
+    -fx-border-width: 1px;
+    -fx-border-radius: 4px;
+    -fx-background-radius: 4px;
+    -fx-background-color: -color-card-bg;
+}
+
+.stepper-btn {
+    -fx-background-color: transparent;
+    -fx-font-family: -font-mono-medium;
+    -fx-font-size: 14px;
+    -fx-text-fill: -color-text-primary;
+    -fx-cursor: hand;
+    -fx-padding: 4px 10px;
+}
+
+.stepper-btn:hover {
+    -fx-text-fill: -color-vermilion;
+}
+
+.stepper-value {
+    -fx-font-family: -font-mono-medium;
+    -fx-font-size: 14px;
+    -fx-text-fill: -color-text-primary;
+    -fx-min-width: 28px;
+    -fx-alignment: center;
+}
+
+.quick-pick-btn {
+    -fx-background-color: -color-card-bg;
+    -fx-border-color: -color-card-border;
+    -fx-border-width: 1px;
+    -fx-border-radius: 4px;
+    -fx-background-radius: 4px;
+    -fx-font-family: -font-mono-medium;
+    -fx-font-size: 13px;
+    -fx-text-fill: -color-text-primary;
+    -fx-padding: 6px 14px;
+    -fx-cursor: hand;
+}
+
+.quick-pick-btn:hover {
+    -fx-border-color: -color-text-muted;
+}
+
+.quick-pick-btn-selected {
+    -fx-border-color: -color-vermilion;
+    -fx-border-width: 2px;
+    -fx-text-fill: -color-vermilion;
+}
+
+.practice-receipt-card {
+    -fx-background-color: -color-card-bg;
+    -fx-border-color: -color-card-border;
+    -fx-border-width: 1px;
+    -fx-border-radius: 8px;
+    -fx-background-radius: 8px;
+}
+
+.shortfall-banner {
+    -fx-background-color: rgba(228, 87, 46, 0.08);
+    -fx-border-color: rgba(228, 87, 46, 0.3);
+    -fx-border-width: 1px;
+    -fx-border-radius: 6px;
+    -fx-background-radius: 6px;
+    -fx-padding: 10px 14px;
+}
+
+.active-quiz-root {
+    -fx-background-color: -color-window-bg;
+}
+
+.active-quiz-top-bar {
+    -fx-background-color: -color-card-bg;
+    -fx-border-color: -color-card-border;
+    -fx-border-width: 0 0 1px 0;
+}
+
+.timer-box {
+    -fx-background-color: -color-card-bg;
+    -fx-border-color: -color-card-border;
+    -fx-border-width: 1px;
+    -fx-border-radius: 4px;
+    -fx-background-radius: 4px;
+    -fx-padding: 6px 14px;
+}
+
+.timer-box-warning {
+    -fx-border-color: -color-vermilion;
+    -fx-border-width: 1.5px;
+}
+
+.timer-box-warning .timer-label {
+    -fx-text-fill: -color-vermilion;
+}
+
+.timer-label {
+    -fx-font-family: -font-mono-medium;
+    -fx-font-size: 18px;
+    -fx-text-fill: -color-text-primary;
+}
+
+.quiz-progress-bar {
+    -fx-accent: -color-lime-border;
+    -fx-pref-height: 4px;
+    -fx-min-height: 4px;
+    -fx-max-height: 4px;
+}
+
+.quiz-progress-bar .track {
+    -fx-background-color: -color-hairline;
+    -fx-background-radius: 0;
+}
+
+.quiz-progress-bar .bar {
+    -fx-background-color: -color-lime-border;
+    -fx-background-radius: 0;
+}
+
+.quiz-question-prose {
+    -fx-font-family: -font-serif;
+    -fx-font-size: 24px;
+    -fx-text-fill: -color-text-primary;
+    -fx-line-spacing: 4px;
+}
+
+.code-snippet-box {
+    -fx-background-color: -color-sidebar-bg;
+    -fx-border-color: -color-card-border;
+    -fx-border-width: 1px;
+    -fx-border-radius: 6px;
+    -fx-background-radius: 6px;
+}
+
+.code-snippet-text {
+    -fx-font-family: -font-mono;
+    -fx-font-size: 13px;
+    -fx-text-fill: -color-sidebar-text;
+    -fx-line-spacing: 2px;
+}
+
+.answer-option-row {
+    -fx-background-color: -color-card-bg;
+    -fx-border-color: -color-card-border;
+    -fx-border-width: 1px;
+    -fx-border-radius: 6px;
+    -fx-background-radius: 6px;
+    -fx-cursor: hand;
+}
+
+.answer-option-row:hover {
+    -fx-border-color: -color-text-muted;
+}
+
+.answer-option-selected {
+    -fx-background-color: -color-sidebar-bg;
+    -fx-border-color: -color-sidebar-bg;
+}
+
+.answer-option-selected .answer-option-text {
+    -fx-text-fill: -color-sidebar-text;
+}
+
+.answer-letter-badge {
+    -fx-background-color: -color-card-raised;
+    -fx-border-color: -color-card-border;
+    -fx-border-width: 1px;
+    -fx-border-radius: 4px;
+    -fx-background-radius: 4px;
+}
+
+.answer-letter-badge-selected {
+    -fx-background-color: -color-vermilion;
+    -fx-border-color: -color-vermilion;
+}
+
+.answer-letter-badge-selected .label-mono-sm {
+    -fx-text-fill: -color-vermilion-text;
+}
+
+.answer-option-text {
+    -fx-font-family: -font-sans;
+    -fx-font-size: 15px;
+    -fx-text-fill: -color-text-primary;
+}
+
+.navigator-btn {
+    -fx-min-width: 44px;
+    -fx-min-height: 44px;
+    -fx-max-width: 44px;
+    -fx-max-height: 44px;
+    -fx-font-family: -font-mono-medium;
+    -fx-font-size: 13px;
+    -fx-background-color: -color-card-bg;
+    -fx-border-color: -color-card-border;
+    -fx-border-width: 1px;
+    -fx-border-radius: 4px;
+    -fx-background-radius: 4px;
+    -fx-text-fill: -color-text-primary;
+    -fx-cursor: hand;
+}
+
+.navigator-btn-answered {
+    -fx-background-color: -color-sidebar-bg;
+    -fx-border-color: -color-sidebar-bg;
+    -fx-text-fill: -color-sidebar-text;
+}
+
+.navigator-btn-unanswered {
+    -fx-background-color: -color-card-bg;
+    -fx-border-color: -color-card-border;
+    -fx-text-fill: -color-text-muted;
+}
+
+.navigator-btn-current {
+    -fx-border-color: -color-vermilion;
+    -fx-border-width: 2px;
+}
+
+.legend-indicator-answered {
+    -fx-background-color: -color-sidebar-bg;
+    -fx-background-radius: 2px;
+}
+
+.legend-indicator-current {
+    -fx-background-color: -color-card-bg;
+    -fx-border-color: -color-vermilion;
+    -fx-border-width: 1.5px;
+    -fx-background-radius: 2px;
+    -fx-border-radius: 2px;
+}
+
+.legend-indicator-unanswered {
+    -fx-background-color: -color-card-bg;
+    -fx-border-color: -color-card-border;
+    -fx-border-width: 1px;
+    -fx-background-radius: 2px;
+    -fx-border-radius: 2px;
+}
+
+.modal-overlay-scrim {
+    -fx-background-color: -color-overlay-bg;
+}
+
+.modal-card {
+    -fx-background-color: -color-card-bg;
+    -fx-border-color: -color-card-border;
+    -fx-border-width: 1px;
+    -fx-border-radius: 8px;
+    -fx-background-radius: 8px;
+    -fx-padding: 28px 32px;
+    -fx-effect: dropshadow(gaussian, rgba(0, 0, 0, 0.15), 20, 0.2, 0, 8);
+}

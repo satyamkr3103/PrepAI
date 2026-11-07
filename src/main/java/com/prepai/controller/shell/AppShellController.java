@@ -4,8 +4,12 @@ import com.prepai.config.AppConfig;
 import com.prepai.config.AppContext;
 import com.prepai.controller.BaseController;
 import com.prepai.controller.dashboard.DashboardController;
+import com.prepai.controller.practice.PracticeSetupController;
+import com.prepai.exception.DatabaseException;
+import com.prepai.model.QuizAttempt;
 import com.prepai.model.QuizSetup;
 import com.prepai.model.User;
+import com.prepai.util.DisplayFormat;
 import com.prepai.util.Icons;
 import com.prepai.util.ScreenNavigator;
 import javafx.fxml.FXML;
@@ -120,12 +124,102 @@ public class AppShellController extends BaseController {
 
     @FXML
     public void onPracticeClick() {
-        showPracticePlaceholder();
+        showPractice();
     }
 
     @FXML
     public void onHistoryClick() {
         showHistoryPlaceholder();
+    }
+
+    public void showPractice() {
+        if (currentDashboardController != null) {
+            currentDashboardController.deactivate();
+        }
+        setActiveNav(navPractice);
+
+        try {
+            FXMLLoader loader = new FXMLLoader(getClass().getResource("/fxml/practice/practice-setup.fxml"));
+            Parent root = loader.load();
+
+            PracticeSetupController controller = loader.getController();
+            controller.setNavigator(navigator);
+            controller.setAppContext(appContext != null ? appContext : AppContext.getInstance());
+            controller.onInit();
+
+            setContent(root);
+        } catch (IOException e) {
+            LOGGER.log(Level.SEVERE, "Failed to load practice-setup.fxml", e);
+        }
+    }
+
+    public void showPracticePlaceholder() {
+        showPractice();
+    }
+
+    public void showResultsPlaceholder(int attemptId) {
+        if (currentDashboardController != null) {
+            currentDashboardController.deactivate();
+        }
+        setActiveNav(navHistory);
+
+        AppContext context = appContext != null ? appContext : AppContext.getInstance();
+        context.getNavigationState().setLastAttemptId(attemptId);
+
+        java.util.Optional<QuizAttempt> optAttempt;
+        try {
+            optAttempt = context.getQuizAttemptDao().findById(attemptId);
+        } catch (DatabaseException e) {
+            LOGGER.log(Level.SEVERE, "Failed to read saved attempt " + attemptId + " from database", e);
+            optAttempt = java.util.Optional.empty();
+        }
+
+        VBox card = new VBox();
+        card.getStyleClass().add("placeholder-card");
+        card.setSpacing(16.0);
+        card.setMaxWidth(500.0);
+        card.setAlignment(Pos.CENTER);
+
+        Label title = new Label("Quiz saved");
+        title.getStyleClass().add("headline-md");
+
+        Label attemptLabel = new Label("Attempt #" + attemptId);
+        attemptLabel.getStyleClass().addAll("label-mono-sm", "text-muted");
+
+        VBox statsBox = new VBox();
+        statsBox.setSpacing(8.0);
+        statsBox.setAlignment(Pos.CENTER);
+
+        if (optAttempt.isPresent()) {
+            QuizAttempt qa = optAttempt.get();
+            Label scoreLabel = new Label("Score: " + DisplayFormat.percent(qa.getScorePercent()));
+            scoreLabel.getStyleClass().add("headline-sm");
+
+            Label breakdown = new Label(qa.getCorrectCount() + " correct · "
+                    + qa.getWrongCount() + " incorrect · "
+                    + qa.getUnansweredCount() + " unanswered");
+            breakdown.getStyleClass().addAll("body-md", "text-muted");
+
+            Label timeLabel = new Label("Time taken: " + DisplayFormat.duration(qa.getTimeTakenSeconds()));
+            timeLabel.getStyleClass().addAll("label-mono-sm", "text-muted");
+
+            statsBox.getChildren().addAll(scoreLabel, breakdown, timeLabel);
+        } else {
+            Label notFound = new Label("Attempt #" + attemptId + " saved successfully.");
+            notFound.getStyleClass().add("body-md");
+            statsBox.getChildren().add(notFound);
+        }
+
+        Button backButton = new Button("Back to dashboard");
+        backButton.getStyleClass().add("btn-primary");
+        backButton.setOnAction(e -> showDashboard());
+
+        card.getChildren().addAll(title, attemptLabel, statsBox, backButton);
+
+        StackPane wrapper = new StackPane(card);
+        wrapper.setAlignment(Pos.CENTER);
+        wrapper.setPadding(new Insets(48.0));
+        setContent(wrapper);
     }
 
     @FXML
@@ -175,28 +269,6 @@ public class AppShellController extends BaseController {
         } catch (IOException e) {
             LOGGER.log(Level.SEVERE, "Failed to load dashboard.fxml", e);
         }
-    }
-
-    public void showPracticePlaceholder() {
-        if (currentDashboardController != null) {
-            currentDashboardController.deactivate();
-        }
-        setActiveNav(navPractice);
-
-        AppContext context = appContext != null ? appContext : AppContext.getInstance();
-        QuizSetup setup = context.getNavigationState().getPendingQuizSetup();
-        String details = null;
-        if (setup != null) {
-            details = "Quiz setup pending: " + setup.categoryIds().size()
-                    + " subjects selected, " + setup.difficulty()
-                    + " difficulty, " + setup.questionCount() + " questions.";
-        }
-        Node node = createPlaceholderNode(
-                "Practice Session",
-                "Practice quiz execution engine will be activated in Phase 5.",
-                details
-        );
-        setContent(node);
     }
 
     public void showReviewPlaceholder(int attemptId) {

@@ -27,11 +27,11 @@
                         styleClass="sidebar-nav-item"
                         onAction="#onPracticeClick"/>
 
-                <Button fx:id="navHistory" text="Past Attempts" maxWidth="Infinity"
+                <Button fx:id="navHistory" text="Results" maxWidth="Infinity"
                         styleClass="sidebar-nav-item"
                         onAction="#onHistoryClick"/>
 
-                <Button fx:id="navAnalytics" text="Progress Analytics" maxWidth="Infinity"
+                <Button fx:id="navAnalytics" text="Analytics" maxWidth="Infinity"
                         styleClass="sidebar-nav-item"
                         onAction="#onAnalyticsClick"/>
 

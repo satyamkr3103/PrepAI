@@ -4,6 +4,7 @@ public class NavigationState {
 
     private QuizSetup pendingQuizSetup;
     private Integer targetAttemptId;
+    private Integer lastAttemptId;
     private String targetSection;
 
     public NavigationState() {
@@ -25,6 +26,14 @@ public class NavigationState {
         this.targetAttemptId = targetAttemptId;
     }
 
+    public Integer getLastAttemptId() {
+        return lastAttemptId;
+    }
+
+    public void setLastAttemptId(Integer lastAttemptId) {
+        this.lastAttemptId = lastAttemptId;
+    }
+
     public String getTargetSection() {
         return targetSection;
     }
@@ -36,6 +45,7 @@ public class NavigationState {
     public void clear() {
         this.pendingQuizSetup = null;
         this.targetAttemptId = null;
+        this.lastAttemptId = null;
         this.targetSection = null;
     }
 }

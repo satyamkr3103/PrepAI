@@ -1,0 +1,211 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<?import javafx.geometry.Insets?>
+<?import javafx.scene.control.Button?>
+<?import javafx.scene.control.Label?>
+<?import javafx.scene.control.ScrollPane?>
+<?import javafx.scene.layout.BorderPane?>
+<?import javafx.scene.layout.ColumnConstraints?>
+<?import javafx.scene.layout.GridPane?>
+<?import javafx.scene.layout.HBox?>
+<?import javafx.scene.layout.Priority?>
+<?import javafx.scene.layout.Region?>
+<?import javafx.scene.layout.StackPane?>
+<?import javafx.scene.layout.VBox?>
+
+<ScrollPane fitToWidth="true" styleClass="dashboard-scroll-pane"
+            xmlns="http://javafx.com/javafx/21"
+            xmlns:fx="http://javafx.com/fxml/1"
+            fx:controller="com.prepai.controller.practice.PracticeSetupController">
+    <content>
+        <VBox alignment="TOP_CENTER" spacing="28.0">
+            <padding>
+                <Insets top="32.0" right="36.0" bottom="36.0" left="36.0"/>
+            </padding>
+            <children>
+                <VBox maxWidth="1100.0" spacing="24.0">
+                    <children>
+                        <VBox spacing="6.0">
+                            <children>
+                                <Label text="Set up your quiz" styleClass="headline-lg"/>
+                                <Label text="Configure custom focus drills across technical placement modules. Timed and evaluated against standard interview cutoffs."
+                                       styleClass="body-md, text-muted"/>
+                            </children>
+                        </VBox>
+
+                        <HBox spacing="32.0" alignment="TOP_LEFT">
+                            <children>
+                                <VBox spacing="28.0" HBox.hgrow="ALWAYS">
+                                    <children>
+                                        <VBox spacing="14.0">
+                                            <children>
+                                                <HBox alignment="CENTER_LEFT" spacing="12.0">
+                                                    <children>
+                                                        <Label text="Subject" styleClass="headline-sm"/>
+                                                        <Label fx:id="selectedCountLabel" text="0 SELECTED" styleClass="label-mono-sm, text-muted"/>
+                                                        <Region HBox.hgrow="ALWAYS"/>
+                                                        <Button text="Select all" styleClass="btn-link" onAction="#onSelectAllClick"/>
+                                                        <Label text="·" styleClass="text-muted"/>
+                                                        <Button text="Clear" styleClass="btn-link" onAction="#onClearSubjectsClick"/>
+                                                    </children>
+                                                </HBox>
+
+                                                <GridPane fx:id="subjectGrid" hgap="16.0" vgap="16.0">
+                                                    <columnConstraints>
+                                                        <ColumnConstraints percentWidth="50.0" hgrow="ALWAYS"/>
+                                                        <ColumnConstraints percentWidth="50.0" hgrow="ALWAYS"/>
+                                                    </columnConstraints>
+                                                </GridPane>
+                                            </children>
+                                        </VBox>
+
+                                        <VBox spacing="14.0">
+                                            <children>
+                                                <Label text="Difficulty" styleClass="headline-sm"/>
+                                                <HBox spacing="12.0">
+                                                    <children>
+                                                        <VBox fx:id="difficultyEasyCard" spacing="4.0" styleClass="difficulty-card" HBox.hgrow="ALWAYS" onMouseClicked="#onSelectEasy">
+                                                            <padding>
+                                                                <Insets top="14.0" right="16.0" bottom="14.0" left="16.0"/>
+                                                            </padding>
+                                                            <children>
+                                                                <Label text="Easy" styleClass="difficulty-title"/>
+                                                                <Label text="Definitions and recall." styleClass="body-sm, text-muted"/>
+                                                            </children>
+                                                        </VBox>
+
+                                                        <VBox fx:id="difficultyMediumCard" spacing="4.0" styleClass="difficulty-card, difficulty-card-selected" HBox.hgrow="ALWAYS" onMouseClicked="#onSelectMedium">
+                                                            <padding>
+                                                                <Insets top="14.0" right="16.0" bottom="14.0" left="16.0"/>
+                                                            </padding>
+                                                            <children>
+                                                                <Label text="Medium" styleClass="difficulty-title"/>
+                                                                <Label text="Applying concepts." styleClass="body-sm, text-muted"/>
+                                                            </children>
+                                                        </VBox>
+
+                                                        <VBox fx:id="difficultyHardCard" spacing="4.0" styleClass="difficulty-card" HBox.hgrow="ALWAYS" onMouseClicked="#onSelectHard">
+                                                            <padding>
+                                                                <Insets top="14.0" right="16.0" bottom="14.0" left="16.0"/>
+                                                            </padding>
+                                                            <children>
+                                                                <Label text="Hard" styleClass="difficulty-title"/>
+                                                                <Label text="Multi-step reasoning and tricky cases." styleClass="body-sm, text-muted"/>
+                                                            </children>
+                                                        </VBox>
+                                                    </children>
+                                                </HBox>
+                                            </children>
+                                        </VBox>
+
+                                        <VBox spacing="14.0">
+                                            <children>
+                                                <Label text="Number of questions" styleClass="headline-sm"/>
+                                                <HBox spacing="16.0" alignment="CENTER_LEFT">
+                                                    <children>
+                                                        <HBox spacing="4.0">
+                                                            <children>
+                                                                <Button fx:id="quickPick10" text="10" styleClass="quick-pick-btn" onAction="#onQuickPick10"/>
+                                                                <Button fx:id="quickPick20" text="20" styleClass="quick-pick-btn, quick-pick-btn-selected" onAction="#onQuickPick20"/>
+                                                                <Button fx:id="quickPick30" text="30" styleClass="quick-pick-btn" onAction="#onQuickPick30"/>
+                                                            </children>
+                                                        </HBox>
+
+                                                        <Region HBox.hgrow="ALWAYS"/>
+
+                                                        <HBox alignment="CENTER" spacing="12.0" styleClass="stepper-box">
+                                                            <padding>
+                                                                <Insets top="4.0" right="10.0" bottom="4.0" left="10.0"/>
+                                                            </padding>
+                                                            <children>
+                                                                <Button text="—" styleClass="stepper-btn" onAction="#onDecrementQuestions"/>
+                                                                <Label fx:id="questionCountValueLabel" text="20" styleClass="stepper-value"/>
+                                                                <Button text="+" styleClass="stepper-btn" onAction="#onIncrementQuestions"/>
+                                                            </children>
+                                                        </HBox>
+                                                    </children>
+                                                </HBox>
+                                            </children>
+                                        </VBox>
+                                    </children>
+                                </VBox>
+
+                                <VBox prefWidth="350.0" maxWidth="350.0" spacing="16.0">
+                                    <children>
+                                        <VBox styleClass="practice-receipt-card" spacing="16.0">
+                                            <padding>
+                                                <Insets top="20.0" right="20.0" bottom="20.0" left="20.0"/>
+                                            </padding>
+                                            <children>
+                                                <Label text="Your quiz" styleClass="headline-md"/>
+                                                <VBox styleClass="divider-hairline"/>
+
+                                                <HBox alignment="CENTER_LEFT">
+                                                    <children>
+                                                        <Label text="Subjects" styleClass="body-sm, text-muted"/>
+                                                        <Region HBox.hgrow="ALWAYS"/>
+                                                        <Label fx:id="receiptSubjectsLabel" text="None" styleClass="body-sm, text-medium"/>
+                                                    </children>
+                                                </HBox>
+
+                                                <HBox alignment="CENTER_LEFT">
+                                                    <children>
+                                                        <Label text="Difficulty" styleClass="body-sm, text-muted"/>
+                                                        <Region HBox.hgrow="ALWAYS"/>
+                                                        <Label fx:id="receiptDifficultyLabel" text="MEDIUM" styleClass="label-mono-sm"/>
+                                                    </children>
+                                                </HBox>
+
+                                                <HBox alignment="CENTER_LEFT">
+                                                    <children>
+                                                        <Label text="Questions" styleClass="body-sm, text-muted"/>
+                                                        <Region HBox.hgrow="ALWAYS"/>
+                                                        <Label fx:id="receiptQuestionsLabel" text="20" styleClass="label-mono-sm"/>
+                                                    </children>
+                                                </HBox>
+
+                                                <HBox alignment="CENTER_LEFT">
+                                                    <children>
+                                                        <Label text="Time limit" styleClass="body-sm, text-muted"/>
+                                                        <Region HBox.hgrow="ALWAYS"/>
+                                                        <Label fx:id="receiptTimeLimitLabel" text="25:00" styleClass="label-mono-sm, text-vermilion"/>
+                                                    </children>
+                                                </HBox>
+
+                                                <VBox styleClass="divider-hairline"/>
+
+                                                <Label text="Auto-submits when time runs out" styleClass="body-sm, text-muted"/>
+
+                                                <VBox fx:id="shortfallPane" spacing="4.0" styleClass="shortfall-banner" visible="false" managed="false">
+                                                    <children>
+                                                        <Label fx:id="shortfallMessageLabel"
+                                                               text="Only 10 questions are available for this selection. Your quiz will have 10 questions."
+                                                               styleClass="body-sm, text-vermilion" wrapText="true"/>
+                                                    </children>
+                                                </VBox>
+
+                                                <VBox fx:id="errorBanner" spacing="4.0" styleClass="shortfall-banner" visible="false" managed="false">
+                                                    <children>
+                                                        <Label fx:id="errorMessageLabel" text="" styleClass="body-sm, text-vermilion" wrapText="true"/>
+                                                    </children>
+                                                </VBox>
+
+                                                <VBox spacing="8.0" alignment="CENTER">
+                                                    <children>
+                                                        <Button fx:id="beginQuizButton" text="Begin quiz →" maxWidth="Infinity"
+                                                                styleClass="btn-primary" onAction="#onBeginQuizClick"/>
+                                                        <Label fx:id="hintLabel" text="Pick at least one subject" styleClass="body-xs, text-muted"/>
+                                                    </children>
+                                                </VBox>
+                                            </children>
+                                        </VBox>
+                                    </children>
+                                </VBox>
+                            </children>
+                        </HBox>
+                    </children>
+                </VBox>
+            </children>
+        </VBox>
+    </content>
+</ScrollPane>

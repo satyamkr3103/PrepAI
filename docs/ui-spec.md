@@ -209,63 +209,82 @@ An exhaustive audit of all 26 Stitch HTML screens (13 Light and 13 Dark) was con
 ---
 
 ### Screen 5: Practice Setup (`practice-setup.fxml`)
-* **Controller:** `com.prepai.controller.quiz.PracticeSetupController`
+* **Controller:** `com.prepai.controller.practice.PracticeSetupController`
 * **Layout & Sizing:**
-  * Page padding: `32px`, max content width: `1100px`.
-  * Section 1: Subject Selection (Grid of 8 category cards).
-    * Card size: `w-auto`, padding: `16px`. Shows Category name, real question count in DB, and user's historical accuracy (or "Unattempted" if 0 attempts).
-    * Multi-select with check indicator.
-    * Added convenience links directly underneath: `Select all` | `Clear`.
-  * Section 2: Difficulty Selection (3 horizontal cards: Easy, Medium, Hard). Single choice.
-  * Section 3: Question Count (Quick picks: `10 Qs`, `20 Qs`, `30 Qs` + Stepper `-` `[N]` `+` in steps of 5, min 5, max 50).
-  * Section 4: Summary Panel ("Your quiz receipt"): Shows enabled subjects list, target difficulty, question count, calculated time limit (`N × 75 seconds`), and "Begin quiz →" button.
+  * Page padding: `32px 40px`, max content width: `1100px`.
+  * Section 1: Subject Selection (Grid of 8 category cards in 4x2 layout, strictly preserving canonical `sort_order`: Java, OOP, DSA, Algorithms, DBMS, Operating Systems, Computer Networks, Aptitude).
+    * Card size: `w-auto`, padding: `16px 20px`. Shows Category name, real question count for currently selected difficulty (10 questions per subject), and user's historical accuracy (e.g. `80%` with horizontal progress bar, or `UNATTEMPTED`).
+    * Multi-select with terracotta active border and checkbox check indicator.
+    * Convenience links directly underneath: `Select all` · `Clear`.
+  * Section 2: Target Difficulty (3 segmented cards: Easy "Definitions and recall.", Medium "Applying concepts.", Hard "Multi-step reasoning and tricky cases."). Single selection.
+  * Section 3: Question Volume & Pacing:
+    * Quick pick buttons: `10 Qs`, `20 Qs`, `30 Qs`.
+    * Stepper control: `[-]` `[N]` `[+]` (5 to 30 questions in increments of 5).
+  * Section 4: Receipt Panel ("Your quiz", max width `360px`):
+    * Summary fields: Enabled subjects list ("None", single/pair, or `Subj1, Subj2 +N`), target difficulty (`EASY`, `MEDIUM`, `HARD`), effective question count, calculated time limit (`effectiveCount × 75 seconds`, formatted `MM:SS`), and auto-submit notice.
+    * Shortfall Notice Banner: Dynamic warning card displayed when available questions < requested count (`"Only {N} questions are available for this selection. Your quiz will have {N} questions."`), clamping effective count to `totalAvailable`.
+    * "Begin quiz →" Button: Primary CTA. Disabled when 0 subjects are selected. On click, prepares questions via `QuizService` on an asynchronous background Task and transitions to full-window Active Quiz.
 * **Data Sources & Logic:**
-  * Categories: `CategoryDao.findAll()`
-  * Category question count: `SELECT count(*) FROM questions WHERE category_id = ?`
-  * Historical accuracy per category: Derived from past attempts for the current user.
-  * Validation: Requires at least 1 category selected and available questions > 0. If available questions < requested count, an inline info box notifies the student and scales the question count to the maximum available.
+  * Categories and counts: `PracticeService.loadPractice(userId)` calling `CategoryDao.findAll()` and `QuestionDao.countByCategoryAndDifficulty()`.
+  * Historical accuracy per category: `AnalyticsDao.findCategoryAccuracy(userId)`.
 
 ---
 
 ### Screen 6: Active Quiz (`active-quiz.fxml`)
 * **Controller:** `com.prepai.controller.quiz.ActiveQuizController`
 * **Layout & Sizing:**
-  * Full window layout (no sidebar during active quiz to maximize focus).
-  * Top Bar: "Exit quiz" button, Category & Difficulty banner, Timer widget (`JetBrains Mono` 20px, turns Vermilion `#E4572E` when remaining time < 2:00).
-  * Center Split (Horizontal layout):
-    * Left Question Panel (Grow priority 1):
-      * Question index: `Question {current} of {total}`.
-      * Category & Difficulty badge.
-      * Question prompt text (`Newsreader` / `Geist` 18px).
-      * Option Cards: 4 stacked cards (A, B, C, D). Click selects option (ink green fill in light `#122018`, vermilion badge).
-      * Bottom action bar: `Previous`, `Clear selection`, `Next question`.
-    * Right Question Navigator Panel (Fixed width `280px`):
-      * Status legend: Answered (`lime/ink fill`), Unanswered (`outline`), Current (`vermilion outline`).
-      * 4-column wrap grid of question number squares (`01`, `02`, ...). Click jumps directly to question.
-      * Summary counts: Answered count, Unanswered count.
-      * `Submit quiz` button (Vermilion `#E4572E`, full width).
-  * Overlay StackPane: Covers root with `rgba(18, 32, 24, 0.45)` for modal dialogs.
+  * Full window layout (AppShell navigation hidden for uninterrupted focus).
+  * Top Bar (`active-quiz-top-bar`):
+    * Left: "← Exit quiz" button (triggers exit confirmation dialog).
+    * Center: Subject and difficulty breadcrumb (mono text, e.g. `DSA · DBMS · MEDIUM`).
+    * Right: Countdown timer card (`timer-box`), mono font (`JetBrains Mono` 18px), shifts to vermilion border and text (`timer-box-warning`) when remaining time <= 120 seconds (`02:00`).
+  * Progress Bar: 4px hairline bar (`quiz-progress-bar`) directly beneath top bar with progress label (`X of Y answered`).
+  * Two-Column Main Area:
+    * Left Question Panel (HBox.hgrow ALWAYS):
+      * Question index label: `QUESTION XX / YY` (mono uppercase, muted).
+      * Question Prompt: `QuestionTextView` with serif prose (`Newsreader Regular` 20px) and dedicated high-contrast code block cards for triple-backtick Markdown snippets (`JetBrains Mono` 13px, ink-green background `#0A130E`, rounded corners).
+      * Option Cards: 4 stacked cards (A, B, C, D). Click or keyboard shortcut selects the option (dark ink background in light mode, lime/vermilion indicator, `SELECTED` tag).
+      * Bottom Bar: `← Previous` button, `Clear selection` text link, `Next →` button (switches to `Submit quiz →` on the final question).
+    * Right Question Navigator (Fixed width `280px`):
+      * Title: "Question navigator".
+      * 5-column square button grid (`01` through `30`). Jump directly to any question. State styles: answered (dark ink filled), current active (vermilion border), unanswered (neutral outline).
+      * Legend: Answered count, Current active indicator, Unanswered count.
+      * `Submit quiz` secondary button.
+      * Helper note: "Auto-submits when time runs out".
+  * Keyboard Shortcuts:
+    * `A`, `B`, `C`, `D`: Select/toggle corresponding answer option.
+    * `N` / Right Arrow: Advance to next question.
+    * `P` / Left Arrow: Return to previous question.
+    * `Esc`: Dismiss open modal dialog safely without side effects.
+  * Window Close Interception: Intercepts `WindowEvent.WINDOW_CLOSE_REQUEST` while quiz is active, displaying exit confirmation before closing.
 * **Data Sources & Logic:**
-  * Question Loading: `QuizService.startQuiz(userId, selectedCategories, difficulty, count)` selects random questions via `Collections.shuffle` on a background Task.
-  * In-Memory State: `QuizSession` holds `List<Question>`, `Map<Integer, String> selectedAnswers`, remaining seconds, and start timestamp.
-  * Timer: `QuizTimer` running on a `ScheduledExecutorService` (1 second tick) dispatching to JavaFX UI thread via `Platform.runLater`.
+  * Question Session: Initialized via `QuizService.prepare(setup)` (shuffling with injected Random, shortfall clamping).
+  * State Machine: `QuizSession` tracks answers, navigation boundaries, answered count, and unanswered positions.
+  * Timer: `QuizTimer` driven by single-thread daemon ScheduledExecutorService, calculating deadline remaining seconds via `System.nanoTime()`, dispatching ticks and expiration safely to JavaFX thread.
 
 ---
 
-### Screens 7 & 8: Submit & Time's Up Dialogs (`submit-dialog.fxml` & `times-up-dialog.fxml`)
-* **Controller:** Embedded overlays managed by `ActiveQuizController`.
-* **Submit Dialog:**
-  * Message: "You've answered {answered} of {total} questions."
-  * If unanswered > 0: lists missing numbers: "Unanswered: Q4, Q9, Q15".
-  * Actions: `Keep reviewing` (closes overlay) | `Submit now →` (triggers background saving Task).
+### Screens 7 & 8: Submit, Time's Up, and Exit Dialogs
+* **Component:** `ModalOverlay` (reusable StackPane overlay with `modal-overlay-scrim` background `rgba(18,32,24,0.45)` in light, `rgba(10,18,14,0.65)` in dark, with `Esc` key safe handler).
+* **Submit Confirmation Dialog:**
+  * Card: `modal-card`, max width `480px`, centered.
+  * Headline: "Submit quiz?".
+  * Summary: "You've answered X of Y questions."
+  * Unanswered Warning: Displayed in vermilion if unanswered > 0: `"Unanswered: Q4, Q9, Q15"`.
+  * Actions: `Keep reviewing` (dismisses modal) | `Submit now` (transitions to "Submitting...", guarded by `SubmitGuard` against double submission).
 * **Time's Up Dialog:**
-  * Triggered automatically when `remainingSeconds == 0`.
-  * Message: "Time's up. Your answers have been submitted automatically."
-  * Progress: "Calculating your score..." while background Task saves attempt. Once saved, enables `View results →`.
-* **Data Saving Transaction:**
-  * SQL Transaction:
-    1. Insert into `quiz_attempts` (returns generated attempt ID).
-    2. Batch insert into `attempt_answers` for each question (records chosen option, correct option, `is_correct`, position).
+  * Headline: "Time's up".
+  * Summary: "Time has expired. Your answers have been submitted automatically."
+  * Progress: "CALCULATING YOUR SCORE..." with active progress indicator while background submission transaction saves attempt.
+  * Action: Enabled "View results →" button upon successful submission.
+* **Exit Confirmation Dialog:**
+  * Headline: "Exit quiz?".
+  * Summary: "Your answers won't be saved."
+  * Actions: `Keep going` (resumes quiz) | `Exit quiz` (cancels timer, cleans up listeners, returns to Practice Setup).
+* **Submission Transaction (`QuizService.submit`):**
+  * Atomically executed inside a single database transaction via `QuizAttemptDao.saveAttempt`:
+    1. Insert row into `quiz_attempts` (userId, difficulty, questionCount, timeLimitSeconds, timeTakenSeconds, correctCount, scorePercent, completedAt).
+    2. Batch insert into `attempt_answers` (attemptId, questionId, chosenOption, isCorrect, timeSpentSeconds, questionOrder).
 
 ---
 

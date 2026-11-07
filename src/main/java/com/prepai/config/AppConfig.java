@@ -12,6 +12,9 @@ public final class AppConfig {
     public static final double MIN_WINDOW_HEIGHT = 800.0;
 
     public static final int SECONDS_PER_QUESTION = 75;
+    public static final int MIN_QUESTIONS = 5;
+    public static final int MAX_QUESTIONS = 30;
+    public static final int TIMER_WARNING_SECONDS = 120;
     public static final int PBKDF2_ITERATIONS = 600000;
 
     private static boolean devMode = false;
@@ -22,6 +25,22 @@ public final class AppConfig {
 
     public static void setDevMode(boolean dev) {
         devMode = dev;
+    }
+
+    public static int getSecondsPerQuestion() {
+        if (devMode) {
+            String prop = System.getProperty("prepai.dev.secondsPerQuestion");
+            if (prop != null) {
+                try {
+                    int val = Integer.parseInt(prop.trim());
+                    if (val > 0) {
+                        return val;
+                    }
+                } catch (NumberFormatException ignored) {
+                }
+            }
+        }
+        return SECONDS_PER_QUESTION;
     }
 
     private AppConfig() {
