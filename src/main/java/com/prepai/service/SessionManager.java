@@ -30,3 +30,4 @@ public class SessionManager {
         this.currentUser = null;
     }
 }
+

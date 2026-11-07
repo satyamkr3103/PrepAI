@@ -61,3 +61,4 @@ class SessionManagerTest {
         assertNull(sessionManager.getCurrentUser());
     }
 }
+

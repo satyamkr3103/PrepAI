@@ -189,7 +189,7 @@ public class AppShellController extends BaseController {
     }
 
     private void setActiveNav(Button activeButton) {
-        Button[] buttons = {navDashboard, navPractice, navHistory, navAnalytics, navMock, navSettings};
+        Button[] buttons = new Button[]{navDashboard, navPractice, navHistory, navAnalytics, navMock, navSettings};
         for (Button btn : buttons) {
             if (btn != null) {
                 btn.getStyleClass().remove("sidebar-nav-item-active");

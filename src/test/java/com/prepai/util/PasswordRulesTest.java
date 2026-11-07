@@ -50,3 +50,4 @@ class PasswordRulesTest {
         assertTrue(PasswordRules.isValid("A1bcdefg"));
     }
 }
+

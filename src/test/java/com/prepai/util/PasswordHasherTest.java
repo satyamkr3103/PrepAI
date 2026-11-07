@@ -86,3 +86,4 @@ class PasswordHasherTest {
         assertTrue(defaultHasher.verify("QuickTest9", hash));
     }
 }
+

@@ -165,3 +165,4 @@ class AuthServiceTest {
         assertEquals("password", exPass.getField());
     }
 }
+
