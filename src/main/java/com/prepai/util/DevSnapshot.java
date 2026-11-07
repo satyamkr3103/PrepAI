@@ -160,7 +160,7 @@ public final class DevSnapshot {
             Scene scene = new Scene(root, width, height);
             ScreenNavigator navigator = new ScreenNavigator(scene, context);
 
-            AppShellController shell = loader.getController();
+            com.prepai.controller.shell.AppShellController shell = loader.getController();
             shell.setNavigator(navigator);
             shell.setAppContext(context);
             navigator.setAppShellController(shell);
