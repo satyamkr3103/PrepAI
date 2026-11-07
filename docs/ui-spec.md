@@ -106,9 +106,9 @@ An exhaustive audit of all 26 Stitch HTML screens (13 Light and 13 Dark) was con
 | **6** | **Active Quiz** | `src/main/resources/fxml/quiz/active-quiz.fxml` | `ActiveQuizController` | `QuizService`, `QuizTimer` | **Removed:** `Session #048`, `WEIGHT: 2.0 PTS`, in-quiz theoretical reference notes, proctor heartbeat / telemetry footer, "TURNS VERMILION" design note.<br>**Renamed:** Plain question index and timer display.<br>**Added:** Overlay stack pane for dialogs; clear answer action; vermilion timer < 2:00. |
 | **7** | **Submit Dialog** | `src/main/resources/fxml/quiz/submit-dialog.fxml` | Embedded in `ActiveQuizController` / Overlay | `QuizService`, `QuizAttemptDao` | **Removed:** `INTEGRITY HASH: SHA-256`, `GATE-CS-2025` test code, telemetry footer.<br>**Renamed:** "Submit Quiz?" with clear unanswered count.<br>**Added:** Background Task execution during submit. |
 | **8** | **Time's Up Dialog**| `src/main/resources/fxml/quiz/times-up-dialog.fxml` | Embedded in `ActiveQuizController` / Overlay | `QuizService`, `QuizAttemptDao` | **Removed:** Proctor audio/keystroke telemetry, SHA-256 capture signatures, jargon about "sealed buffer".<br>**Renamed:** "Time's up" with auto-save notification.<br>**Added:** "Calculating your score..." progress state enabling "View results →". |
-| **9** | **Quiz Results** | `src/main/resources/fxml/quiz/quiz-results.fxml` | `QuizResultsController` | `QuizService`, `QuizAttemptDao`, `QuestionDao` | **Removed:** `REPORT_REF`, `BENCHMARK`, percentiles, `RELIABILITY INDEX`, `CREDIT YIELD`, fake mastery levels.<br>**Renamed:** "Quiz Results", "Score breakdown", "Your answer", "Correct answer".<br>**Added:** Real delta comparison against user's past average score (omitted if first attempt). |
-| **10**| **Answer Review** | `src/main/resources/fxml/quiz/answer-review.fxml` | `AnswerReviewController` | `QuizService`, `QuizAttemptDao`, `QuestionDao` | **Removed:** `SESSION #DBMS-8402`, weightings, concept ID tags, "Drill Normalization (5 Qs)" button.<br>**Renamed:** Filter chips to `All (N)`, `Incorrect (N)`, `Correct (N)`.<br>**Added:** Question index navigator syncing to filtered items. |
-| **11**| **Past Attempts** | `src/main/resources/fxml/history/past-attempts.fxml` | `PastAttemptsController` | `HistoryService`, `QuizAttemptDao`, `CategoryDao` | **Removed:** "Archive Dossier" jargon, `LEDGER` header, fake cumulative duration placeholders.<br>**Renamed:** Table header to "Action" / "Review →".<br>**Added:** Real 12-items-per-page pagination, Subject & Difficulty filters. |
+| **9** | **Quiz Results** | `src/main/resources/fxml/quiz/quiz-results.fxml` | `QuizResultsController` | `AttemptService`, `QuizAttemptDao`, `AnalyticsDao`, `CategoryDao` | **Removed:** `REPORT_REF`, `BENCHMARK`, percentiles, `RELIABILITY INDEX`, `CREDIT YIELD`, fake mastery levels.<br>**Renamed:** "Quiz Results", "Score breakdown", "Your answer", "Correct answer".<br>**Added:** Real delta comparison against user's past average score (omitted if first attempt). |
+| **10**| **Answer Review** | `src/main/resources/fxml/quiz/answer-review.fxml` | `AnswerReviewController` | `AttemptService`, `QuizAttemptDao`, `QuestionDao`, `CategoryDao` | **Removed:** `SESSION #DBMS-8402`, weightings, concept ID tags, "Drill Normalization (5 Qs)" button.<br>**Renamed:** Filter chips to `All (N)`, `Incorrect (N)`, `Correct (N)`.<br>**Added:** Question index navigator syncing to filtered items. |
+| **11**| **Past Attempts** | `src/main/resources/fxml/attempts/past-attempts.fxml` | `PastAttemptsController` | `AttemptService`, `QuizAttemptDao`, `AnalyticsDao`, `CategoryDao` | **Removed:** "Archive Dossier" jargon, `LEDGER` header, fake cumulative duration placeholders.<br>**Renamed:** Table header to "Action" / "Review →".<br>**Added:** Real 12-items-per-page pagination, Subject & Difficulty filters. |
 | **12**| **Progress Analytics**| `src/main/resources/fxml/analytics/analytics.fxml` | `AnalyticsController` | `AnalyticsService`, `QuizAttemptDao`, `CategoryDao` | **Removed:** `COHORT: CS-2025`, `RECORD ID`, unit jargon, `SIGMA ±12.4%` deviation, fake cohort baseline comparisons.<br>**Renamed:** "Progress Analytics", "Score History", "Category Performance".<br>**Added:** Real LineChart (Last 10 / Last 30 / All) and real sorted BarChart. |
 | **13**| **Mock Interview** | `src/main/resources/fxml/mock/mock-interview.fxml` | `MockInterviewController` | None (Static presentation) | **Removed:** Fake interview setup, microphone test, audio waveform, fake syllabus alignment checklists.<br>**Renamed:** "Mock Interview (Planned)", "Next Phase Expansion".<br>**Added:** Disabled "Start interview (Planned)" button; clear list of planned AI features. |
 | **14**| **Settings** | `src/main/resources/fxml/settings/settings.fxml` | `SettingsController` | `SessionManager`, `ThemeManager`, `UserPreferenceDao` | **Removed:** Fake institutional gateway, username/handle read-only input, version control ledgers.<br>**Renamed:** Dark theme labeled as fully working "Dark Theme" (not "Coming Soon").<br>**Added:** Working instant theme radio toggle (Light / Dark) saved to SQLite. |
@@ -291,66 +291,106 @@ An exhaustive audit of all 26 Stitch HTML screens (13 Light and 13 Dark) was con
 ### Screen 9: Quiz Results (`quiz-results.fxml`)
 * **Controller:** `com.prepai.controller.quiz.QuizResultsController`
 * **Layout & Sizing:**
-  * Content padding: `32px`.
-  * Header Banner: Score Percentage (Newsreader 56px, Vermilion or Lime if >= 75%).
-  * Comparison Subtitle: `{X} points above/below your average` (calculated strictly against PRIOR submitted attempts, excluding the current attempt; completely omitted if this is the student's first attempt).
-  * Metrics Grid:
-    * Correct Responses (Count)
-    * Incorrect Responses (Count)
-    * Unanswered Count (Count)
-    * Time Taken (e.g. `14m 22s / 25m 00s limit`)
-  * Question-by-Question Audit Grid: 20 clickable square blocks (Lime = correct, Vermilion/Outline = incorrect or unanswered). Clicking any square navigates directly to that question in Answer Review.
-  * Action Bar: `Review all answers →` | `Back to Dashboard` | `Retake Quiz`.
+  * Content container: `VBox` (maxWidth `960px`, padding `32px 48px 48px 48px`, alignment `TOP_CENTER`).
+  * Mono summary line: `<Subjects> · <DIFFICULTY> · <d Mon>` (JetBrains Mono 12px uppercase, text-muted).
+  * Hero Score Card: `card-raised` with padding `40px 48px`, containing:
+    * Left side: "YOUR SCORE" label, huge italic serif score (`Newsreader Italic ~110px`, ink text).
+    * Vertical hairline divider: `Separator` with orientation `VERTICAL`.
+    * Right side: Hairline metrics list:
+      * Correct count (Geist SemiBold 18px).
+      * Incorrect count (Geist SemiBold 18px) with small subtext `N not answered` underneath when `notAnswered > 0`.
+      * Time taken `Xm Ys` with subtext `of Z allowed`.
+      * When auto-submitted: Vermilion subtext `"Submitted automatically when time ran out."`
+  * Comparison line: Newsreader Italic 18px formatted via `ScoreComparison.format(scorePercent, priorAverage)` (e.g. `22 points above your average of 73%`); completely omitted when there is no prior attempt.
+  * Legend: Row with Correct (ink square), Incorrect (vermilion square), Not answered (vermilion outline square).
+  * Question Squares Grid: Row/flow of 36x36px question squares (spacing 8px, wrapping up to 30), numbered with 1-based index. Tooltip: `"Question N · Correct/Incorrect/Not answered"`. Clicking any square navigates to Answer Review at that question position with the "All" filter active.
+  * Action Buttons:
+    * `Review answers →` (vermilion filled button, height 40px).
+    * `Start another quiz` (outline secondary button, prefills Practice Setup with identical subjects, difficulty, and question count).
+    * `Back to dashboard` (underlined text link).
 * **Data Sources & Logic:**
-  * Loaded via `QuizService.getAttemptDetails(attemptId)`.
-  * Baseline comparison query:
-    ```sql
-    SELECT AVG(score_percent) FROM quiz_attempts
-    WHERE user_id = ? AND id != ?
-    ```
+  * Method: `AttemptService.loadResult(userId, attemptId)` -> `ResultData`
+  * SQL:
+    * Attempt summary: `SELECT * FROM quiz_attempts WHERE id = ?`
+    * Categories: `SELECT c.name FROM categories c JOIN quiz_attempt_categories qac ON c.id = qac.category_id WHERE qac.attempt_id = ? ORDER BY c.sort_order ASC`
+    * Position statuses: `SELECT q.id, q.category_id, q.difficulty, q.question_text, q.option_a, q.option_b, q.option_c, q.option_d, q.correct_option, q.explanation, qaa.position, qaa.selected_option, qaa.is_correct FROM quiz_attempt_answers qaa JOIN questions q ON q.id = qaa.question_id WHERE qaa.attempt_id = ? ORDER BY qaa.position ASC`
+    * Prior average:
+      ```sql
+      SELECT AVG(qa.score_percent)
+      FROM quiz_attempts cur
+      JOIN quiz_attempts qa ON qa.user_id = cur.user_id
+        AND (qa.submitted_at < cur.submitted_at OR (qa.submitted_at = cur.submitted_at AND qa.id < cur.id))
+      WHERE cur.id = ? AND cur.user_id = ?
+      ```
 
 ---
 
 ### Screen 10: Answer Review (`answer-review.fxml`)
-* **Controller:** `com.prepai.controller.quiz.AnswerReviewController`
+* **Controller:** `com.prepai.controller.review.AnswerReviewController`
 * **Layout & Sizing:**
-  * Two-column review desk (Left list: `320px`, Right inspection pane: `grow`).
-  * Filter Chips at top of list: `ALL (20)` | `INCORRECT (3)` | `CORRECT (17)`.
-  * Left Question List: Rows showing `Q01`, category, and pass/fail icon.
-  * Right Question Inspection Pane:
-    * Question prompt.
-    * Options A–D:
-      * User's correct answer: Lime outline & badge with "YOUR ANSWER / CORRECT".
-      * User's incorrect answer: Vermilion outline & badge with "YOUR ANSWER".
-      * Correct answer: Lime badge with "CORRECT ANSWER".
-      * Other options: Plain muted borders.
-    * Explanation Card: "EXPLANATION" header (JetBrains Mono 11px uppercase), verified factual explanation text.
-    * Navigation Footer: `← Previous Question` | `Next Question →`.
+  * Top navigation bar:
+    * Left: `← Results` link button.
+    * Center: Title `<Subjects> · <Difficulty> · <date>` (e.g. `Java, OOP · Medium · 8 Nov 2026`).
+    * Right: Segmented filter `All (N) | Incorrect (N) | Correct (N)`. A segment with 0 matches is disabled.
+  * Two-column split layout:
+    * Left Rail: Scrollable question list (`prefWidth 170px`) with cards for each question in the active filter. Each card shows 1-based question number and SVG icon (tick `Icons.CHECK` for correct, cross `Icons.CLOSE` for incorrect/unanswered). The active question is highlighted.
+    * Main Inspection Pane:
+      * Mono position counter: `QUESTION X OF Y` (preserving original 1-based quiz position).
+      * Question text: Rendered through `QuestionTextView` supporting multi-line fenced code snippets in JetBrains Mono and inline `code` spans.
+      * Four options A–D in stored database order:
+        * Correct option: Lime left indicator bar (4px) + tag `CORRECT ANSWER` in success token.
+        * Selected wrong choice: Vermilion left indicator bar (4px) + tag `YOUR ANSWER`.
+        * Selected correct choice: Lime left indicator bar (4px) + both `CORRECT ANSWER` and `YOUR ANSWER` tags.
+        * Unanswered question: Vermilion mono banner `NOT ANSWERED` displayed above options, with correct answer still marked.
+      * Explanation Card: `card-raised` with headline "Explanation" and Newsreader body text.
+      * Bottom Nav: `← Previous` and `Next →` buttons bound to left/right arrow keys; disabled at filter bounds.
 * **Data Sources & Logic:**
-  * Query: `attempt_answers` joined with `questions` for the given `attempt_id`.
-  * In-memory filtering using Java Streams (`filter(a -> filterMode.matches(a))`).
+  * Method: `AttemptService.loadReview(userId, attemptId)` -> `ReviewData`
+  * Pure helper: `ReviewNavigator` manages filter-aware indexing, boundary checks, and active item preservation.
 
 ---
 
 ### Screen 11: Past Attempts (`past-attempts.fxml`)
-* **Controller:** `com.prepai.controller.history.PastAttemptsController`
+* **Controller:** `com.prepai.controller.attempts.PastAttemptsController`
 * **Layout & Sizing:**
-  * Top Filters Bar: Subject ComboBox ("All Subjects" + categories), Difficulty ComboBox ("All Difficulties", Easy, Medium, Hard), "Reset filters" button.
-  * Summary Cards (Real database totals): Quizzes Taken, Average Score, Personal Best, Total Practice Time.
-  * TableView (12 rows per page with pagination controls `← Prev` `[Page 1 of N]` `Next →`):
-    * Columns: `Date`, `Subject(s)`, `Difficulty`, `Score (%)`, `Correct / Total`, `Duration`, `Action` (`Review →` link).
+  * Content container: `ScrollPane` with maxWidth `1100px`, padding `32px 48px 48px 48px`.
+  * Title: "Past attempts" (headline-lg).
+  * Summary strip (from user's entire history): `%d QUIZZES · AVERAGE %s · BEST %s` (or `— QUIZZES · AVERAGE — · BEST —`).
+  * Filter bar (`attempts-filter-bar`):
+    * Subject ComboBox: `All subjects` + 8 categories in `sort_order`.
+    * Difficulty ComboBox: `All difficulties`, `Easy`, `Medium`, `Hard`.
+  * Table: 12 rows per page, hairline row dividers, mono numerals, hover highlight.
+    * Sortable header buttons with SVG direction arrows (`Icons.ARROW_UP`, `Icons.ARROW_DOWN`): DATE, DIFFICULTY, SCORE, CORRECT, TIME TAKEN. Default is Date descending. Clicking active header flips direction. SUBJECT is not sortable.
+    * Columns:
+      * DATE: Relative timestamp (e.g. `Today, 08:00`, `6 Nov, 23:20`).
+      * SUBJECT: Comma-separated category names (first 2, followed by `(+N)`).
+      * DIFFICULTY: Text tag in pill style (`EASY`, `MEDIUM`, `HARD`).
+      * SCORE: Whole percentage number + 50px mini ink progress bar.
+      * CORRECT: Fraction `X / Y`.
+      * TIME TAKEN: Duration formatted as `Xm Ys`.
+      * Action: `Review →` link button navigating to Answer Review at Question 1.
+  * Pagination row: Mono label `%d–%d of %d` (e.g. `1–12 of 23`), Previous and Next secondary buttons.
+  * Empty States:
+    * New user (0 attempts total): `card-raised` displaying "No quizzes yet."
+    * Filter with 0 matches: `card-raised` displaying "No quizzes match these filters." with "Clear filters" link.
+  * Responsive Behavior: At 1280x800 and 1440x900, page scrolls vertically with zero horizontal scroll.
 * **Data Sources & Logic:**
-  * Summary queries: `COUNT(*)`, `AVG(score_percent)`, `MAX(score_percent)`, `SUM(time_taken_seconds)` from `quiz_attempts` where `user_id = ?`.
-  * Paginated query:
+  * Summary strip: `SqliteAnalyticsDao.overallStats(userId)`
+  * Paginated query: `AttemptService.loadHistory(userId, query)` -> `SqliteQuizAttemptDao.findPage(userId, query)`
     ```sql
-    SELECT id, subjects_label, difficulty, score_percent, correct_count, question_count, time_taken_seconds, submitted_at
-    FROM quiz_attempts
-    WHERE user_id = ?
-      AND (? IS NULL OR subjects_label LIKE ?)
-      AND (? IS NULL OR difficulty = ?)
-    ORDER BY submitted_at DESC
+    SELECT qa.id, qa.user_id, qa.difficulty, qa.question_count, qa.time_limit_seconds,
+           qa.time_taken_seconds, qa.score_percent, qa.correct_count, qa.wrong_count,
+           qa.auto_submitted, qa.created_at, qa.submitted_at
+    FROM quiz_attempts qa
+    WHERE qa.user_id = ?
+      [AND EXISTS (SELECT 1 FROM quiz_attempt_categories qac WHERE qac.attempt_id = qa.id AND qac.category_id = ?)]
+      [AND qa.difficulty = ?]
+    ORDER BY
+      [CASE qa.difficulty WHEN 'EASY' THEN 1 WHEN 'MEDIUM' THEN 2 WHEN 'HARD' THEN 3 END [ASC|DESC] | qa.submitted_at | qa.score_percent | qa.correct_count | qa.time_taken_seconds],
+      qa.submitted_at DESC, qa.id DESC
     LIMIT ? OFFSET ?
     ```
+  * Filtered count: `SqliteQuizAttemptDao.countFiltered(userId, query)` using matching WHERE criteria.
 
 ---
 

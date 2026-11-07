@@ -1,0 +1,94 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<?import javafx.geometry.Insets?>
+<?import javafx.scene.control.Button?>
+<?import javafx.scene.control.Label?>
+<?import javafx.scene.control.ProgressIndicator?>
+<?import javafx.scene.control.ScrollPane?>
+<?import javafx.scene.control.Separator?>
+<?import javafx.scene.layout.HBox?>
+<?import javafx.scene.layout.Priority?>
+<?import javafx.scene.layout.Region?>
+<?import javafx.scene.layout.StackPane?>
+<?import javafx.scene.layout.VBox?>
+
+<VBox fx:id="reviewRootNode" spacing="0" xmlns="http://javafx.com/javafx/21" xmlns:fx="http://javafx.com/fxml/1"
+      fx:controller="com.prepai.controller.review.AnswerReviewController">
+    <StackPane VBox.vgrow="ALWAYS">
+        <VBox fx:id="loadingPane" alignment="CENTER" spacing="16" minHeight="500">
+            <ProgressIndicator maxWidth="40" maxHeight="40"/>
+            <Label fx:id="loadingTextLabel" styleClass="body-md, text-muted"/>
+        </VBox>
+
+        <VBox fx:id="errorPane" alignment="CENTER" spacing="16" minHeight="500" visible="false" managed="false">
+            <Label fx:id="errorTextLabel" styleClass="body-md, text-error"/>
+            <Button fx:id="retryButton" onAction="#onRetryClick" styleClass="btn-secondary"/>
+        </VBox>
+
+        <VBox fx:id="contentPane" spacing="0" VBox.vgrow="ALWAYS" visible="false" managed="false">
+            <HBox spacing="20" alignment="CENTER_LEFT" styleClass="review-top-bar">
+                <padding>
+                    <Insets top="14" right="32" bottom="14" left="32"/>
+                </padding>
+                <Button fx:id="backToResultsBtn" onAction="#onBackToResultsClick" styleClass="btn-ghost"/>
+                <Separator orientation="VERTICAL"/>
+                <Label fx:id="sessionTitleLabel" styleClass="headline-sm"/>
+                <Region HBox.hgrow="ALWAYS"/>
+                <HBox spacing="4" styleClass="segmented-group">
+                    <Button fx:id="filterAllBtn" onAction="#onFilterAllClick" styleClass="segmented-btn"/>
+                    <Button fx:id="filterIncorrectBtn" onAction="#onFilterIncorrectClick" styleClass="segmented-btn"/>
+                    <Button fx:id="filterCorrectBtn" onAction="#onFilterCorrectClick" styleClass="segmented-btn"/>
+                </HBox>
+            </HBox>
+
+            <HBox spacing="0" VBox.vgrow="ALWAYS">
+                <ScrollPane fitToWidth="true" hbarPolicy="NEVER" styleClass="review-nav-scroll" minWidth="200" maxWidth="240">
+                    <VBox fx:id="navListContainer" spacing="4">
+                        <padding>
+                            <Insets top="16" right="12" bottom="16" left="12"/>
+                        </padding>
+                    </VBox>
+                </ScrollPane>
+
+                <Separator orientation="VERTICAL"/>
+
+                <ScrollPane fitToWidth="true" hbarPolicy="NEVER" HBox.hgrow="ALWAYS" styleClass="dashboard-scroll-pane">
+                    <VBox spacing="20" maxWidth="900">
+                        <padding>
+                            <Insets top="28" right="48" bottom="40" left="48"/>
+                        </padding>
+
+                        <Label fx:id="noQuestionsLabel" styleClass="body-lg, text-muted" visible="false" managed="false"/>
+
+                        <VBox fx:id="questionDetailsBox" spacing="20">
+                            <VBox spacing="6">
+                                <Label fx:id="questionPosLabel" styleClass="label-mono-sm, text-muted"/>
+                                <Label fx:id="notAnsweredBanner" styleClass="label-mono-md, text-vermilion" visible="false" managed="false"/>
+                            </VBox>
+
+                            <VBox fx:id="questionTextContainer"/>
+
+                            <VBox fx:id="optionsContainer" spacing="12"/>
+
+                            <VBox fx:id="explanationCard" spacing="10" styleClass="card-raised">
+                                <padding>
+                                    <Insets top="20" right="24" bottom="20" left="24"/>
+                                </padding>
+                                <Label fx:id="explanationTitleLabel" styleClass="label-mono-sm, text-muted"/>
+                                <Label fx:id="explanationBodyLabel" styleClass="body-md" wrapText="true"/>
+                            </VBox>
+
+                            <HBox spacing="16" alignment="CENTER_LEFT">
+                                <padding>
+                                    <Insets top="8"/>
+                                </padding>
+                                <Button fx:id="prevBtn" onAction="#onPreviousClick" styleClass="btn-secondary"/>
+                                <Button fx:id="nextBtn" onAction="#onNextClick" styleClass="btn-secondary"/>
+                            </HBox>
+                        </VBox>
+                    </VBox>
+                </ScrollPane>
+            </HBox>
+        </VBox>
+    </StackPane>
+</VBox>

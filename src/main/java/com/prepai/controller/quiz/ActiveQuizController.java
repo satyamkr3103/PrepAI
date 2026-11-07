@@ -768,7 +768,7 @@ public class ActiveQuizController extends BaseController {
             navigator.showAppShell();
             AppShellController shell = navigator.getAppShellController();
             if (shell != null) {
-                shell.showResultsPlaceholder(attemptId);
+                shell.showResults(attemptId);
             }
         }
     }

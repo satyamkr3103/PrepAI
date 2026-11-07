@@ -3,13 +3,13 @@ package com.prepai.controller.shell;
 import com.prepai.config.AppConfig;
 import com.prepai.config.AppContext;
 import com.prepai.controller.BaseController;
+import com.prepai.controller.attempts.PastAttemptsController;
 import com.prepai.controller.dashboard.DashboardController;
 import com.prepai.controller.practice.PracticeSetupController;
-import com.prepai.exception.DatabaseException;
-import com.prepai.model.QuizAttempt;
-import com.prepai.model.QuizSetup;
+import com.prepai.controller.quiz.QuizResultsController;
+import com.prepai.controller.review.AnswerReviewController;
+import com.prepai.model.ReviewFilter;
 import com.prepai.model.User;
-import com.prepai.util.DisplayFormat;
 import com.prepai.util.Icons;
 import com.prepai.util.ScreenNavigator;
 import javafx.fxml.FXML;
@@ -49,6 +49,9 @@ public class AppShellController extends BaseController {
     @FXML private Button logoutButton;
 
     private DashboardController currentDashboardController;
+    private QuizResultsController currentResultsController;
+    private AnswerReviewController currentReviewController;
+    private PastAttemptsController currentPastAttemptsController;
 
     @Override
     public void onInit() {
@@ -73,12 +76,12 @@ public class AppShellController extends BaseController {
 
     private void setIcon(Button button, Icons.IconType iconType) {
         if (button != null) {
-            SVGPath icon = Icons.create(iconType, 16, "-color-sidebar-muted");
+            SVGPath icon = Icons.create(iconType, 18, "-color-sidebar-muted");
             button.setGraphic(icon);
         }
     }
 
-    private void setupUserBlock() {
+    public void setupUserBlock() {
         AppContext context = appContext != null ? appContext : AppContext.getInstance();
         User currentUser = context != null && context.getSessionManager() != null
                 ? context.getSessionManager().getCurrentUser()
@@ -96,24 +99,33 @@ public class AppShellController extends BaseController {
             }
         } else if (AppConfig.isDevMode()) {
             if (userNameLabel != null) {
-                userNameLabel.setText("Ananya Kumar");
+                userNameLabel.setText("Demo User");
             }
             if (userEmailLabel != null) {
                 userEmailLabel.setText("demo@example.com");
             }
             if (userInitialsLabel != null) {
-                userInitialsLabel.setText("AK");
+                userInitialsLabel.setText("DU");
             }
-        } else {
-            if (userNameLabel != null) {
-                userNameLabel.setText("");
-            }
-            if (userEmailLabel != null) {
-                userEmailLabel.setText("");
-            }
-            if (userInitialsLabel != null) {
-                userInitialsLabel.setText("--");
-            }
+        }
+    }
+
+    private void deactivateCurrentViews() {
+        if (currentDashboardController != null) {
+            currentDashboardController.deactivate();
+            currentDashboardController = null;
+        }
+        if (currentResultsController != null) {
+            currentResultsController.deactivate();
+            currentResultsController = null;
+        }
+        if (currentReviewController != null) {
+            currentReviewController.deactivate();
+            currentReviewController = null;
+        }
+        if (currentPastAttemptsController != null) {
+            currentPastAttemptsController.deactivate();
+            currentPastAttemptsController = null;
         }
     }
 
@@ -129,13 +141,11 @@ public class AppShellController extends BaseController {
 
     @FXML
     public void onHistoryClick() {
-        showHistoryPlaceholder();
+        showPastAttempts();
     }
 
     public void showPractice() {
-        if (currentDashboardController != null) {
-            currentDashboardController.deactivate();
-        }
+        deactivateCurrentViews();
         setActiveNav(navPractice);
 
         try {
@@ -153,73 +163,74 @@ public class AppShellController extends BaseController {
         }
     }
 
-    public void showPracticePlaceholder() {
-        showPractice();
-    }
-
-    public void showResultsPlaceholder(int attemptId) {
-        if (currentDashboardController != null) {
-            currentDashboardController.deactivate();
-        }
+    public void showResults(int attemptId) {
+        deactivateCurrentViews();
         setActiveNav(navHistory);
 
         AppContext context = appContext != null ? appContext : AppContext.getInstance();
         context.getNavigationState().setLastAttemptId(attemptId);
 
-        java.util.Optional<QuizAttempt> optAttempt;
         try {
-            optAttempt = context.getQuizAttemptDao().findById(attemptId);
-        } catch (DatabaseException e) {
-            LOGGER.log(Level.SEVERE, "Failed to read saved attempt " + attemptId + " from database", e);
-            optAttempt = java.util.Optional.empty();
+            FXMLLoader loader = new FXMLLoader(getClass().getResource("/fxml/quiz/quiz-results.fxml"));
+            Parent root = loader.load();
+
+            QuizResultsController controller = loader.getController();
+            controller.setNavigator(navigator);
+            controller.setAppShellController(this);
+            controller.setAppContext(context);
+            this.currentResultsController = controller;
+            controller.onInit(attemptId);
+
+            setContent(root);
+        } catch (IOException e) {
+            LOGGER.log(Level.SEVERE, "Failed to load quiz-results.fxml", e);
         }
+    }
 
-        VBox card = new VBox();
-        card.getStyleClass().add("placeholder-card");
-        card.setSpacing(16.0);
-        card.setMaxWidth(500.0);
-        card.setAlignment(Pos.CENTER);
+    public void showReview(int attemptId, int position, ReviewFilter filter) {
+        deactivateCurrentViews();
+        setActiveNav(navHistory);
 
-        Label title = new Label("Quiz saved");
-        title.getStyleClass().add("headline-md");
+        AppContext context = appContext != null ? appContext : AppContext.getInstance();
+        context.getNavigationState().setTargetAttemptId(attemptId);
+        context.getNavigationState().setStartPosition(position);
 
-        Label attemptLabel = new Label("Attempt #" + attemptId);
-        attemptLabel.getStyleClass().addAll("label-mono-sm", "text-muted");
+        try {
+            FXMLLoader loader = new FXMLLoader(getClass().getResource("/fxml/quiz/answer-review.fxml"));
+            Parent root = loader.load();
 
-        VBox statsBox = new VBox();
-        statsBox.setSpacing(8.0);
-        statsBox.setAlignment(Pos.CENTER);
+            AnswerReviewController controller = loader.getController();
+            controller.setNavigator(navigator);
+            controller.setAppShellController(this);
+            controller.setAppContext(context);
+            this.currentReviewController = controller;
+            controller.onInit(attemptId, position, filter);
 
-        if (optAttempt.isPresent()) {
-            QuizAttempt qa = optAttempt.get();
-            Label scoreLabel = new Label("Score: " + DisplayFormat.percent(qa.getScorePercent()));
-            scoreLabel.getStyleClass().add("headline-sm");
-
-            Label breakdown = new Label(qa.getCorrectCount() + " correct · "
-                    + qa.getWrongCount() + " incorrect · "
-                    + qa.getUnansweredCount() + " unanswered");
-            breakdown.getStyleClass().addAll("body-md", "text-muted");
-
-            Label timeLabel = new Label("Time taken: " + DisplayFormat.duration(qa.getTimeTakenSeconds()));
-            timeLabel.getStyleClass().addAll("label-mono-sm", "text-muted");
-
-            statsBox.getChildren().addAll(scoreLabel, breakdown, timeLabel);
-        } else {
-            Label notFound = new Label("Attempt #" + attemptId + " saved successfully.");
-            notFound.getStyleClass().add("body-md");
-            statsBox.getChildren().add(notFound);
+            setContent(root);
+        } catch (IOException e) {
+            LOGGER.log(Level.SEVERE, "Failed to load answer-review.fxml", e);
         }
+    }
 
-        Button backButton = new Button("Back to dashboard");
-        backButton.getStyleClass().add("btn-primary");
-        backButton.setOnAction(e -> showDashboard());
+    public void showPastAttempts() {
+        deactivateCurrentViews();
+        setActiveNav(navHistory);
 
-        card.getChildren().addAll(title, attemptLabel, statsBox, backButton);
+        try {
+            FXMLLoader loader = new FXMLLoader(getClass().getResource("/fxml/attempts/past-attempts.fxml"));
+            Parent root = loader.load();
 
-        StackPane wrapper = new StackPane(card);
-        wrapper.setAlignment(Pos.CENTER);
-        wrapper.setPadding(new Insets(48.0));
-        setContent(wrapper);
+            PastAttemptsController controller = loader.getController();
+            controller.setNavigator(navigator);
+            controller.setAppShellController(this);
+            controller.setAppContext(appContext != null ? appContext : AppContext.getInstance());
+            this.currentPastAttemptsController = controller;
+            controller.onInit();
+
+            setContent(root);
+        } catch (IOException e) {
+            LOGGER.log(Level.SEVERE, "Failed to load past-attempts.fxml", e);
+        }
     }
 
     @FXML
@@ -249,9 +260,7 @@ public class AppShellController extends BaseController {
     }
 
     public void showDashboard() {
-        if (currentDashboardController != null) {
-            currentDashboardController.deactivate();
-        }
+        deactivateCurrentViews();
         setActiveNav(navDashboard);
 
         try {
@@ -271,38 +280,8 @@ public class AppShellController extends BaseController {
         }
     }
 
-    public void showReviewPlaceholder(int attemptId) {
-        if (currentDashboardController != null) {
-            currentDashboardController.deactivate();
-        }
-        setActiveNav(null);
-
-        Node node = createPlaceholderNode(
-                "Answer Review",
-                "Detailed question-by-question review for Attempt #" + attemptId + " will be activated in Phase 5.",
-                "Review inspection view with question audit grid."
-        );
-        setContent(node);
-    }
-
-    public void showHistoryPlaceholder() {
-        if (currentDashboardController != null) {
-            currentDashboardController.deactivate();
-        }
-        setActiveNav(navHistory);
-
-        Node node = createPlaceholderNode(
-                "Past Attempts",
-                "Attempt history filter and audit desk will be activated in Phase 5.",
-                "Paginated attempt history with difficulty and score sorting."
-        );
-        setContent(node);
-    }
-
     public void showAnalyticsPlaceholder() {
-        if (currentDashboardController != null) {
-            currentDashboardController.deactivate();
-        }
+        deactivateCurrentViews();
         setActiveNav(navAnalytics);
 
         Node node = createPlaceholderNode(
@@ -314,9 +293,7 @@ public class AppShellController extends BaseController {
     }
 
     public void showMockPlaceholder() {
-        if (currentDashboardController != null) {
-            currentDashboardController.deactivate();
-        }
+        deactivateCurrentViews();
         setActiveNav(navMock);
 
         Node node = createPlaceholderNode(
@@ -328,68 +305,60 @@ public class AppShellController extends BaseController {
     }
 
     public void showSettingsPlaceholder() {
-        if (currentDashboardController != null) {
-            currentDashboardController.deactivate();
-        }
+        deactivateCurrentViews();
         setActiveNav(navSettings);
 
         Node node = createPlaceholderNode(
                 "Settings",
-                "User preferences and configuration panel will be activated in Phase 7.",
-                "Theme switcher, profile details, and database diagnostic tools."
+                "Application preferences and account management will be activated in Phase 7.",
+                "Password changes, theme selection, and profile configuration."
         );
         setContent(node);
     }
 
     private Node createPlaceholderNode(String title, String subtitle, String details) {
-        VBox box = new VBox(16.0);
-        box.setAlignment(Pos.CENTER);
-        box.setMaxWidth(600.0);
-        box.getStyleClass().add("card");
-        box.setPadding(new Insets(36.0));
+        VBox card = new VBox();
+        card.getStyleClass().add("placeholder-card");
+        card.setSpacing(12.0);
+        card.setMaxWidth(480.0);
+        card.setAlignment(Pos.CENTER);
 
         Label titleLabel = new Label(title);
         titleLabel.getStyleClass().add("headline-md");
 
         Label subLabel = new Label(subtitle);
-        subLabel.getStyleClass().add("body-md");
+        subLabel.getStyleClass().addAll("body-md", "text-muted");
         subLabel.setWrapText(true);
 
-        box.getChildren().addAll(titleLabel, subLabel);
+        Label detailLabel = new Label(details);
+        detailLabel.getStyleClass().addAll("label-mono-sm", "text-muted");
+        detailLabel.setWrapText(true);
 
-        if (details != null && !details.isBlank()) {
-            Label detailsLabel = new Label(details);
-            detailsLabel.getStyleClass().addAll("body-sm", "text-muted");
-            detailsLabel.setWrapText(true);
-            box.getChildren().add(detailsLabel);
-        }
+        card.getChildren().addAll(titleLabel, subLabel, detailLabel);
 
-        Button backBtn = new Button("← Back to Dashboard");
-        backBtn.getStyleClass().add("btn-secondary");
-        backBtn.setOnAction(e -> showDashboard());
-        box.getChildren().add(backBtn);
-
-        StackPane container = new StackPane(box);
-        container.setPadding(new Insets(48.0));
-        container.setAlignment(Pos.CENTER);
-        return container;
+        StackPane wrapper = new StackPane(card);
+        wrapper.setAlignment(Pos.CENTER);
+        wrapper.setPadding(new Insets(48.0));
+        return wrapper;
     }
 
     private void setActiveNav(Button activeButton) {
-        clearNavActive(navDashboard);
-        clearNavActive(navPractice);
-        clearNavActive(navHistory);
-        clearNavActive(navAnalytics);
-        clearNavActive(navMock);
-        clearNavActive(navSettings);
+        Button[] navButtons = {navDashboard, navPractice, navHistory, navAnalytics, navMock, navSettings};
+        for (Button btn : navButtons) {
+            if (btn != null) {
+                btn.getStyleClass().remove("sidebar-nav-item-active");
+                setNavIconColor(btn, "-color-sidebar-muted");
+            }
+        }
         if (activeButton != null) {
             activeButton.getStyleClass().add("sidebar-nav-item-active");
+            setNavIconColor(activeButton, "-color-sidebar-text");
         }
     }
 
-    private void clearNavActive(Button button) {
-        if (button != null) {
-            button.getStyleClass().remove("sidebar-nav-item-active");
+    private void setNavIconColor(Button button, String colorToken) {
+        if (button.getGraphic() instanceof SVGPath svg) {
+            svg.setStyle("-fx-fill: " + colorToken + ";");
         }
     }
 
@@ -399,11 +368,19 @@ public class AppShellController extends BaseController {
         }
     }
 
-    public StackPane getContentArea() {
-        return contentArea;
-    }
-
     public DashboardController getCurrentDashboardController() {
         return currentDashboardController;
+    }
+
+    public QuizResultsController getCurrentResultsController() {
+        return currentResultsController;
+    }
+
+    public AnswerReviewController getCurrentReviewController() {
+        return currentReviewController;
+    }
+
+    public PastAttemptsController getCurrentPastAttemptsController() {
+        return currentPastAttemptsController;
     }
 }

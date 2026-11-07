@@ -1,0 +1,108 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<?import javafx.geometry.Insets?>
+<?import javafx.scene.control.Button?>
+<?import javafx.scene.control.Label?>
+<?import javafx.scene.control.ProgressIndicator?>
+<?import javafx.scene.control.ScrollPane?>
+<?import javafx.scene.control.Separator?>
+<?import javafx.scene.layout.FlowPane?>
+<?import javafx.scene.layout.HBox?>
+<?import javafx.scene.layout.StackPane?>
+<?import javafx.scene.layout.VBox?>
+
+<ScrollPane fitToWidth="true" hbarPolicy="NEVER" styleClass="dashboard-scroll-pane"
+            xmlns="http://javafx.com/javafx/21" xmlns:fx="http://javafx.com/fxml/1"
+            fx:controller="com.prepai.controller.quiz.QuizResultsController">
+    <VBox alignment="TOP_CENTER" spacing="0">
+        <StackPane VBox.vgrow="ALWAYS">
+            <VBox fx:id="loadingPane" alignment="CENTER" spacing="16" minHeight="500">
+                <ProgressIndicator maxWidth="40" maxHeight="40"/>
+                <Label fx:id="loadingTextLabel" styleClass="body-md, text-muted"/>
+            </VBox>
+
+            <VBox fx:id="errorPane" alignment="CENTER" spacing="16" minHeight="500" visible="false" managed="false">
+                <Label fx:id="errorTextLabel" styleClass="body-md, text-error"/>
+                <Button fx:id="retryButton" onAction="#onRetryClick" styleClass="btn-secondary"/>
+            </VBox>
+
+            <VBox fx:id="contentPane" spacing="28" maxWidth="1100" visible="false" managed="false">
+                <padding>
+                    <Insets top="32" right="48" bottom="48" left="48"/>
+                </padding>
+
+                <VBox spacing="4">
+                    <Label fx:id="metaLabel" styleClass="label-mono-sm, text-muted"/>
+                </VBox>
+
+                <HBox spacing="48" alignment="CENTER_LEFT" styleClass="card-raised">
+                    <padding>
+                        <Insets top="32" right="40" bottom="32" left="40"/>
+                    </padding>
+
+                    <VBox spacing="4" minWidth="220">
+                        <Label fx:id="yourScoreLabel" styleClass="label-mono-sm, text-muted"/>
+                        <Label fx:id="scoreLabel" styleClass="results-hero-score"/>
+                    </VBox>
+
+                    <Separator orientation="VERTICAL"/>
+
+                    <VBox spacing="14" alignment="CENTER_LEFT" HBox.hgrow="ALWAYS">
+                        <HBox spacing="16" alignment="CENTER_LEFT">
+                            <Label fx:id="correctTitleLabel" minWidth="120" styleClass="body-md, text-muted"/>
+                            <Label fx:id="correctCountLabel" styleClass="label-mono-lg"/>
+                        </HBox>
+
+                        <VBox spacing="2">
+                            <HBox spacing="16" alignment="CENTER_LEFT">
+                                <Label fx:id="incorrectTitleLabel" minWidth="120" styleClass="body-md, text-muted"/>
+                                <Label fx:id="incorrectCountLabel" styleClass="label-mono-lg"/>
+                            </HBox>
+                            <Label fx:id="notAnsweredLabel" styleClass="label-mono-sm, text-muted"/>
+                        </VBox>
+
+                        <VBox spacing="2">
+                            <HBox spacing="16" alignment="CENTER_LEFT">
+                                <Label fx:id="timeTakenTitleLabel" minWidth="120" styleClass="body-md, text-muted"/>
+                                <Label fx:id="timeTakenLabel" styleClass="label-mono-lg"/>
+                            </HBox>
+                            <Label fx:id="timeAllowedLabel" styleClass="label-mono-sm, text-muted"/>
+                        </VBox>
+
+                        <Label fx:id="autoSubmittedLabel" styleClass="label-mono-sm, text-vermilion"/>
+                    </VBox>
+                </HBox>
+
+                <Label fx:id="comparisonLabel" styleClass="results-comparison-text" wrapText="true"/>
+
+                <VBox spacing="12">
+                    <HBox spacing="20" alignment="CENTER_LEFT">
+                        <HBox spacing="8" alignment="CENTER_LEFT">
+                            <StackPane prefWidth="14" prefHeight="14" styleClass="results-legend-ink"/>
+                            <Label fx:id="legendCorrectLabel" styleClass="label-mono-sm, text-muted"/>
+                        </HBox>
+                        <HBox spacing="8" alignment="CENTER_LEFT">
+                            <StackPane prefWidth="14" prefHeight="14" styleClass="results-legend-vermilion"/>
+                            <Label fx:id="legendIncorrectLabel" styleClass="label-mono-sm, text-muted"/>
+                        </HBox>
+                        <HBox spacing="8" alignment="CENTER_LEFT">
+                            <StackPane prefWidth="14" prefHeight="14" styleClass="results-legend-unanswered"/>
+                            <Label fx:id="legendUnansweredLabel" styleClass="label-mono-sm, text-muted"/>
+                        </HBox>
+                    </HBox>
+
+                    <FlowPane fx:id="squaresPane" hgap="8" vgap="8" prefWrapLength="700"/>
+                </VBox>
+
+                <HBox spacing="16" alignment="CENTER_LEFT">
+                    <padding>
+                        <Insets top="8"/>
+                    </padding>
+                    <Button fx:id="reviewButton" onAction="#onReviewAnswersClick" styleClass="btn-primary"/>
+                    <Button fx:id="startAnotherButton" onAction="#onStartAnotherQuizClick" styleClass="btn-outline"/>
+                    <Button fx:id="backToDashboardButton" onAction="#onBackToDashboardClick" styleClass="btn-link"/>
+                </HBox>
+            </VBox>
+        </StackPane>
+    </VBox>
+</ScrollPane>

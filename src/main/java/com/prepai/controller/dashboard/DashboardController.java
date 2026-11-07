@@ -8,8 +8,10 @@ import com.prepai.model.AttemptSummary;
 import com.prepai.model.Category;
 import com.prepai.model.Difficulty;
 import com.prepai.model.QuizSetup;
+import com.prepai.model.ReviewFilter;
 import com.prepai.model.User;
 import com.prepai.service.DashboardService;
+import com.prepai.util.AsyncLoader;
 import com.prepai.util.DisplayFormat;
 import com.prepai.util.Icons;
 import javafx.application.Platform;
@@ -103,6 +105,7 @@ public class DashboardController extends BaseController {
     private DisplayFormat displayFormat = DisplayFormat.getDefault();
     private volatile boolean active = true;
     private AppShellController appShellController;
+    private AsyncLoader asyncLoader;
 
     @Override
     public void onInit() {
@@ -307,7 +310,7 @@ public class DashboardController extends BaseController {
     @FXML
     private void onViewAllAttemptsClick() {
         if (appShellController != null) {
-            appShellController.showHistoryPlaceholder();
+            appShellController.showPastAttempts();
         }
     }
 
@@ -333,76 +336,23 @@ public class DashboardController extends BaseController {
             userId = 1;
         }
 
-        if (loadingPane != null) {
-            loadingPane.setVisible(true);
-            loadingPane.setManaged(true);
-        }
-        if (errorPane != null) {
-            errorPane.setVisible(false);
-            errorPane.setManaged(false);
-        }
-        if (dashboardContent != null) {
-            dashboardContent.setVisible(false);
-            dashboardContent.setManaged(false);
-        }
-
         final int effectiveUserId = userId;
-        Task<DashboardService.DashboardData> task = new Task<>() {
-            @Override
-            protected DashboardService.DashboardData call() throws Exception {
-                return context.getDashboardService().loadDashboard(effectiveUserId);
-            }
-        };
-
-        task.setOnSucceeded(e -> {
-            if (!active) {
-                return;
-            }
-            DashboardService.DashboardData data = task.getValue();
-            populateData(data, currentUser);
-
-            if (loadingPane != null) {
-                loadingPane.setVisible(false);
-                loadingPane.setManaged(false);
-            }
-            if (dashboardContent != null) {
-                dashboardContent.setVisible(true);
-                dashboardContent.setManaged(true);
-            }
-        });
-
-        task.setOnFailed(e -> {
-            if (!active) {
-                return;
-            }
-            LOGGER.log(Level.SEVERE, "Failed to load dashboard data", task.getException());
-            if (loadingPane != null) {
-                loadingPane.setVisible(false);
-                loadingPane.setManaged(false);
-            }
-            if (errorPane != null) {
-                errorPane.setVisible(true);
-                errorPane.setManaged(true);
-            }
-        });
-
-        context.getAppExecutor().execute(task);
+        if (this.asyncLoader == null) {
+            this.asyncLoader = new AsyncLoader(context.getAppExecutor(), loadingPane, errorPane, dashboardContent, () -> active);
+        }
+        asyncLoader.load(() -> context.getDashboardService().loadDashboard(effectiveUserId),
+                data -> populateData(data, currentUser));
     }
 
     public void loadDashboardDataSync(int userId) {
         try {
             AppContext context = appContext != null ? appContext : AppContext.getInstance();
+            if (this.asyncLoader == null) {
+                this.asyncLoader = new AsyncLoader(context.getAppExecutor(), loadingPane, errorPane, dashboardContent, () -> active);
+            }
             User user = context.getUserDao().findById(userId).orElse(null);
-            DashboardService.DashboardData data = context.getDashboardService().loadDashboard(userId);
-            populateData(data, user);
-            if (loadingPane != null) {
-                loadingPane.setVisible(false);
-                loadingPane.setManaged(false);
-            }
-            if (dashboardContent != null) {
-                dashboardContent.setVisible(true);
-                dashboardContent.setManaged(true);
-            }
+            asyncLoader.loadSync(() -> context.getDashboardService().loadDashboard(userId),
+                    data -> populateData(data, user));
         } catch (Exception e) {
             LOGGER.log(Level.SEVERE, "Failed sync load for dashboard", e);
         }
@@ -693,7 +643,7 @@ public class DashboardController extends BaseController {
                 AppContext context = appContext != null ? appContext : AppContext.getInstance();
                 context.getNavigationState().setTargetAttemptId(att.id());
                 if (appShellController != null) {
-                    appShellController.showReviewPlaceholder(att.id());
+                    appShellController.showReview(att.id(), 1, ReviewFilter.ALL);
                 }
             });
 

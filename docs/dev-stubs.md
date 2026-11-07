@@ -4,15 +4,16 @@ This document registers temporary developer preview stubs and tooling. As featur
 
 | Component / File | Description | Status / Planned Removal |
 |---|---|---|
+| `Results Placeholder Panel` | Temporary card in AppShell displaying saved attempt ID. Replaced with full Quiz Results screen in Phase 5B. | REMOVED in Phase 5B |
+| `Review Placeholder Panel & NavigationState Hand-off` | Temporary placeholder card in AppShell displaying pending target attempt ID. Replaced with full Answer Review screen in Phase 5B. | REMOVED in Phase 5B |
+| `Past Attempts Placeholder Panel` | Temporary placeholder card in AppShell for attempt history. Replaced with full Past Attempts screen in Phase 5B. | REMOVED in Phase 5B |
 | `Practice Placeholder Panel & NavigationState Hand-off` | Replaced with full Practice Setup screen in Phase 5A | REMOVED in Phase 5A |
-| `Results Placeholder Panel` | Temporary card in AppShell displaying saved attempt ID, score, and questions until full Results screen is delivered in Phase 5B. Loads saved attempt from SQLite via findById. | Scheduled for Phase 5B (Quiz Results & Answer Review) |
-| `Review Placeholder Panel & NavigationState Hand-off` | Temporary placeholder card in AppShell displaying pending target attempt ID. | Scheduled for Phase 5 (Quiz Results & Answer Review) |
-| `Past Attempts Placeholder Panel` | Temporary placeholder card in AppShell for attempt history. | Scheduled for Phase 5 (Past Attempts Audit Desk) |
 | `Progress Analytics Placeholder Panel` | Temporary placeholder card in AppShell for analytics trends. | Scheduled for Phase 6 (Progress Analytics) |
 | `Settings Placeholder Panel` | Temporary placeholder card in AppShell for preferences. | Scheduled for Phase 7 (Settings & Profile) |
+| `Mock Interview Placeholder Panel` | Sidebar item with "SOON" badge pointing to placeholder view. | Future phase |
 | `com.prepai.util.DevSnapshot` | Visual snapshot capture tool (`--snapshot`). Generates multi-resolution (1440x900, 1280x800) light and dark PNG renders for visual comparison. | Dev tool; scheduled for removal in Phase 8 |
-| `PrepAIApp` Developer Shortcuts (`Ctrl+Shift+D`, `Ctrl+Shift+S`) | Keyboard shortcuts for rapid view and theme toggling during pair-programming. | Dev tool; scheduled for removal in Phase 8 |
-| `src/main/resources/fxml/shell/app-shell.fxml` (Preview Metric Cards) | Displays static preview metrics ("412 questions", "23 quizzes", "72% avg", "94% best") and developer shortcut hints. | REMOVED in Phase 4 |
+| `PrepAIApp` Developer Shortcuts (`Ctrl+Shift+D`, `Ctrl+Shift+S`, `--seconds-per-question=N`) | Keyboard shortcuts and CLI flags for rapid view/theme toggling and fast timer during pair-programming. Inaccessible without `--dev`. | Dev tool; scheduled for removal in Phase 8 |
+| `src/main/resources/fxml/shell/app-shell.fxml` (Preview Metric Cards) | Displays static preview metrics and developer shortcut hints. | REMOVED in Phase 4 |
 | `com.prepai.controller.auth.SignInController` (Dev Sign In Bypass) | Dev bypass skipping authentication validation. | REMOVED in Phase 3 |
 | `com.prepai.controller.shell.AppShellController` (Dev Fallback User Identity) | Fallback profile ("Ananya Kumar", `demo@example.com`, `AK`) for sidebar footer when opened without authentication strictly under `--dev` or `--snapshot`. Completely inaccessible in production builds without `--dev`. | Dev tool; scheduled for removal in Phase 8 |
 | `com.prepai.controller.shell.AppShellController` (Mock Sidebar User Identity) | Hardcoded profile ("Ananya Kumar") in sidebar footer. | REMOVED in Phase 3 |

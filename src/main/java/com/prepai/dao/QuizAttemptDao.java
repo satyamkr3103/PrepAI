@@ -27,5 +27,9 @@ public interface QuizAttemptDao {
     int countFiltered(int userId, Integer categoryId, Difficulty difficulty) throws DatabaseException;
 
     List<ReviewItem> findReviewItems(int attemptId) throws DatabaseException;
+
+    List<String> findCategoryNamesByAttemptId(int attemptId) throws DatabaseException;
+
+    Set<Integer> findCategoryIdsByAttemptId(int attemptId) throws DatabaseException;
 }
 

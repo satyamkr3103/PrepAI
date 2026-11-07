@@ -999,3 +999,203 @@
     -fx-background-radius: 8px;
     -fx-padding: 28px 32px;
 }
+
+.results-hero-score {
+    -fx-font-family: -font-serif;
+    -fx-font-style: italic;
+    -fx-font-size: 110px;
+    -fx-text-fill: -color-text-primary;
+}
+
+.results-comparison-text {
+    -fx-font-family: -font-serif;
+    -fx-font-style: italic;
+    -fx-font-size: 18px;
+    -fx-text-fill: -color-text-primary;
+}
+
+.results-legend-ink {
+    -fx-background-color: -color-sidebar-bg;
+    -fx-background-radius: 2px;
+}
+
+.results-legend-vermilion {
+    -fx-background-color: -color-vermilion;
+    -fx-background-radius: 2px;
+}
+
+.results-legend-unanswered {
+    -fx-background-color: transparent;
+    -fx-border-color: -color-vermilion;
+    -fx-border-width: 1.5px;
+    -fx-background-radius: 2px;
+    -fx-border-radius: 2px;
+}
+
+.results-square {
+    -fx-pref-width: 34px;
+    -fx-pref-height: 34px;
+    -fx-min-width: 34px;
+    -fx-min-height: 34px;
+    -fx-max-width: 34px;
+    -fx-max-height: 34px;
+    -fx-background-radius: 3px;
+    -fx-border-radius: 3px;
+    -fx-alignment: center;
+    -fx-cursor: hand;
+}
+
+.results-square-correct {
+    -fx-background-color: -color-sidebar-bg;
+}
+
+.results-square-correct .results-square-label {
+    -fx-text-fill: -color-sidebar-text;
+}
+
+.results-square-incorrect {
+    -fx-background-color: -color-vermilion;
+}
+
+.results-square-incorrect .results-square-label {
+    -fx-text-fill: -color-vermilion-text;
+}
+
+.results-square-unanswered {
+    -fx-background-color: transparent;
+    -fx-border-color: -color-vermilion;
+    -fx-border-width: 1.5px;
+}
+
+.results-square-unanswered .results-square-label {
+    -fx-text-fill: -color-vermilion;
+}
+
+.results-square-label {
+    -fx-font-family: -font-mono;
+    -fx-font-size: 11px;
+}
+
+.review-top-bar {
+    -fx-background-color: -color-card-bg;
+    -fx-border-color: transparent transparent -color-hairline transparent;
+    -fx-border-width: 0 0 1px 0;
+}
+
+.review-nav-scroll {
+    -fx-background-color: -color-card-bg;
+    -fx-border-color: transparent;
+}
+
+.review-nav-scroll > .viewport {
+    -fx-background-color: -color-card-bg;
+}
+
+.review-nav-item {
+    -fx-padding: 8px 12px;
+    -fx-background-radius: 3px;
+    -fx-cursor: hand;
+    -fx-background-color: transparent;
+}
+
+.review-nav-item:hover {
+    -fx-background-color: -color-card-raised;
+}
+
+.review-nav-item-selected {
+    -fx-background-color: -color-card-raised;
+    -fx-border-color: -color-card-border;
+    -fx-border-width: 1px;
+    -fx-border-radius: 3px;
+}
+
+.review-option-card {
+    -fx-background-color: -color-card-bg;
+    -fx-border-color: -color-card-border;
+    -fx-border-width: 1px;
+    -fx-background-radius: 4px;
+    -fx-border-radius: 4px;
+    -fx-padding: 14px 18px;
+}
+
+.review-option-correct {
+    -fx-background-color: -color-card-raised;
+    -fx-border-color: transparent transparent transparent -color-lime;
+    -fx-border-width: 0 0 0 4px;
+}
+
+.review-option-wrong {
+    -fx-background-color: -color-card-raised;
+    -fx-border-color: transparent transparent transparent -color-vermilion;
+    -fx-border-width: 0 0 0 4px;
+}
+
+.review-tag-correct {
+    -fx-background-color: -color-lime;
+    -fx-text-fill: -color-success-ink;
+}
+
+.review-tag-wrong {
+    -fx-background-color: -color-vermilion;
+    -fx-text-fill: -color-vermilion-text;
+}
+
+.review-tag-your-correct {
+    -fx-background-color: -color-sidebar-bg;
+    -fx-text-fill: -color-sidebar-text;
+}
+
+.attempts-filter-bar {
+    -fx-background-color: -color-card-bg;
+    -fx-border-color: -color-card-border;
+    -fx-border-width: 1px;
+    -fx-border-radius: 4px;
+    -fx-background-radius: 4px;
+    -fx-padding: 10px 16px;
+}
+
+.attempts-header-row {
+    -fx-background-color: -color-card-bg;
+    -fx-border-color: transparent;
+}
+
+.attempts-header-btn {
+    -fx-background-color: transparent;
+    -fx-font-family: -font-mono-medium;
+    -fx-font-size: 11px;
+    -fx-text-fill: -color-text-secondary;
+    -fx-cursor: hand;
+    -fx-padding: 4px 6px;
+}
+
+.attempts-header-btn:hover {
+    -fx-text-fill: -color-text-primary;
+}
+
+.attempts-header-label {
+    -fx-font-family: -font-mono-medium;
+    -fx-font-size: 11px;
+    -fx-text-fill: -color-text-secondary;
+    -fx-padding: 4px 6px;
+}
+
+.attempts-table-row {
+    -fx-border-color: transparent transparent -color-hairline transparent;
+    -fx-border-width: 0 0 1px 0;
+    -fx-background-color: transparent;
+}
+
+.attempts-table-row:hover {
+    -fx-background-color: -color-card-raised;
+}
+
+.attempts-score-bar-track {
+    -fx-background-color: -color-hairline;
+    -fx-background-radius: 2px;
+}
+
+.attempts-score-bar-fill {
+    -fx-background-color: -color-sidebar-bg;
+    -fx-background-radius: 2px;
+}
+

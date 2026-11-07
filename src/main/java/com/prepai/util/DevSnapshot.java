@@ -2,18 +2,28 @@ package com.prepai.util;
 
 import com.prepai.config.AppContext;
 import com.prepai.controller.BaseController;
+import com.prepai.controller.attempts.PastAttemptsController;
 import com.prepai.controller.dashboard.DashboardController;
 import com.prepai.controller.practice.PracticeSetupController;
 import com.prepai.controller.quiz.ActiveQuizController;
+import com.prepai.controller.quiz.QuizResultsController;
+import com.prepai.controller.review.AnswerReviewController;
 import com.prepai.controller.shell.AppShellController;
 import com.prepai.database.DatabaseManager;
 import com.prepai.database.DemoDataSeeder;
 import com.prepai.model.AnswerOption;
+import com.prepai.model.AttemptAnswer;
+import com.prepai.model.AttemptSort;
+import com.prepai.model.AttemptSummary;
 import com.prepai.model.Difficulty;
-import com.prepai.model.McqQuestion;
+import com.prepai.model.HistoryQuery;
+import com.prepai.model.QuizAttempt;
 import com.prepai.model.QuizSession;
 import com.prepai.model.QuizSetup;
+import com.prepai.model.ReviewFilter;
+import com.prepai.model.SortDirection;
 import com.prepai.model.User;
+import com.prepai.service.QuizService;
 import javafx.application.Platform;
 import javafx.fxml.FXMLLoader;
 import javafx.scene.Parent;
@@ -59,9 +69,61 @@ public final class DevSnapshot {
             dbManager.initialize();
 
             AppContext context = new AppContext(dbManager);
+            AppContext.setInstance(context);
             DemoDataSeeder.seed(context);
             User demoUser = context.getUserDao().findByEmail(DemoDataSeeder.DEMO_EMAIL).orElseThrow();
             User cleanUser = context.getAuthService().register("New Student", "new@example.com", "Demo1234", "Demo1234");
+            User firstUser = context.getAuthService().register("Single Attempt", "single@example.com", "Demo1234", "Demo1234");
+
+            List<AttemptSummary> demoAttempts = context.getQuizAttemptDao().findPage(demoUser.getId(), null, null, AttemptSort.DATE, SortDirection.DESC, 1, 1);
+            int typicalAttemptId = demoAttempts.get(0).id();
+
+            QuizAttempt firstAtt = new QuizAttempt(
+                    0, firstUser.getId(), Difficulty.MEDIUM, 10, 600, 420,
+                    8, 2, 0, 80.0, false, "2026-11-08T01:00:00Z"
+            );
+            List<AttemptAnswer> firstAns = new ArrayList<>();
+            for (int i = 1; i <= 10; i++) {
+                firstAns.add(new AttemptAnswer(0, 0, i, i, (i <= 8 ? AnswerOption.A : AnswerOption.B), (i <= 8)));
+            }
+            int firstAttemptId = context.getQuizAttemptDao().saveAttempt(firstAtt, Set.of(1), firstAns);
+
+            QuizAttempt notAnsAtt = new QuizAttempt(
+                    0, demoUser.getId(), Difficulty.MEDIUM, 10, 600, 480,
+                    6, 2, 2, 60.0, false, "2026-11-08T02:00:00Z"
+            );
+            List<AttemptAnswer> notAnsList = new ArrayList<>();
+            for (int i = 1; i <= 10; i++) {
+                AnswerOption sel = (i <= 6) ? AnswerOption.A : (i <= 8 ? AnswerOption.B : null);
+                boolean corr = (i <= 6);
+                notAnsList.add(new AttemptAnswer(0, 0, i, i, sel, corr));
+            }
+            int notAnsAttemptId = context.getQuizAttemptDao().saveAttempt(notAnsAtt, Set.of(1, 2), notAnsList);
+
+            QuizAttempt autoAtt = new QuizAttempt(
+                    0, demoUser.getId(), Difficulty.HARD, 10, 600, 600,
+                    5, 3, 2, 50.0, true, "2026-11-08T02:15:00Z"
+            );
+            List<AttemptAnswer> autoAnsList = new ArrayList<>();
+            for (int i = 1; i <= 10; i++) {
+                AnswerOption sel = (i <= 5) ? AnswerOption.A : (i <= 8 ? AnswerOption.C : null);
+                boolean corr = (i <= 5);
+                autoAnsList.add(new AttemptAnswer(0, 0, i, i, sel, corr));
+            }
+            int autoAttemptId = context.getQuizAttemptDao().saveAttempt(autoAtt, Set.of(3), autoAnsList);
+
+            QuizAttempt codeAtt = new QuizAttempt(
+                    0, demoUser.getId(), Difficulty.MEDIUM, 5, 300, 180,
+                    4, 1, 0, 80.0, false, "2026-11-08T02:30:00Z"
+            );
+            List<AttemptAnswer> codeAnsList = List.of(
+                    new AttemptAnswer(0, 0, 11, 1, AnswerOption.B, true),
+                    new AttemptAnswer(0, 0, 15, 2, AnswerOption.A, true),
+                    new AttemptAnswer(0, 0, 21, 3, AnswerOption.C, true),
+                    new AttemptAnswer(0, 0, 25, 4, AnswerOption.B, false),
+                    new AttemptAnswer(0, 0, 29, 5, AnswerOption.B, true)
+            );
+            int codeAttemptId = context.getQuizAttemptDao().saveAttempt(codeAtt, Set.of(1), codeAnsList);
 
             int[][] dimensions = {
                     {1440, 900},
@@ -136,6 +198,32 @@ public final class DevSnapshot {
                 for (ThemeManager.Theme theme : themes) {
                     captureQuizDialog(stage, context, demoUser, dialog, theme, 1440, 900, outputDir);
                 }
+            }
+
+            for (ThemeManager.Theme theme : themes) {
+                captureResultsScreen(stage, context, "results-typical", demoUser, typicalAttemptId, theme, 1440, 900, outputDir);
+                captureResultsScreen(stage, context, "results-typical", demoUser, typicalAttemptId, theme, 1280, 800, outputDir);
+                captureResultsScreen(stage, context, "results-firstattempt", firstUser, firstAttemptId, theme, 1440, 900, outputDir);
+                captureResultsScreen(stage, context, "results-notanswered", demoUser, notAnsAttemptId, theme, 1440, 900, outputDir);
+                captureResultsScreen(stage, context, "results-autosubmitted", demoUser, autoAttemptId, theme, 1440, 900, outputDir);
+
+                captureReviewScreen(stage, context, "review-correct", demoUser, notAnsAttemptId, 1, ReviewFilter.ALL, theme, 1440, 900, outputDir);
+                captureReviewScreen(stage, context, "review-wrong", demoUser, notAnsAttemptId, 7, ReviewFilter.ALL, theme, 1440, 900, outputDir);
+                captureReviewScreen(stage, context, "review-wrong", demoUser, notAnsAttemptId, 7, ReviewFilter.ALL, theme, 1280, 800, outputDir);
+                captureReviewScreen(stage, context, "review-notanswered", demoUser, notAnsAttemptId, 9, ReviewFilter.ALL, theme, 1440, 900, outputDir);
+                captureReviewScreen(stage, context, "review-filtered-incorrect", demoUser, notAnsAttemptId, 7, ReviewFilter.INCORRECT, theme, 1440, 900, outputDir);
+                captureReviewScreen(stage, context, "review-codequestion", demoUser, codeAttemptId, 1, ReviewFilter.ALL, theme, 1440, 900, outputDir);
+
+                capturePastAttemptsScreen(stage, context, "past-attempts-page1", demoUser,
+                        new HistoryQuery(null, null, AttemptSort.DATE, SortDirection.DESC, 1, 12), theme, 1440, 900, outputDir);
+                capturePastAttemptsScreen(stage, context, "past-attempts-page1", demoUser,
+                        new HistoryQuery(null, null, AttemptSort.DATE, SortDirection.DESC, 1, 12), theme, 1280, 800, outputDir);
+                capturePastAttemptsScreen(stage, context, "past-attempts-page2", demoUser,
+                        new HistoryQuery(null, null, AttemptSort.DATE, SortDirection.DESC, 2, 12), theme, 1440, 900, outputDir);
+                capturePastAttemptsScreen(stage, context, "past-attempts-emptyfilter", demoUser,
+                        new HistoryQuery(8, Difficulty.EASY, AttemptSort.DATE, SortDirection.DESC, 1, 12), theme, 1440, 900, outputDir);
+                capturePastAttemptsScreen(stage, context, "past-attempts-newuser", cleanUser,
+                        new HistoryQuery(null, null, AttemptSort.DATE, SortDirection.DESC, 1, 12), theme, 1440, 900, outputDir);
             }
 
             LOGGER.info("DevSnapshot completed successfully. Snapshots saved to build-snapshots/");
@@ -240,14 +328,14 @@ public final class DevSnapshot {
     }
 
     private static void capturePracticeScreen(Stage stage, AppContext context, User user,
-                                              boolean shortfall, ThemeManager.Theme theme,
+                                              boolean preselected, ThemeManager.Theme theme,
                                               int width, int height, File outputDir) {
         try {
             context.getSessionManager().setCurrentUser(user);
-            if (shortfall) {
-                context.getNavigationState().setPendingQuizSetup(
-                        new QuizSetup(Set.of(1, 2), Difficulty.MEDIUM, 30)
-                );
+
+            if (preselected) {
+                QuizSetup setup = new QuizSetup(Set.of(1, 2, 4), Difficulty.HARD, 20);
+                context.getNavigationState().setPendingQuizSetup(setup);
             } else {
                 context.getNavigationState().setPendingQuizSetup(null);
             }
@@ -280,8 +368,8 @@ public final class DevSnapshot {
             BufferedImage bImage = toBufferedImage(fxImage);
 
             String themeStr = theme == ThemeManager.Theme.LIGHT ? "light" : "dark";
-            String stateStr = shortfall ? "shortfall" : "empty";
-            String filename = String.format("practice-setup-%s-%s-%dx%d.png", stateStr, themeStr, width, height);
+            String prefix = preselected ? "practice-preselected" : "practice-default";
+            String filename = String.format("%s-%s-%dx%d.png", prefix, themeStr, width, height);
             File outputFile = new File(outputDir, filename);
             ImageIO.write(bImage, "png", outputFile);
 
@@ -296,40 +384,10 @@ public final class DevSnapshot {
                                                 int width, int height, File outputDir) {
         try {
             context.getSessionManager().setCurrentUser(user);
-            List<McqQuestion> questions = new ArrayList<>(
-                    context.getQuestionDao().findByCategoriesAndDifficulty(Set.of(3, 5), Difficulty.MEDIUM)
-            );
 
-            if (variant.equals("codesnippet") && !questions.isEmpty()) {
-                McqQuestion base = questions.get(0);
-                String codeText = "Consider the following method invocation:\n```java\nSystem.out.println(10 + 20 + \"PrepAI\" + 10 + 20);\n```\nWhat is the exact output printed to standard out?";
-                questions.set(0, new McqQuestion(
-                        base.getId(), base.getCategoryId(), base.getDifficulty(),
-                        codeText, base.getOptionA(), base.getOptionB(), base.getOptionC(), base.getOptionD(),
-                        base.getCorrectOption(), base.getExplanation()
-                ));
-            }
-
-            QuizSetup setup = new QuizSetup(Set.of(3, 5), Difficulty.MEDIUM, questions.size());
-            QuizSession session = new QuizSession(questions, setup, questions.size() * 75);
-
-            if (variant.equals("midquiz")) {
-                session.select(1, AnswerOption.A);
-                session.select(2, AnswerOption.B);
-                session.select(3, AnswerOption.C);
-                session.select(5, AnswerOption.A);
-                session.select(6, AnswerOption.D);
-                session.select(7, AnswerOption.B);
-                session.select(8, AnswerOption.B);
-                session.goTo(7);
-            } else if (variant.equals("codesnippet")) {
-                session.goTo(0);
-                session.select(1, AnswerOption.C);
-            } else if (variant.equals("timer-warning")) {
-                session.select(1, AnswerOption.A);
-                session.select(2, AnswerOption.B);
-                session.goTo(1);
-            }
+            QuizSetup setup = new QuizSetup(Set.of(1, 2), Difficulty.MEDIUM, 20);
+            QuizService.PreparedQuiz prepared = context.getQuizService().prepare(setup);
+            QuizSession session = prepared.session();
 
             FXMLLoader loader = new FXMLLoader(DevSnapshot.class.getResource("/fxml/quiz/active-quiz.fxml"));
             Parent root = loader.load();
@@ -340,14 +398,13 @@ public final class DevSnapshot {
             ActiveQuizController controller = loader.getController();
             controller.setNavigator(navigator);
             controller.setAppContext(context);
-            controller.onInit();
             controller.initQuizSession(session);
 
-            if (variant.equals("midquiz")) {
+            if ("midquiz".equals(variant)) {
                 controller.setSnapshotState(1119);
-            } else if (variant.equals("codesnippet")) {
+            } else if ("codesnippet".equals(variant)) {
                 controller.setSnapshotState(765);
-            } else if (variant.equals("timer-warning")) {
+            } else if ("timer-warning".equals(variant)) {
                 controller.setSnapshotState(105);
             }
 
@@ -380,19 +437,10 @@ public final class DevSnapshot {
                                           int width, int height, File outputDir) {
         try {
             context.getSessionManager().setCurrentUser(user);
-            List<McqQuestion> questions = new ArrayList<>(
-                    context.getQuestionDao().findByCategoriesAndDifficulty(Set.of(3, 5), Difficulty.MEDIUM)
-            );
 
-            QuizSetup setup = new QuizSetup(Set.of(3, 5), Difficulty.MEDIUM, questions.size());
-            QuizSession session = new QuizSession(questions, setup, questions.size() * 75);
-
-            for (int i = 1; i <= questions.size(); i++) {
-                if (i != 4 && i != 9 && i != 15) {
-                    session.select(i, AnswerOption.A);
-                }
-            }
-            session.goTo(17);
+            QuizSetup setup = new QuizSetup(Set.of(1, 2), Difficulty.MEDIUM, 20);
+            QuizService.PreparedQuiz prepared = context.getQuizService().prepare(setup);
+            QuizSession session = prepared.session();
 
             FXMLLoader loader = new FXMLLoader(DevSnapshot.class.getResource("/fxml/quiz/active-quiz.fxml"));
             Parent root = loader.load();
@@ -403,17 +451,16 @@ public final class DevSnapshot {
             ActiveQuizController controller = loader.getController();
             controller.setNavigator(navigator);
             controller.setAppContext(context);
-            controller.onInit();
             controller.initQuizSession(session);
             controller.setSnapshotState(1119);
 
-            if (dialogType.equals("submit-dialog")) {
+            if ("submit-dialog".equals(dialogType)) {
                 controller.showSubmitDialogForSnapshot();
-            } else if (dialogType.equals("times-up-calculating")) {
+            } else if ("times-up-calculating".equals(dialogType)) {
                 controller.showTimesUpCalculatingForSnapshot();
-            } else if (dialogType.equals("times-up-finished")) {
+            } else if ("times-up-finished".equals(dialogType)) {
                 controller.showTimesUpFinishedForSnapshot();
-            } else if (dialogType.equals("exit-confirmation")) {
+            } else if ("exit-confirmation".equals(dialogType)) {
                 controller.showExitConfirmationForSnapshot();
             }
 
@@ -438,6 +485,151 @@ public final class DevSnapshot {
             LOGGER.info("Captured snapshot: " + filename);
         } catch (Exception e) {
             LOGGER.log(Level.SEVERE, "Error capturing quiz dialog snapshot: " + dialogType, e);
+        }
+    }
+
+    private static void captureResultsScreen(Stage stage, AppContext context,
+                                             String scenario, User user, int attemptId,
+                                             ThemeManager.Theme theme, int width, int height,
+                                             File outputDir) {
+        try {
+            context.getSessionManager().setCurrentUser(user);
+            FXMLLoader loader = new FXMLLoader(DevSnapshot.class.getResource("/fxml/shell/app-shell.fxml"));
+            Parent root = loader.load();
+
+            Scene scene = new Scene(root, width, height);
+            ScreenNavigator navigator = new ScreenNavigator(scene, context);
+
+            AppShellController shell = loader.getController();
+            shell.setNavigator(navigator);
+            shell.setAppContext(context);
+            navigator.setAppShellController(shell);
+            shell.onInit();
+
+            shell.showResults(attemptId);
+            QuizResultsController resultsController = shell.getCurrentResultsController();
+            if (resultsController != null) {
+                resultsController.loadResultDataSync(user.getId(), attemptId);
+            }
+
+            ThemeManager.applyTheme(scene, theme);
+
+            stage.setScene(scene);
+            stage.setWidth(width);
+            stage.setHeight(height);
+            stage.show();
+
+            root.applyCss();
+            root.layout();
+
+            WritableImage fxImage = root.snapshot(new SnapshotParameters(), null);
+            BufferedImage bImage = toBufferedImage(fxImage);
+
+            String themeStr = theme == ThemeManager.Theme.LIGHT ? "light" : "dark";
+            String filename = String.format("%s-%s-%dx%d.png", scenario, themeStr, width, height);
+            File outputFile = new File(outputDir, filename);
+            ImageIO.write(bImage, "png", outputFile);
+
+            LOGGER.info("Captured snapshot: " + filename);
+        } catch (Exception e) {
+            LOGGER.log(Level.SEVERE, "Error capturing results snapshot: " + scenario, e);
+        }
+    }
+
+    private static void captureReviewScreen(Stage stage, AppContext context,
+                                            String scenario, User user, int attemptId,
+                                            int position, ReviewFilter filter,
+                                            ThemeManager.Theme theme, int width, int height,
+                                            File outputDir) {
+        try {
+            context.getSessionManager().setCurrentUser(user);
+            FXMLLoader loader = new FXMLLoader(DevSnapshot.class.getResource("/fxml/shell/app-shell.fxml"));
+            Parent root = loader.load();
+
+            Scene scene = new Scene(root, width, height);
+            ScreenNavigator navigator = new ScreenNavigator(scene, context);
+
+            AppShellController shell = loader.getController();
+            shell.setNavigator(navigator);
+            shell.setAppContext(context);
+            navigator.setAppShellController(shell);
+            shell.onInit();
+
+            shell.showReview(attemptId, position, filter);
+            AnswerReviewController reviewController = shell.getCurrentReviewController();
+            if (reviewController != null) {
+                reviewController.loadReviewDataSync(user.getId(), attemptId, position, filter);
+            }
+
+            ThemeManager.applyTheme(scene, theme);
+
+            stage.setScene(scene);
+            stage.setWidth(width);
+            stage.setHeight(height);
+            stage.show();
+
+            root.applyCss();
+            root.layout();
+
+            WritableImage fxImage = root.snapshot(new SnapshotParameters(), null);
+            BufferedImage bImage = toBufferedImage(fxImage);
+
+            String themeStr = theme == ThemeManager.Theme.LIGHT ? "light" : "dark";
+            String filename = String.format("%s-%s-%dx%d.png", scenario, themeStr, width, height);
+            File outputFile = new File(outputDir, filename);
+            ImageIO.write(bImage, "png", outputFile);
+
+            LOGGER.info("Captured snapshot: " + filename);
+        } catch (Exception e) {
+            LOGGER.log(Level.SEVERE, "Error capturing review snapshot: " + scenario, e);
+        }
+    }
+
+    private static void capturePastAttemptsScreen(Stage stage, AppContext context,
+                                                  String scenario, User user, HistoryQuery query,
+                                                  ThemeManager.Theme theme, int width, int height,
+                                                  File outputDir) {
+        try {
+            context.getSessionManager().setCurrentUser(user);
+            FXMLLoader loader = new FXMLLoader(DevSnapshot.class.getResource("/fxml/shell/app-shell.fxml"));
+            Parent root = loader.load();
+
+            Scene scene = new Scene(root, width, height);
+            ScreenNavigator navigator = new ScreenNavigator(scene, context);
+
+            AppShellController shell = loader.getController();
+            shell.setNavigator(navigator);
+            shell.setAppContext(context);
+            navigator.setAppShellController(shell);
+            shell.onInit();
+
+            shell.showPastAttempts();
+            PastAttemptsController pastController = shell.getCurrentPastAttemptsController();
+            if (pastController != null) {
+                pastController.loadHistoryDataSync(user.getId(), query);
+            }
+
+            ThemeManager.applyTheme(scene, theme);
+
+            stage.setScene(scene);
+            stage.setWidth(width);
+            stage.setHeight(height);
+            stage.show();
+
+            root.applyCss();
+            root.layout();
+
+            WritableImage fxImage = root.snapshot(new SnapshotParameters(), null);
+            BufferedImage bImage = toBufferedImage(fxImage);
+
+            String themeStr = theme == ThemeManager.Theme.LIGHT ? "light" : "dark";
+            String filename = String.format("%s-%s-%dx%d.png", scenario, themeStr, width, height);
+            File outputFile = new File(outputDir, filename);
+            ImageIO.write(bImage, "png", outputFile);
+
+            LOGGER.info("Captured snapshot: " + filename);
+        } catch (Exception e) {
+            LOGGER.log(Level.SEVERE, "Error capturing past attempts snapshot: " + scenario, e);
         }
     }
 

@@ -5,6 +5,7 @@ public class NavigationState {
     private QuizSetup pendingQuizSetup;
     private Integer targetAttemptId;
     private Integer lastAttemptId;
+    private Integer startPosition;
     private String targetSection;
 
     public NavigationState() {
@@ -34,6 +35,14 @@ public class NavigationState {
         this.lastAttemptId = lastAttemptId;
     }
 
+    public Integer getStartPosition() {
+        return startPosition;
+    }
+
+    public void setStartPosition(Integer startPosition) {
+        this.startPosition = startPosition;
+    }
+
     public String getTargetSection() {
         return targetSection;
     }
@@ -46,7 +55,7 @@ public class NavigationState {
         this.pendingQuizSetup = null;
         this.targetAttemptId = null;
         this.lastAttemptId = null;
+        this.startPosition = null;
         this.targetSection = null;
     }
 }
-

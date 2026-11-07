@@ -63,11 +63,15 @@ public class SqliteAnalyticsDao implements AnalyticsDao {
 
     @Override
     public OptionalDouble averageScoreExcluding(int userId, int attemptId) throws DatabaseException {
-        String sql = "SELECT COUNT(*), AVG(score_percent) FROM quiz_attempts WHERE user_id = ? AND id < ?";
+        String sql = "SELECT COUNT(qa.id), AVG(qa.score_percent) "
+                + "FROM quiz_attempts cur "
+                + "JOIN quiz_attempts qa ON qa.user_id = cur.user_id "
+                + "  AND (qa.submitted_at < cur.submitted_at OR (qa.submitted_at = cur.submitted_at AND qa.id < cur.id)) "
+                + "WHERE cur.id = ? AND cur.user_id = ?";
         try (Connection conn = databaseManager.getConnection();
              PreparedStatement ps = conn.prepareStatement(sql)) {
-            ps.setInt(1, userId);
-            ps.setInt(2, attemptId);
+            ps.setInt(1, attemptId);
+            ps.setInt(2, userId);
             try (ResultSet rs = ps.executeQuery()) {
                 if (rs.next() && rs.getInt(1) > 0) {
                     return OptionalDouble.of(rs.getDouble(2));

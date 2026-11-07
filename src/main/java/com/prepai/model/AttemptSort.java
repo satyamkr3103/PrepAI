@@ -2,8 +2,10 @@ package com.prepai.model;
 
 public enum AttemptSort {
     DATE("submitted_at"),
+    DIFFICULTY("difficulty"),
     SCORE("score_percent"),
-    DURATION("time_taken_seconds");
+    CORRECT("correct_count"),
+    TIME("time_taken_seconds");
 
     private final String columnName;
 
@@ -15,4 +17,3 @@ public enum AttemptSort {
         return columnName;
     }
 }
-

@@ -79,7 +79,7 @@ erDiagram
 ## 2. Table Catalog & Design Rationale
 
 ### `users`
-Stores student accounts. Email uniqueness is case-insensitive via SQLite `COLLATE NOCASE`. Passwords will be salted and hashed using standard PBKDF2WithHmacSHA256. Timestamps follow ISO-8601 UTC format.
+Stores student accounts. Email uniqueness is case-insensitive via SQLite `COLLATE NOCASE`. Passwords are salted and hashed using standard PBKDF2WithHmacSHA256. Timestamps follow ISO-8601 UTC format.
 
 ### `categories`
 Defines the 8 technical preparation tracks with an explicit `sort_order` constraint (1: Java, 2: OOP, 3: DSA, 4: Algorithms, 5: DBMS, 6: Operating Systems, 7: Computer Networks, 8: Aptitude).
@@ -106,3 +106,38 @@ Key-value preferences for each user (such as active UI theme: `LIGHT` or `DARK`)
 3. `idx_attempt_answers_attempt_id`: Accelerates the quiz review screen and answer comparison lookups.
 4. `idx_attempt_answers_question_id`: Supports aggregate category accuracy and difficulty calibration queries.
 
+## 4. Key DAO Queries Added in Phase 5B
+
+### Stable History Pagination (`SqliteQuizAttemptDao.findPage`)
+```sql
+SELECT qa.id, qa.user_id, qa.difficulty, qa.question_count, qa.time_limit_seconds,
+       qa.time_taken_seconds, qa.score_percent, qa.correct_count, qa.wrong_count,
+       qa.auto_submitted, qa.created_at, qa.submitted_at
+FROM quiz_attempts qa
+WHERE qa.user_id = ?
+  [AND EXISTS (SELECT 1 FROM quiz_attempt_categories qac WHERE qac.attempt_id = qa.id AND qac.category_id = ?)]
+  [AND qa.difficulty = ?]
+ORDER BY
+  [CASE qa.difficulty WHEN 'EASY' THEN 1 WHEN 'MEDIUM' THEN 2 WHEN 'HARD' THEN 3 END [ASC|DESC] | qa.submitted_at | qa.score_percent | qa.correct_count | qa.time_taken_seconds],
+  qa.submitted_at DESC, qa.id DESC
+LIMIT ? OFFSET ?
+```
+
+### Prior Average Score Calculation (`SqliteAnalyticsDao.averageScoreExcluding`)
+Strictly excludes all attempts at or after the target attempt's timestamp (and tie-breaking id):
+```sql
+SELECT AVG(qa.score_percent)
+FROM quiz_attempts cur
+JOIN quiz_attempts qa ON qa.user_id = cur.user_id
+  AND (qa.submitted_at < cur.submitted_at OR (qa.submitted_at = cur.submitted_at AND qa.id < cur.id))
+WHERE cur.id = ? AND cur.user_id = ?
+```
+
+### Categories per Attempt (`SqliteQuizAttemptDao.findCategoryNamesByAttemptId`)
+```sql
+SELECT c.name
+FROM categories c
+JOIN quiz_attempt_categories qac ON c.id = qac.category_id
+WHERE qac.attempt_id = ?
+ORDER BY c.sort_order ASC
+```

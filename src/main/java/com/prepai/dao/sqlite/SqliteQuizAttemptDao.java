@@ -173,12 +173,17 @@ public class SqliteQuizAttemptDao implements QuizAttemptDao {
             params.add(difficulty.name());
         }
 
-        String sortCol = (sort != null) ? sort.getColumnName() : "submitted_at";
         String dir = (direction == SortDirection.ASC) ? "ASC" : "DESC";
-        sql.append("ORDER BY qa.").append(sortCol).append(" ").append(dir);
-        if (sort == AttemptSort.SCORE) {
+        if (sort == AttemptSort.DIFFICULTY) {
+            sql.append("ORDER BY CASE qa.difficulty WHEN 'EASY' THEN 1 WHEN 'MEDIUM' THEN 2 WHEN 'HARD' THEN 3 END ").append(dir);
+        } else {
+            String sortCol = (sort != null) ? sort.getColumnName() : "submitted_at";
+            sql.append("ORDER BY qa.").append(sortCol).append(" ").append(dir);
+        }
+        if (sort != AttemptSort.DATE) {
             sql.append(", qa.submitted_at DESC");
         }
+        sql.append(", qa.id DESC");
         sql.append(" LIMIT ? OFFSET ?");
 
         int offset = Math.max(0, (page - 1) * pageSize);
@@ -296,6 +301,35 @@ public class SqliteQuizAttemptDao implements QuizAttemptDao {
         } catch (SQLException e) {
             LOGGER.log(Level.SEVERE, "Error loading review items for attempt " + attemptId, e);
             throw new DatabaseException("Database error loading review items", e);
+        }
+    }
+
+    @Override
+    public List<String> findCategoryNamesByAttemptId(int attemptId) throws DatabaseException {
+        try (Connection conn = databaseManager.getConnection()) {
+            return findCategoryNamesForAttempt(conn, attemptId);
+        } catch (SQLException e) {
+            LOGGER.log(Level.SEVERE, "Error loading categories for attempt " + attemptId, e);
+            throw new DatabaseException("Database error loading categories for attempt", e);
+        }
+    }
+
+    @Override
+    public Set<Integer> findCategoryIdsByAttemptId(int attemptId) throws DatabaseException {
+        String sql = "SELECT category_id FROM quiz_attempt_categories WHERE attempt_id = ?";
+        Set<Integer> ids = new java.util.HashSet<>();
+        try (Connection conn = databaseManager.getConnection();
+             PreparedStatement ps = conn.prepareStatement(sql)) {
+            ps.setInt(1, attemptId);
+            try (ResultSet rs = ps.executeQuery()) {
+                while (rs.next()) {
+                    ids.add(rs.getInt(1));
+                }
+            }
+            return ids;
+        } catch (SQLException e) {
+            LOGGER.log(Level.SEVERE, "Error loading category IDs for attempt " + attemptId, e);
+            throw new DatabaseException("Database error loading category IDs", e);
         }
     }
 
