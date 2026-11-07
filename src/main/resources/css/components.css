@@ -357,3 +357,62 @@
     -fx-font-size: 12px;
     -fx-text-fill: -color-sidebar-muted;
 }
+
+.auth-split-left {
+    -fx-background-color: -color-sidebar-bg;
+    -fx-border-color: transparent -color-sidebar-border transparent transparent;
+    -fx-border-width: 0 1px 0 0;
+    -fx-padding: 56px;
+}
+
+.auth-wordmark {
+    -fx-font-family: -font-serif;
+    -fx-font-size: 32px;
+    -fx-font-style: italic;
+    -fx-text-fill: -color-sidebar-text;
+}
+
+.auth-tagline {
+    -fx-font-family: -font-serif;
+    -fx-font-size: 38px;
+    -fx-font-style: italic;
+    -fx-text-fill: -color-sidebar-text;
+    -fx-line-spacing: 6px;
+}
+
+.auth-tab-bar {
+    -fx-border-color: transparent transparent -color-hairline transparent;
+    -fx-border-width: 0 0 1px 0;
+}
+
+.auth-tab-item {
+    -fx-font-family: -font-sans;
+    -fx-font-size: 14px;
+    -fx-text-fill: -color-text-muted;
+    -fx-background-color: transparent;
+    -fx-border-color: transparent;
+    -fx-border-width: 0 0 2px 0;
+    -fx-padding: 0 0 10px 0;
+    -fx-cursor: hand;
+}
+
+.auth-tab-item:hover {
+    -fx-text-fill: -color-text-primary;
+}
+
+.auth-tab-item-active {
+    -fx-font-family: -font-sans-medium;
+    -fx-font-size: 14px;
+    -fx-text-fill: -color-text-primary;
+    -fx-border-color: transparent transparent -color-vermilion transparent;
+    -fx-border-width: 0 0 2px 0;
+}
+
+.auth-card {
+    -fx-background-color: -color-card-raised;
+    -fx-border-color: -color-card-border;
+    -fx-border-width: 1px;
+    -fx-border-radius: 4px;
+    -fx-background-radius: 4px;
+    -fx-padding: 32px;
+}

@@ -53,8 +53,8 @@
 
             <HBox alignment="CENTER_LEFT" spacing="12.0" styleClass="sidebar-user-block">
                 <VBox spacing="2.0" HBox.hgrow="ALWAYS">
-                    <Label fx:id="userNameLabel" text="Ananya Kumar" styleClass="sidebar-user-name"/>
-                    <Label fx:id="userEmailLabel" text="ananya@university.edu" styleClass="sidebar-user-email"/>
+                    <Label fx:id="userNameLabel" text="" styleClass="sidebar-user-name"/>
+                    <Label fx:id="userEmailLabel" text="" styleClass="sidebar-user-email"/>
                 </VBox>
                 <Button fx:id="logoutButton" styleClass="btn-ghost" onAction="#onLogoutClick"
                         tooltip="${'Log out'}"/>
@@ -69,11 +69,11 @@
             </padding>
             <VBox spacing="24.0" maxWidth="1100.0" alignment="TOP_LEFT">
                 <VBox spacing="4.0">
-                    <Label text="Good evening, Ananya." styleClass="headline-lg"/>
+                    <Label text="Good evening." styleClass="headline-lg"/>
                     <Label text="PrepAI Desktop Application Shell Preview (Phase 1)" styleClass="body-sm"/>
                 </VBox>
 
-                <HBox spacing="16.0">
+                <HBox fx:id="statsCardsContainer" spacing="16.0">
                     <VBox styleClass="card" spacing="8.0" HBox.hgrow="ALWAYS">
                         <Label text="QUESTIONS ATTEMPTED" styleClass="label-mono-sm"/>
                         <Label text="412" styleClass="headline-lg"/>
@@ -96,7 +96,7 @@
                     </VBox>
                 </HBox>
 
-                <VBox styleClass="card-raised" spacing="12.0">
+                <VBox fx:id="devNoticeBox" styleClass="card-raised" spacing="12.0">
                     <Label text="DEVELOPER VERIFICATION CONTROLS" styleClass="label-mono-md, text-vermilion"/>
                     <Label text="• Press Ctrl+Shift+D anywhere to toggle between Light (Paper &amp; Ink) and Dark (Terminal Dark) themes." styleClass="body-md"/>
                     <Label text="• Press Ctrl+Shift+S anywhere to switch between the AppShell view and the Sign In view." styleClass="body-md"/>

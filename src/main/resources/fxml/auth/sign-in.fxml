@@ -4,58 +4,73 @@
 <?import javafx.scene.control.*?>
 <?import javafx.scene.layout.*?>
 
-<StackPane xmlns="http://javafx.com/javafx/21" xmlns:fx="http://javafx.com/fxml/1"
-           fx:controller="com.prepai.controller.auth.SignInController"
-           prefWidth="1440.0" prefHeight="900.0" minWidth="1280.0" minHeight="800.0"
-           style="-fx-background-color: -color-window-bg;">
+<GridPane xmlns="http://javafx.com/javafx/21" xmlns:fx="http://javafx.com/fxml/1"
+          fx:controller="com.prepai.controller.auth.SignInController"
+          prefWidth="1440.0" prefHeight="900.0" minWidth="1280.0" minHeight="800.0">
 
-    <VBox alignment="CENTER" spacing="24.0" maxWidth="460.0">
-        <padding>
-            <Insets top="40.0" right="24.0" bottom="40.0" left="24.0"/>
-        </padding>
+    <columnConstraints>
+        <ColumnConstraints percentWidth="45.0" hgrow="ALWAYS"/>
+        <ColumnConstraints percentWidth="55.0" hgrow="ALWAYS"/>
+    </columnConstraints>
+    <rowConstraints>
+        <RowConstraints percentHeight="100.0" vgrow="ALWAYS"/>
+    </rowConstraints>
 
-        <VBox alignment="CENTER" spacing="8.0">
-            <Label text="PrepAI" styleClass="display-hero"/>
-            <Label text="Practice like the interview is tomorrow." styleClass="body-md"/>
+    <BorderPane GridPane.columnIndex="0" styleClass="auth-split-left">
+        <top>
+            <Label text="PrepAI" styleClass="auth-wordmark"/>
+        </top>
+        <center>
+            <VBox alignment="CENTER_LEFT" maxWidth="480.0">
+                <Label text="Practice like the interview is tomorrow." wrapText="true" styleClass="auth-tagline"/>
+            </VBox>
+        </center>
+        <bottom>
             <Label text="8 SUBJECTS · 3 DIFFICULTY LEVELS · TIMED QUIZZES" styleClass="label-mono-sm"/>
-        </VBox>
+        </bottom>
+    </BorderPane>
 
-        <HBox alignment="CENTER" spacing="4.0" styleClass="segmented-control">
-            <Button text="Sign in" styleClass="segmented-button, segmented-button-active" HBox.hgrow="ALWAYS" maxWidth="Infinity"/>
-            <Button text="Create account" styleClass="segmented-button" HBox.hgrow="ALWAYS" maxWidth="Infinity" onAction="#onCreateAccountClick"/>
-        </HBox>
-
-        <VBox styleClass="card-raised" spacing="20.0">
-            <VBox spacing="4.0">
-                <Label text="Welcome back" styleClass="headline-md"/>
-                <Label text="Enter your university email to continue." styleClass="body-sm"/>
-            </VBox>
-
-            <VBox spacing="6.0">
-                <Label text="Email address" styleClass="input-label"/>
-                <TextField fx:id="emailField" promptText="student@university.edu" styleClass="text-field"/>
-            </VBox>
-
-            <VBox spacing="6.0">
-                <Label text="Password" styleClass="input-label"/>
-                <StackPane alignment="CENTER_RIGHT">
-                    <PasswordField fx:id="passwordField" promptText="••••••••" styleClass="password-field" style="-fx-padding: 10 70 10 14;"/>
-                    <TextField fx:id="plainPasswordField" promptText="••••••••" styleClass="text-field" style="-fx-padding: 10 70 10 14;"/>
-                    <Button fx:id="togglePasswordButton" text="Show" styleClass="btn-ghost" onAction="#onTogglePassword">
-                        <StackPane.margin>
-                            <Insets right="8.0"/>
-                        </StackPane.margin>
-                    </Button>
-                </StackPane>
-            </VBox>
-
-            <Button fx:id="signInButton" text="Sign in →" maxWidth="Infinity" styleClass="btn-primary" onAction="#onSignIn"
-                    style="-fx-font-size: 15px; -fx-padding: 12px;"/>
-
-            <HBox alignment="CENTER" spacing="6.0">
-                <Label text="New here?" styleClass="body-sm"/>
-                <Button text="Create an account" styleClass="btn-link" onAction="#onCreateAccountClick"/>
+    <StackPane GridPane.columnIndex="1" style="-fx-background-color: -color-window-bg;">
+        <VBox alignment="CENTER" maxWidth="420.0" spacing="24.0">
+            <HBox spacing="32.0" styleClass="auth-tab-bar" alignment="CENTER_LEFT">
+                <Button text="Sign in" styleClass="auth-tab-item, auth-tab-item-active"/>
+                <Button text="Create account" styleClass="auth-tab-item" onAction="#onCreateAccountClick"/>
             </HBox>
+
+            <VBox styleClass="auth-card" spacing="20.0">
+                <VBox spacing="4.0">
+                    <Label text="Welcome back" styleClass="headline-sm"/>
+                    <Label text="Enter your university email to continue." styleClass="body-sm"/>
+                </VBox>
+
+                <VBox spacing="6.0">
+                    <Label text="Email address" styleClass="input-label"/>
+                    <TextField fx:id="emailField" promptText="student@university.edu" styleClass="text-field" prefHeight="44.0"/>
+                    <Label fx:id="emailErrorLabel" text="Enter a valid email address" styleClass="input-error-msg" visible="false" managed="false"/>
+                </VBox>
+
+                <VBox spacing="6.0">
+                    <Label text="Password" styleClass="input-label"/>
+                    <StackPane alignment="CENTER_RIGHT">
+                        <PasswordField fx:id="passwordField" promptText="••••••••" styleClass="password-field" prefHeight="44.0" style="-fx-padding: 10 70 10 14;"/>
+                        <TextField fx:id="plainPasswordField" promptText="••••••••" styleClass="text-field" prefHeight="44.0" style="-fx-padding: 10 70 10 14;"/>
+                        <Button fx:id="togglePasswordButton" text="Show" styleClass="btn-ghost" onAction="#onTogglePassword">
+                            <StackPane.margin>
+                                <Insets right="8.0"/>
+                            </StackPane.margin>
+                        </Button>
+                    </StackPane>
+                </VBox>
+
+                <Label fx:id="authMessageLabel" styleClass="input-error-msg" visible="false" managed="false"/>
+
+                <Button fx:id="signInButton" text="Sign in →" maxWidth="Infinity" prefHeight="44.0" styleClass="btn-primary" onAction="#onSignIn"/>
+
+                <HBox alignment="CENTER" spacing="6.0">
+                    <Label text="New here?" styleClass="body-sm"/>
+                    <Button text="Create an account" styleClass="btn-link" onAction="#onCreateAccountClick"/>
+                </HBox>
+            </VBox>
         </VBox>
-    </VBox>
-</StackPane>
+    </StackPane>
+</GridPane>
