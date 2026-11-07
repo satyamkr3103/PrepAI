@@ -180,7 +180,7 @@ public final class DemoDataSeeder {
                 context.getQuizAttemptDao().saveAttempt(attempt, catIds, answers);
             }
 
-            LOGGER.info("Demo data seeding completed: 23 attempts successfully seeded for demo@example.com");
+            LOGGER.info("Demo data seeding completed: 23 attempts successfully seeded for demo user");
             return true;
         } catch (Exception e) {
             LOGGER.log(Level.SEVERE, "Failed to seed demo data", e);
