@@ -5,6 +5,7 @@ import com.prepai.controller.BaseController;
 import com.prepai.exception.AuthenticationException;
 import com.prepai.exception.ValidationException;
 import com.prepai.model.User;
+import com.prepai.util.Icons;
 import com.prepai.util.PasswordRules;
 import com.prepai.util.ScreenNavigator;
 import com.prepai.util.Validator;
@@ -16,6 +17,8 @@ import javafx.scene.control.Label;
 import javafx.scene.control.PasswordField;
 import javafx.scene.control.TextField;
 import javafx.scene.input.KeyCode;
+import javafx.scene.layout.StackPane;
+import javafx.scene.shape.SVGPath;
 
 import java.util.logging.Level;
 import java.util.logging.Logger;
@@ -34,8 +37,11 @@ public class CreateAccountController extends BaseController {
     @FXML private Label passwordErrorLabel;
 
     @FXML private Label ruleLengthLabel;
+    @FXML private StackPane ruleLengthIconContainer;
     @FXML private Label ruleDigitLabel;
+    @FXML private StackPane ruleDigitIconContainer;
     @FXML private Label ruleUpperLabel;
+    @FXML private StackPane ruleUpperIconContainer;
 
     @FXML private PasswordField confirmPasswordField;
     @FXML private TextField plainConfirmPasswordField;
@@ -322,22 +328,26 @@ public class CreateAccountController extends BaseController {
         boolean hasDigit = PasswordRules.hasDigit(password);
         boolean hasUpper = PasswordRules.hasUppercase(password);
 
-        updateChecklistItem(ruleLengthLabel, hasLength, "At least 8 characters");
-        updateChecklistItem(ruleDigitLabel, hasDigit, "At least one digit (0-9)");
-        updateChecklistItem(ruleUpperLabel, hasUpper, "At least one uppercase letter");
+        updateChecklistItem(ruleLengthLabel, ruleLengthIconContainer, hasLength, "At least 8 characters");
+        updateChecklistItem(ruleDigitLabel, ruleDigitIconContainer, hasDigit, "One number");
+        updateChecklistItem(ruleUpperLabel, ruleUpperIconContainer, hasUpper, "One uppercase letter");
     }
 
-    private void updateChecklistItem(Label label, boolean isValid, String text) {
-        if (label == null) {
-            return;
+    private void updateChecklistItem(Label label, StackPane container, boolean isValid, String text) {
+        if (label != null) {
+            label.setText(text);
+            label.getStyleClass().removeAll("checklist-item-valid", "checklist-item-invalid");
+            label.getStyleClass().add(isValid ? "checklist-item-valid" : "checklist-item-invalid");
         }
-        label.getStyleClass().removeAll("checklist-item-valid", "checklist-item-invalid");
-        if (isValid) {
-            label.setText("✓ " + text);
-            label.getStyleClass().add("checklist-item-valid");
-        } else {
-            label.setText("○ " + text);
-            label.getStyleClass().add("checklist-item-invalid");
+        if (container != null) {
+            container.getChildren().clear();
+            if (isValid) {
+                SVGPath icon = Icons.create(Icons.IconType.CHECK, 14, "-color-success-ink");
+                container.getChildren().add(icon);
+            } else {
+                SVGPath icon = Icons.create(Icons.IconType.CIRCLE_OUTLINE, 12, "-color-text-muted");
+                container.getChildren().add(icon);
+            }
         }
     }
 

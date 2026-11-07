@@ -40,12 +40,12 @@
             <VBox styleClass="auth-card" spacing="20.0">
                 <VBox spacing="4.0">
                     <Label text="Welcome back" styleClass="headline-sm"/>
-                    <Label text="Enter your university email to continue." styleClass="body-sm"/>
+                    <Label text="Enter your email to continue." styleClass="body-sm"/>
                 </VBox>
 
                 <VBox spacing="6.0">
-                    <Label text="Email address" styleClass="input-label"/>
-                    <TextField fx:id="emailField" promptText="student@university.edu" styleClass="text-field" prefHeight="44.0"/>
+                    <Label text="Email" styleClass="input-label"/>
+                    <TextField fx:id="emailField" promptText="you@example.com" styleClass="text-field" prefHeight="44.0"/>
                     <Label fx:id="emailErrorLabel" text="Enter a valid email address" styleClass="input-error-msg" visible="false" managed="false"/>
                 </VBox>
 

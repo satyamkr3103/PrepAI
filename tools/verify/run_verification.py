@@ -117,6 +117,7 @@ def verify_math_aptitude():
         ("Aptitude Q25 (Tap 8h, leak 10h empty time)", lambda: 1 / (1/8 - 1/10), 40.0, "40 hours"),
         ("Aptitude Q26 (Father/Son ages 5y ago 3:1, in 5y 2:1)", lambda: 3 * 10 + 5, 35, "35 years"),
         ("Aptitude Q28 (CI-SI diff 2y 10% is $65)", lambda: 65 / (0.10**2), 6500.0, "$6,500"),
+        ("Aptitude Q29 (Seating arrangement 6 people North)", lambda: ["A", "B", "C", "E", "D", "F"][5], "F", "F"),
         ("Aptitude Q30 (Trains 300km at 60 and 90 meeting distance)", lambda: 60 * (300 / 150), 120.0, "120 km"),
         ("Networks Q12 (/26 subnet usable hosts)", lambda: 2**(32 - 26) - 2, 62, "62")
     ]

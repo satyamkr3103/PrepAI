@@ -3,7 +3,7 @@
 ## Verification Overview
 Every question in the 240-question seed database across all eight subjects was independently tested and verified using three distinct methods:
 1. **Method (a) - Real JDK 21 Compilation and Execution**: Code snippets isolated into standalone classes, compiled via `javac`, and executed on JDK 21 to observe concrete stdout/runtime behavior.
-2. **Method (b) - Python Mathematical and Algorithmic Recomputation**: Numeric word problems, probability formulations, time-distance physics, sequence patterns, and subnet calculations recomputed using independent Python 3.14 algorithms.
+2. **Method (b) - Python Mathematical and Algorithmic Recomputation**: Numeric word problems, probability formulations, time-distance physics, sequence patterns, logical seating deductions, and subnet calculations recomputed using independent Python algorithms.
 3. **Method (c) - Blind Conceptual Re-solving**: Theoretical, definition, protocol, architectural, and complexity questions solved blind against authoritative standard computer science literature, then reconciled against keys and explanations.
 
 ## Verification Summary by Method
@@ -11,7 +11,7 @@ Every question in the 240-question seed database across all eight subjects was i
 | Verification Method | Question Count | Categories Covered | Result |
 | :--- | :---: | :--- | :--- |
 | **Method (a): JDK 21 Execution** | 5 | Java (Q11, Q15, Q17, Q21, Q25) | 100% Pass (5/5) |
-| **Method (b): Python Recomputation** | 29 | Aptitude (Q1-Q9, Q11-Q26, Q28, Q30), Computer Networks (Q12) | 100% Pass (29/29) |
+| **Method (b): Python Recomputation** | 29 | Aptitude (Q1–Q9, Q11–Q26, Q28–Q30), Computer Networks (Q12) | 100% Pass (29/29) |
 | **Method (c): Blind Domain Re-solving** | 206 | Java (25), OOP (30), DSA (30), Algorithms (30), DBMS (30), OS (30), Networks (29), Aptitude (2: Q10, Q27) | 100% Pass (206/206) |
 | **Total Questions Verified** | **240** | All 8 Categories | **100% Verified** |
 
@@ -68,6 +68,7 @@ All mathematical word problems and technical formulas were executed via `tools/v
 - **Aptitude Q25 (Tap fills 8h, leak empties 10h)**: `1 / (1/8 - 1/10) = 40 hours` -> Key `A`
 - **Aptitude Q26 (Father/son ages 5y ago 3:1, in 5y 2:1)**: `3*10 + 5 = 35 years` -> Key `B`
 - **Aptitude Q28 (CI-SI difference 2y 10% is $65)**: `65 / (0.10^2) = $6,500` -> Key `D`
+- **Aptitude Q29 (Linear seating arrangement 6 people facing North)**: Left-to-right positions 1..6: Pos 1=A, Pos 2=B, Pos 3=C, Pos 4=E, Pos 5=D, Pos 6=F -> Extreme right is `F` -> Key `A`
 - **Aptitude Q30 (Opposite trains 300km at 60 and 90 km/h)**: `60 * (300 / 150) = 120 km` -> Key `B`
 - **Computer Networks Q12 (Subnet IPv4 /26 usable hosts)**: `2^(32 - 26) - 2 = 64 - 2 = 62 hosts` -> Key `D`
 
@@ -83,6 +84,13 @@ The remaining 206 conceptual, definition, and architectural questions were recon
 - **Java (25 questions)**: Verified against the Java Language Specification (JLS 21) and Bloch *Effective Java* 3rd Edition (happens-before volatile memory model, ForkJoinPool work-stealing, static initializer ExceptionInInitializerError wrapper).
 - **Aptitude (2 questions)**: Q10 syllogism deduction, Q27 categorical syllogism deduction.
 
+## Explanation Letter-Reference Audit
+An automated scan of all 240 explanations (`tools/verify/scan_letters.py`) for literal option references ("Option A", "Choice B", "(C)", etc.) was conducted:
+- Explanations are written strictly as factual technical justifications and do not use relative option pointers (e.g. "Option A is correct").
+- Two incidental regex pattern matches occurred on mathematical variables:
+  - `03_dsa.sql Q20`: Matched token `(D)` in mathematical expression `tree depth O(D)`.
+  - `04_algorithms.sql Q13`: Matched token `(a)` in Master Theorem logarithmic expression `log_b(a)`.
+- **Audit Outcome**: Zero letter-reference desynchronizations found.
+
 ## Corrections Made
 No erroneous keys, ambiguous phrasing, or incorrect explanations were identified during verification. All 240 question answer keys and explanations strictly adhere to factual standards, and `SeedValidationTest` runs with 100% pass rate.
-

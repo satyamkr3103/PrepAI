@@ -43,7 +43,7 @@ public class SqliteUserDao implements UserDao {
             }
             throw new DatabaseException("Failed to retrieve generated key for user");
         } catch (SQLException e) {
-            LOGGER.log(Level.SEVERE, "Error inserting user: " + email, e);
+            LOGGER.log(Level.SEVERE, "Database error inserting user account", e);
             throw new DatabaseException("Failed to create user account: " + e.getMessage(), e);
         }
     }
@@ -61,7 +61,7 @@ public class SqliteUserDao implements UserDao {
             }
             return Optional.empty();
         } catch (SQLException e) {
-            LOGGER.log(Level.SEVERE, "Error finding user by email: " + email, e);
+            LOGGER.log(Level.SEVERE, "Database error looking up user by email", e);
             throw new DatabaseException("Database error looking up user by email", e);
         }
     }
@@ -79,7 +79,7 @@ public class SqliteUserDao implements UserDao {
             }
             return Optional.empty();
         } catch (SQLException e) {
-            LOGGER.log(Level.SEVERE, "Error finding user by ID: " + id, e);
+            LOGGER.log(Level.SEVERE, "Database error looking up user by ID", e);
             throw new DatabaseException("Database error looking up user by ID", e);
         }
     }
@@ -94,7 +94,7 @@ public class SqliteUserDao implements UserDao {
                 return rs.next();
             }
         } catch (SQLException e) {
-            LOGGER.log(Level.SEVERE, "Error checking email existence: " + email, e);
+            LOGGER.log(Level.SEVERE, "Database error checking email existence", e);
             throw new DatabaseException("Database error checking email", e);
         }
     }

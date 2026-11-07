@@ -55,8 +55,8 @@
                     </VBox>
 
                     <VBox spacing="6.0">
-                        <Label text="University email" styleClass="input-label"/>
-                        <TextField fx:id="emailField" promptText="student@university.edu" styleClass="text-field" prefHeight="42.0"/>
+                        <Label text="Email" styleClass="input-label"/>
+                        <TextField fx:id="emailField" promptText="you@example.com" styleClass="text-field" prefHeight="42.0"/>
                         <Label fx:id="emailErrorLabel" styleClass="input-error-msg" visible="false" managed="false"/>
                     </VBox>
 
@@ -73,10 +73,19 @@
                         </StackPane>
                         <Label fx:id="passwordErrorLabel" styleClass="input-error-msg" visible="false" managed="false"/>
 
-                        <VBox spacing="4.0" style="-fx-padding: 4 0 0 2;">
-                            <Label fx:id="ruleLengthLabel" text="○ At least 8 characters" styleClass="checklist-item, checklist-item-invalid"/>
-                            <Label fx:id="ruleDigitLabel" text="○ At least one digit (0-9)" styleClass="checklist-item, checklist-item-invalid"/>
-                            <Label fx:id="ruleUpperLabel" text="○ At least one uppercase letter" styleClass="checklist-item, checklist-item-invalid"/>
+                        <VBox spacing="6.0" style="-fx-padding: 4 0 0 2;">
+                            <HBox spacing="8.0" alignment="CENTER_LEFT">
+                                <StackPane fx:id="ruleLengthIconContainer" prefWidth="16.0" prefHeight="16.0"/>
+                                <Label fx:id="ruleLengthLabel" text="At least 8 characters" styleClass="checklist-item, checklist-item-invalid"/>
+                            </HBox>
+                            <HBox spacing="8.0" alignment="CENTER_LEFT">
+                                <StackPane fx:id="ruleDigitIconContainer" prefWidth="16.0" prefHeight="16.0"/>
+                                <Label fx:id="ruleDigitLabel" text="One number" styleClass="checklist-item, checklist-item-invalid"/>
+                            </HBox>
+                            <HBox spacing="8.0" alignment="CENTER_LEFT">
+                                <StackPane fx:id="ruleUpperIconContainer" prefWidth="16.0" prefHeight="16.0"/>
+                                <Label fx:id="ruleUpperLabel" text="One uppercase letter" styleClass="checklist-item, checklist-item-invalid"/>
+                            </HBox>
                         </VBox>
                     </VBox>
 

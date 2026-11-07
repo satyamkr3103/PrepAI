@@ -429,7 +429,7 @@
 }
 
 .checklist-item-valid {
-    -fx-text-fill: -color-lime;
+    -fx-text-fill: -color-success-ink;
 }
 
 .checklist-item-invalid {

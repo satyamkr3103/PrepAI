@@ -25,13 +25,17 @@ public class PrepAIApp extends Application {
     private static final Logger LOGGER = Logger.getLogger(PrepAIApp.class.getName());
 
     private boolean isDevMode = false;
+    private boolean isSnapshotMode = false;
     private ScreenNavigator navigator;
     private boolean showingAppShellInDev = false;
     private String databaseInitErrorMessage = null;
 
     @Override
     public void init() {
-        isDevMode = getParameters().getRaw().contains("--dev")
+        isSnapshotMode = getParameters().getRaw().contains("--snapshot")
+                || getParameters().getUnnamed().contains("--snapshot");
+        isDevMode = isSnapshotMode
+                || getParameters().getRaw().contains("--dev")
                 || getParameters().getUnnamed().contains("--dev");
         AppConfig.setDevMode(isDevMode);
         if (isDevMode) {
@@ -56,6 +60,11 @@ public class PrepAIApp extends Application {
 
     @Override
     public void start(Stage primaryStage) {
+        if (isSnapshotMode) {
+            com.prepai.util.DevSnapshot.run(primaryStage);
+            return;
+        }
+
         if (databaseInitErrorMessage != null) {
             Alert alert = new Alert(Alert.AlertType.ERROR);
             alert.setTitle("PrepAI Database Error");
