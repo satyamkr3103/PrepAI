@@ -1,0 +1,641 @@
+﻿<!DOCTYPE html>
+
+<html lang="en"><head><meta charset="utf-8"/><meta content="width=device-width, initial-scale=1.0" name="viewport"/><meta content="web_dashboard" name="shell-type"/><link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:opsz,wght,FILL,GRAD@20..48,100..700,0..1,-50..200" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Geist:wght@100..900&amp;family=JetBrains+Mono:wght@100..900&amp;family=Newsreader:wght@100..900&amp;display=swap" rel="stylesheet"/><style>@layer base{html,body{margin:0;padding:0;}body{overscroll-behavior:none;}main>:first-child{margin-top:0!important;}main>:last-child{margin-bottom:0!important;}}::-webkit-scrollbar{display:none;}</style><script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script><script id="tailwind-config">tailwind.config={darkMode:"class",theme:{extend:{colors:{"on-primary-fixed":"#3b0900","surface-container-low":"#f7f3ea","outline-variant":"#e1bfb6","on-tertiary-fixed":"#101e19","on-primary-container":"#fffbff","on-secondary":"#ffffff","error":"#ba1a1a","on-secondary-container":"#5a6c00","inverse-on-surface":"#f4f0e7","surface-variant":"#e6e2d9","error-container":"#ffdad6","primary":"#ab2f05","tertiary-fixed":"#d6e6de","on-surface":"#1c1c16","secondary-fixed-dim":"#b9d156","surface-bright":"#fdf9f0","secondary":"#546500","inverse-surface":"#31302b","surface":"#fdf9f0","on-error-container":"#93000a","secondary-container":"#d5ee6f","outline":"#8d7169","surface-container-high":"#ece8df","primary-container":"#cd471f","surface-dim":"#dddad1","primary-fixed":"#ffdbd1","on-primary-fixed-variant":"#872100","surface-container-highest":"#e6e2d9","tertiary-fixed-dim":"#bacac2","on-tertiary-fixed-variant":"#3b4a44","surface-tint":"#ae3108","primary-fixed-dim":"#ffb5a0","on-primary":"#ffffff","background":"#fdf9f0","inverse-primary":"#ffb5a0","on-surface-variant":"#59413b","on-tertiary":"#ffffff","on-error":"#ffffff","tertiary":"#505f59","on-secondary-fixed":"#181e00","surface-container-lowest":"#ffffff","surface-container":"#f1ede5","on-background":"#1c1c16","secondary-fixed":"#d5ee6f","tertiary-container":"#697871","on-secondary-fixed-variant":"#3f4c00","on-tertiary-container":"#f5fff9"},borderRadius:{"DEFAULT":"0.125rem","lg":"0.25rem","xl":"0.5rem","full":"0.75rem"},spacing:{"space-lg":"1.5rem","space-xl":"2rem","gutter":"1rem","margin":"1.5rem","space-xs":"0.25rem","space-md":"1rem","space-sm":"0.5rem"},fontFamily:{"label-mono-sm":["JetBrains Mono"],"body-sm":["Geist"],"display-hero":["Newsreader"],"headline-md":["Newsreader"],"headline-lg":["Newsreader"],"label-mono-md":["JetBrains Mono"],"body-lg":["Geist"],"label-mono-lg":["JetBrains Mono"],"headline-sm":["Newsreader"],"body-md":["Geist"]},fontSize:{"label-mono-sm":["11px",{lineHeight:"15px",letterSpacing:"0.06em",fontWeight:"500"}],"body-sm":["13px",{lineHeight:"19px",fontWeight:"400"}],"display-hero":["56px",{lineHeight:"60px",letterSpacing:"-0.02em",fontWeight:"400"}],"headline-md":["26px",{lineHeight:"32px",letterSpacing:"-0.01em",fontWeight:"500"}],"headline-lg":["36px",{lineHeight:"42px",letterSpacing:"-0.01em",fontWeight:"500"}],"label-mono-md":["12px",{lineHeight:"16px",letterSpacing:"0.05em",fontWeight:"500"}],"body-lg":["16px",{lineHeight:"24px",fontWeight:"400"}],"label-mono-lg":["14px",{lineHeight:"18px",letterSpacing:"0.04em",fontWeight:"500"}],"headline-sm":["22px",{lineHeight:"28px",letterSpacing:"-0.01em",fontWeight:"600"}],"body-md":["14px",{lineHeight:"20px",fontWeight:"400"}]}}}};</script></head><body class="bg-[#F3EFE6] text-on-surface antialiased selection:bg-primary-fixed selection:text-on-primary-fixed"><div class="min-h-screen w-full flex"><aside class="fixed left-0 top-0 h-full w-[240px] bg-[#12201B] border-r border-[#24332D] z-50 flex flex-col justify-between select-none"><div class="flex flex-col"><div class="h-14 px-5 flex items-center border-b border-[#24332D]/70"><div class="flex items-center gap-2 mr-3"><span class="w-2.5 h-2.5 rounded-full bg-[#E4572E]/80 inline-block"></span><span class="w-2.5 h-2.5 rounded-full bg-surface-variant/40 inline-block"></span><span class="w-2.5 h-2.5 rounded-full bg-surface-variant/40 inline-block"></span></div><span class="font-headline-md text-headline-md tracking-tight text-[#E8E5DD] italic font-serif">PrepAI</span></div><nav class="flex flex-col py-3 space-y-0.5" data-active-classes="bg-[#1B2F28] text-[#FFFFFF] border-l-[3px] border-[#E4572E] font-medium pl-[13px]"><a aria-current="page" class="group relative flex items-center px-4 py-2 transition-colors bg-[#1B2F28] text-[#FFFFFF] border-l-[3px] border-[#E4572E] font-medium pl-[13px]" data-path="dashboard" href="#"><span class="material-symbols-outlined text-[18px] mr-3 text-[#E8E5DD]/70 group-hover:text-[#FFFFFF]">grid_view</span><span>Dashboard</span></a><a class="group relative flex items-center px-4 py-2 text-[#E8E5DD]/80 hover:text-[#FFFFFF] hover:bg-[#1B2F28]/60 transition-colors font-body-md text-body-md" data-path="practice" href="#"><span class="material-symbols-outlined text-[18px] mr-3 text-[#E8E5DD]/70 group-hover:text-[#FFFFFF]">terminal</span><span>Practice</span></a><a class="group relative flex items-center px-4 py-2 text-[#E8E5DD]/80 hover:text-[#FFFFFF] hover:bg-[#1B2F28]/60 transition-colors font-body-md text-body-md" data-path="quiz" href="#"><span class="material-symbols-outlined text-[18px] mr-3 text-[#E8E5DD]/70 group-hover:text-[#FFFFFF]">quiz</span><span>Quiz</span></a><a class="group relative flex items-center px-4 py-2 text-[#E8E5DD]/80 hover:text-[#FFFFFF] hover:bg-[#1B2F28]/60 transition-colors font-body-md text-body-md" data-path="results" href="#"><span class="material-symbols-outlined text-[18px] mr-3 text-[#E8E5DD]/70 group-hover:text-[#FFFFFF]">task_alt</span><span>Results</span></a><a class="group relative flex items-center px-4 py-2 text-[#E8E5DD]/80 hover:text-[#FFFFFF] hover:bg-[#1B2F28]/60 transition-colors font-body-md text-body-md" data-path="analytics" href="#"><span class="material-symbols-outlined text-[18px] mr-3 text-[#E8E5DD]/70 group-hover:text-[#FFFFFF]">insights</span><span>Analytics</span></a><a class="group relative flex items-center justify-between px-4 py-2 text-[#E8E5DD]/80 hover:text-[#FFFFFF] hover:bg-[#1B2F28]/60 transition-colors font-body-md text-body-md" data-path="mock-interview" href="#"><div class="flex items-center"><span class="material-symbols-outlined text-[18px] mr-3 text-[#E8E5DD]/70 group-hover:text-[#FFFFFF]">mic</span><span>Mock Interview</span></div><span class="px-1.5 py-0.5 font-label-mono-sm text-[11px] uppercase text-[#CFE86A] bg-[#24332D] rounded-[2px] tracking-wider">Soon</span></a><a class="group relative flex items-center px-4 py-2 text-[#E8E5DD]/80 hover:text-[#FFFFFF] hover:bg-[#1B2F28]/60 transition-colors font-body-md text-body-md" data-path="settings" href="#"><span class="material-symbols-outlined text-[18px] mr-3 text-[#E8E5DD]/70 group-hover:text-[#FFFFFF]">settings</span><span>Settings</span></a></nav></div><div class="p-3 border-t border-[#24332D]"><div class="p-2 rounded bg-[#162721] border border-[#24332D] flex items-center justify-between"><div class="flex items-center space-x-2.5 overflow-hidden"><div class="w-8 h-8 rounded-full bg-primary flex items-center justify-center shrink-0 border border-outline-variant/30"><span class="font-label-mono-md text-[12px] text-on-primary font-semibold tracking-normal">AK</span></div><div class="flex flex-col min-w-0"><span class="text-[#E8E5DD] font-body-sm text-[13px] font-medium truncate leading-tight">Ananya Kumar</span><span class="text-[#E8E5DD]/60 font-label-mono-sm text-[11px] truncate leading-tight mt-0.5">B.Tech CSE · Final Year</span></div></div><a class="text-[#E8E5DD]/60 hover:text-primary-fixed-dim transition-colors p-1 shrink-0" data-path="logout" href="#" title="Log out"><span class="material-symbols-outlined text-[16px]">logout</span></a></div></div></aside><div class="flex-1 pl-[240px] flex flex-col min-h-screen bg-[#F3EFE6]"><header class="fixed top-0 left-[240px] right-0 h-14 bg-[#F3EFE6]/90 backdrop-blur border-b border-[#D9D3C5] z-40 flex items-center justify-between px-6"><div class="flex items-center space-x-3"><div class="flex items-center bg-[#FAF7F0] border border-[#D9D3C5] rounded px-3 py-1 text-on-surface-variant"><span class="material-symbols-outlined text-[16px] mr-2 text-outline">calendar_today</span><span class="font-body-sm text-[13px] tracking-normal text-on-surface">Wednesday, 24 October 2024</span></div></div><div class="flex items-center space-x-3"><div class="w-8 h-8 rounded-full bg-primary flex items-center justify-center"><span class="material-symbols-outlined text-on-primary text-[18px]">person</span></div></div></header><main class="relative pt-14 flex-1 bg-[#F3EFE6]"><div class="flex flex-col w-full">
+<div class="w-full max-w-[1200px] mx-auto px-8 py-7 flex flex-col space-y-7">
+<!-- Top Greeting Banner -->
+<header class="flex flex-col md:flex-row md:items-end justify-between gap-4 pb-5 border-b border-surface-dim">
+<div class="space-y-1">
+<h1 class="font-headline-lg text-headline-lg text-on-surface tracking-tight font-serif italic">
+          Good evening, Ananya.
+        </h1>
+<p class="font-body-sm text-[13px] text-on-surface-variant font-normal">
+          You've answered <span class="font-label-mono-md text-[12px] text-primary font-semibold">412</span> questions across <span class="font-label-mono-md text-[12px] text-on-surface font-semibold">23</span> quizzes. Keep the momentum going.
+        </p>
+</div>
+</header>
+<!-- Row 1: Start a new quiz & Your numbers -->
+<section class="grid grid-cols-1 lg:grid-cols-12 gap-6 items-stretch">
+<!-- Launch Configurator Panel -->
+<div class="lg:col-span-7 bg-surface-bright rounded-lg border border-surface-dim p-6 flex flex-col justify-between relative overflow-hidden">
+<div class="relative space-y-4">
+<!-- Section Header Marker -->
+<div class="flex items-center justify-between pb-3 border-b border-surface-dim">
+<span class="font-label-mono-sm text-[11px] text-outline tracking-wider uppercase font-medium">
+              01  Start a new quiz
+            </span>
+</div>
+<div class="space-y-1">
+<h2 class="font-headline-sm text-[22px] text-on-surface font-serif">
+              Start a new assessment quiz
+            </h2>
+<p class="font-body-sm text-[13px] text-on-surface-variant">
+              Target active placement patterns. Dynamic multi-select enabled.
+            </p>
+</div>
+<!-- Category Selectors -->
+<div class="space-y-2 pt-1">
+<span class="font-label-mono-sm text-[11px] text-tertiary uppercase block">
+              Core Modules:
+            </span>
+<div class="flex flex-wrap gap-1.5" id="topic-chips">
+<button class="topic-chip px-2.5 py-1 text-[11px] font-label-mono-sm rounded bg-surface-container-low border border-surface-dim text-on-surface-variant hover:border-outline transition-colors" type="button">
+                Java
+              </button>
+<button class="topic-chip px-2.5 py-1 text-[11px] font-label-mono-sm rounded bg-surface-container-low border border-surface-dim text-on-surface-variant hover:border-outline transition-colors" type="button">
+                OOP
+              </button>
+<button class="topic-chip px-2.5 py-1 text-[11px] font-label-mono-sm rounded bg-[#12201B] border border-[#24332D] text-[#E8E5DD] font-semibold" type="button">
+                DSA ✓
+              </button>
+<button class="topic-chip px-2.5 py-1 text-[11px] font-label-mono-sm rounded bg-surface-container-low border border-surface-dim text-on-surface-variant hover:border-outline transition-colors" type="button">
+                Algorithms
+              </button>
+<button class="topic-chip px-2.5 py-1 text-[11px] font-label-mono-sm rounded bg-[#12201B] border border-[#24332D] text-[#E8E5DD] font-semibold" type="button">
+                DBMS ✓
+              </button>
+<button class="topic-chip px-2.5 py-1 text-[11px] font-label-mono-sm rounded bg-surface-container-low border border-surface-dim text-on-surface-variant hover:border-outline transition-colors" type="button">
+                Operating Systems
+              </button>
+<button class="topic-chip px-2.5 py-1 text-[11px] font-label-mono-sm rounded bg-surface-container-low border border-surface-dim text-on-surface-variant hover:border-outline transition-colors" type="button">
+                Computer Networks
+              </button>
+<button class="topic-chip px-2.5 py-1 text-[11px] font-label-mono-sm rounded bg-surface-container-low border border-surface-dim text-on-surface-variant hover:border-outline transition-colors" type="button">
+                Aptitude
+              </button>
+</div>
+</div>
+<!-- Controls Grid: Difficulty & Question Count -->
+<div class="grid grid-cols-1 sm:grid-cols-2 gap-4 pt-1">
+<div class="space-y-1.5">
+<span class="font-label-mono-sm text-[11px] text-tertiary uppercase block">
+                Target Difficulty:
+              </span>
+<div class="inline-flex rounded border border-surface-dim bg-surface-container-low p-0.5 w-full">
+<button class="flex-1 py-1 text-center font-label-mono-sm text-[11px] rounded text-on-surface-variant hover:text-on-surface transition-colors" type="button">
+                  Easy
+                </button>
+<button class="flex-1 py-1 text-center font-label-mono-sm text-[11px] rounded bg-surface-bright text-primary font-bold border border-surface-dim shadow-sm" type="button">
+                  Medium
+                </button>
+<button class="flex-1 py-1 text-center font-label-mono-sm text-[11px] rounded text-on-surface-variant hover:text-on-surface transition-colors" type="button">
+                  Hard
+                </button>
+</div>
+</div>
+<div class="space-y-1.5">
+<span class="font-label-mono-sm text-[11px] text-tertiary uppercase block">
+                Problem Count:
+              </span>
+<div class="inline-flex rounded border border-surface-dim bg-surface-container-low p-0.5 w-full">
+<button class="flex-1 py-1 text-center font-label-mono-sm text-[11px] rounded text-on-surface-variant hover:text-on-surface transition-colors" type="button">
+                  10 Qs
+                </button>
+<button class="flex-1 py-1 text-center font-label-mono-sm text-[11px] rounded bg-surface-bright text-on-surface font-bold border border-surface-dim shadow-sm" type="button">
+                  20 Qs
+                </button>
+<button class="flex-1 py-1 text-center font-label-mono-sm text-[11px] rounded text-on-surface-variant hover:text-on-surface transition-colors" type="button">
+                  30 Qs
+                </button>
+</div>
+</div>
+</div>
+</div>
+<!-- Action Row -->
+<div class="relative pt-4 mt-5 border-t border-surface-dim flex items-center justify-between">
+<div class="flex items-center space-x-2">
+<span class="material-symbols-outlined text-[18px] text-tertiary">schedule</span>
+<span class="font-label-mono-md text-[12px] text-on-surface font-semibold">25:00</span>
+<span class="text-surface-dim">·</span>
+<span class="font-body-sm text-[13px] text-on-surface-variant">Auto-submits when time runs out.</span>
+</div>
+<button class="inline-flex items-center space-x-2 px-5 py-2.5 bg-primary text-on-primary rounded font-body-sm text-[13px] font-semibold hover:bg-primary-container transition-all active:scale-[0.98]" type="button">
+<span>Begin quiz</span>
+<span class="material-symbols-outlined text-[16px]">arrow_forward</span>
+</button>
+</div>
+</div>
+<!-- Right Column: Your numbers -->
+<div class="lg:col-span-5 bg-surface-bright rounded-lg border border-surface-dim p-6 flex flex-col justify-between">
+<div>
+<div class="flex items-center justify-between pb-3 border-b border-surface-dim mb-4">
+<span class="font-label-mono-sm text-[11px] text-outline tracking-wider uppercase font-medium">
+              02  Your numbers
+            </span>
+</div>
+<!-- Vertical Metric Stack -->
+<div class="space-y-4">
+<!-- Metric 1 -->
+<div class="flex items-baseline justify-between pb-3 border-b border-surface-variant">
+<div>
+<span class="font-label-mono-sm text-[11px] text-tertiary uppercase block">
+                  Questions Attempted
+                </span>
+<span class="font-body-sm text-[11px] text-secondary font-medium">
+                  +28 recorded this week
+                </span>
+</div>
+<div class="font-display-hero text-[48px] leading-none text-on-surface font-serif italic tracking-tight">
+                412
+              </div>
+</div>
+<!-- Metric 2 -->
+<div class="flex items-baseline justify-between pb-3 border-b border-surface-variant">
+<div>
+<span class="font-label-mono-sm text-[11px] text-tertiary uppercase block">
+                  Quizzes Completed
+                </span>
+<span class="font-body-sm text-[11px] text-tertiary">
+                  Avg 18m per session
+                </span>
+</div>
+<div class="font-display-hero text-[48px] leading-none text-on-surface font-serif italic tracking-tight">
+                23
+              </div>
+</div>
+<!-- Metric 3 -->
+<div class="flex items-baseline justify-between pb-3 border-b border-surface-variant">
+<div>
+<span class="font-label-mono-sm text-[11px] text-tertiary uppercase block">
+                  Average Accuracy
+                </span>
+<span class="font-body-sm text-[11px] text-tertiary">
+                  Across 8 technical tracks
+                </span>
+</div>
+<div class="font-display-hero text-[48px] leading-none text-on-surface font-serif italic tracking-tight">
+                72<span class="text-[28px] font-sans font-normal text-tertiary">%</span>
+</div>
+</div>
+<!-- Metric 4: Peak highlight -->
+<div class="flex items-baseline justify-between pt-1">
+<div>
+<span class="font-label-mono-sm text-[11px] text-primary uppercase font-bold block">
+                  Peak Record
+                </span>
+<span class="font-body-sm text-[11px] text-on-surface-variant uppercase font-semibold">
+                  DBMS Mock 04 · Oct 22
+                </span>
+</div>
+<div class="relative">
+<span class="font-display-hero text-[48px] leading-none text-primary font-serif italic tracking-tight">
+                  94<span class="text-[28px] font-sans font-normal text-primary">%</span>
+</span>
+<div class="h-1 w-full bg-secondary-fixed mt-1 rounded-full"></div>
+</div>
+</div>
+</div>
+</div>
+<div class="mt-4 pt-3 border-t border-surface-dim flex items-center justify-between text-tertiary">
+<span class="font-body-sm text-[12px]">Consistent practice pace</span>
+</div>
+</div>
+</section>
+<!-- Row 2: Performance Arc Line Chart & Subject Mastery Map -->
+<section class="grid grid-cols-1 lg:grid-cols-12 gap-6 items-stretch">
+<!-- Performance Arc Chart -->
+<div class="lg:col-span-7 bg-surface-bright rounded-lg border border-surface-dim p-6 flex flex-col justify-between">
+<div>
+<div class="flex items-center justify-between pb-3 border-b border-surface-dim mb-4">
+<span class="font-label-mono-sm text-[11px] text-outline tracking-wider uppercase font-medium">
+              03  Score history
+            </span>
+<div class="flex items-center space-x-3">
+<span class="inline-flex items-center font-label-mono-sm text-[11px] text-tertiary">
+<span class="w-2 h-0.5 bg-primary inline-block mr-1.5"></span> ACTUAL SCORE
+              </span>
+<span class="inline-flex items-center font-label-mono-sm text-[11px] text-tertiary">
+<span class="w-2 border-b border-dashed border-tertiary inline-block mr-1.5"></span> 75% CUTOFF
+              </span>
+</div>
+</div>
+<div class="space-y-1 mb-4">
+<h3 class="font-headline-sm text-[22px] text-on-surface font-serif">
+              Score history
+            </h3>
+<p class="font-body-sm text-[13px] text-on-surface-variant">
+              Chronological test progression (Q14 through Q23) with placement readiness boundary.
+            </p>
+</div>
+<!-- SVG Chart Container -->
+<div class="relative w-full h-[220px] bg-surface-container-low rounded border border-surface-dim p-3">
+<svg class="w-full h-full overflow-visible" preserveaspectratio="none" viewbox="0 0 540 180">
+<!-- Y-Axis dotted guides -->
+<line stroke="#E6E2D9" stroke-width="1" x1="30" x2="520" y1="20" y2="20"></line>
+<line stroke="#E6E2D9" stroke-width="1" x1="30" x2="520" y1="65" y2="65"></line>
+<line stroke="#E6E2D9" stroke-width="1" x1="30" x2="520" y1="110" y2="110"></line>
+<line stroke="#E6E2D9" stroke-width="1" x1="30" x2="520" y1="155" y2="155"></line>
+<!-- Y-Axis labels -->
+<text fill="#8D7169" font-family="JetBrains Mono" font-size="11" text-anchor="end" x="24" y="24">100%</text>
+<text fill="#8D7169" font-family="JetBrains Mono" font-size="11" text-anchor="end" x="24" y="69">75%</text>
+<text fill="#8D7169" font-family="JetBrains Mono" font-size="11" text-anchor="end" x="24" y="114">50%</text>
+<text fill="#8D7169" font-family="JetBrains Mono" font-size="11" text-anchor="end" x="24" y="158">25%</text>
+<!-- Target Benchmark 75% dashed line -->
+<line opacity="0.6" stroke="#8D7169" stroke-dasharray="3,3" stroke-width="1" x1="30" x2="520" y1="65" y2="65"></line>
+<!-- Data Line: 10 points (Q14=60%, Q15=68%, Q16=62%, Q17=74%, Q18=70%, Q19=82%, Q20=78%, Q21=94%, Q22=84%, Q23=88%) -->
+<polyline fill="none" points="
+                  45,100
+                  96,87
+                  147,96
+                  198,78
+                  249,84
+                  300,64
+                  351,71
+                  402,30
+                  453,52
+                  505,43
+                " stroke="#12201B" stroke-linecap="round" stroke-linejoin="round" stroke-width="2.5"></polyline>
+<!-- Area Fill under curve -->
+<polygon fill="#AB2F05" fill-opacity="0.06" points="
+                  45,155
+                  45,100
+                  96,87
+                  147,96
+                  198,78
+                  249,84
+                  300,64
+                  351,71
+                  402,30
+                  453,52
+                  505,43
+                  505,155
+                "></polygon>
+<!-- Data Nodes -->
+<circle cx="45" cy="100" fill="#FAF7F0" r="3.5" stroke="#12201B" stroke-width="2"></circle>
+<circle cx="96" cy="87" fill="#FAF7F0" r="3.5" stroke="#12201B" stroke-width="2"></circle>
+<circle cx="147" cy="96" fill="#FAF7F0" r="3.5" stroke="#12201B" stroke-width="2"></circle>
+<circle cx="198" cy="78" fill="#FAF7F0" r="3.5" stroke="#12201B" stroke-width="2"></circle>
+<circle cx="249" cy="84" fill="#FAF7F0" r="3.5" stroke="#12201B" stroke-width="2"></circle>
+<circle cx="300" cy="64" fill="#FAF7F0" r="3.5" stroke="#12201B" stroke-width="2"></circle>
+<circle cx="351" cy="71" fill="#FAF7F0" r="3.5" stroke="#12201B" stroke-width="2"></circle>
+<!-- Peak Node: Quiz 21 at 94% -->
+<circle cx="402" cy="30" fill="#AB2F05" r="5" stroke="#FAF7F0" stroke-width="2"></circle>
+<line stroke="#AB2F05" stroke-width="1" x1="402" x2="402" y1="30" y2="12"></line>
+<circle cx="453" cy="52" fill="#FAF7F0" r="3.5" stroke="#12201B" stroke-width="2"></circle>
+<circle cx="505" cy="43" fill="#FAF7F0" r="3.5" stroke="#12201B" stroke-width="2"></circle>
+<!-- X-Axis Labels -->
+<text fill="#8D7169" font-family="JetBrains Mono" font-size="11" text-anchor="middle" x="45" y="172">Q14</text>
+<text fill="#8D7169" font-family="JetBrains Mono" font-size="11" text-anchor="middle" x="96" y="172">Q15</text>
+<text fill="#8D7169" font-family="JetBrains Mono" font-size="11" text-anchor="middle" x="147" y="172">Q16</text>
+<text fill="#8D7169" font-family="JetBrains Mono" font-size="11" text-anchor="middle" x="198" y="172">Q17</text>
+<text fill="#8D7169" font-family="JetBrains Mono" font-size="11" text-anchor="middle" x="249" y="172">Q18</text>
+<text fill="#8D7169" font-family="JetBrains Mono" font-size="11" text-anchor="middle" x="300" y="172">Q19</text>
+<text fill="#8D7169" font-family="JetBrains Mono" font-size="11" text-anchor="middle" x="351" y="172">Q20</text>
+<text fill="#AB2F05" font-family="JetBrains Mono" font-size="11" font-weight="bold" text-anchor="middle" x="402" y="172">Q21</text>
+<text fill="#8D7169" font-family="JetBrains Mono" font-size="11" text-anchor="middle" x="453" y="172">Q22</text>
+<text fill="#8D7169" font-family="JetBrains Mono" font-size="11" text-anchor="middle" x="505" y="172">Q23</text>
+</svg>
+<!-- Peak Callout Card overlaid -->
+<div class="absolute top-2 right-16 bg-[#12201B] border border-[#24332D] px-2.5 py-1 rounded shadow-sm flex items-center space-x-2">
+<span class="w-1.5 h-1.5 rounded-full bg-secondary-fixed"></span>
+<span class="font-label-mono-sm text-[11px] text-[#E8E5DD] font-semibold">
+                PEAK // Q21: 94% (DBMS)
+              </span>
+</div>
+</div>
+</div>
+<div class="mt-4 pt-3 border-t border-surface-dim flex items-center justify-between text-tertiary font-body-sm text-[12px]">
+<span>Streak: 4 consecutive exceeding 75% cutoff</span>
+<span class="text-on-surface font-medium">Practice on track</span>
+</div>
+</div>
+<!-- Subject Topic Mastery Map -->
+<div class="lg:col-span-5 bg-surface-bright rounded-lg border border-surface-dim p-6 flex flex-col justify-between">
+<div>
+<div class="flex items-center justify-between pb-3 border-b border-surface-dim mb-4">
+<span class="font-label-mono-sm text-[11px] text-outline tracking-wider uppercase font-medium">
+              04  Subject map
+            </span>
+</div>
+<div class="space-y-1 mb-4">
+<h3 class="font-headline-sm text-[22px] text-on-surface font-serif">
+              Subject map
+            </h3>
+<p class="font-body-sm text-[13px] text-on-surface-variant">
+              Cumulative accuracy and problem resolution distribution.
+            </p>
+</div>
+<!-- Mastery List -->
+<div class="space-y-2.5">
+<!-- 1. DBMS -->
+<div class="space-y-1">
+<div class="flex justify-between items-center font-body-sm text-[13px]">
+<div class="flex items-center space-x-2">
+<span class="text-on-surface font-medium">DBMS</span>
+<span class="px-1.5 py-0.2 bg-[#12201B] text-[#CFE86A] text-[11px] font-label-mono-sm rounded font-semibold tracking-wider">STRONG</span>
+</div>
+<span class="text-tertiary"><span class="font-bold text-on-surface">88%</span> (58/66)</span>
+</div>
+<div class="h-1.5 w-full bg-surface-variant rounded-full overflow-hidden">
+<div class="h-full bg-secondary-fixed" style="width: 88%"></div>
+</div>
+</div>
+<!-- 2. OOP -->
+<div class="space-y-1">
+<div class="flex justify-between items-center font-body-sm text-[13px]">
+<span class="text-on-surface font-medium">Object Oriented Prog.</span>
+<span class="text-tertiary"><span class="font-bold text-on-surface">82%</span> (49/60)</span>
+</div>
+<div class="h-1.5 w-full bg-surface-variant rounded-full overflow-hidden">
+<div class="h-full bg-[#12201B]" style="width: 82%"></div>
+</div>
+</div>
+<!-- 3. DSA -->
+<div class="space-y-1">
+<div class="flex justify-between items-center font-body-sm text-[13px]">
+<span class="text-on-surface font-medium">Data Structures</span>
+<span class="text-tertiary"><span class="font-bold text-on-surface">78%</span> (70/90)</span>
+</div>
+<div class="h-1.5 w-full bg-surface-variant rounded-full overflow-hidden">
+<div class="h-full bg-[#12201B]" style="width: 78%"></div>
+</div>
+</div>
+<!-- 4. Java -->
+<div class="space-y-1">
+<div class="flex justify-between items-center font-body-sm text-[13px]">
+<span class="text-on-surface font-medium">Core Java</span>
+<span class="text-tertiary"><span class="font-bold text-on-surface">75%</span> (45/60)</span>
+</div>
+<div class="h-1.5 w-full bg-surface-variant rounded-full overflow-hidden">
+<div class="h-full bg-[#12201B]" style="width: 75%"></div>
+</div>
+</div>
+<!-- 5. Algorithms -->
+<div class="space-y-1">
+<div class="flex justify-between items-center font-body-sm text-[13px]">
+<span class="text-on-surface font-medium">Algorithms</span>
+<span class="text-tertiary"><span class="font-bold text-on-surface">71%</span> (39/55)</span>
+</div>
+<div class="h-1.5 w-full bg-surface-variant rounded-full overflow-hidden">
+<div class="h-full bg-[#12201B]" style="width: 71%"></div>
+</div>
+</div>
+<!-- 6. Aptitude -->
+<div class="space-y-1">
+<div class="flex justify-between items-center font-body-sm text-[13px]">
+<span class="text-on-surface font-medium">Quantitative Aptitude</span>
+<span class="text-tertiary"><span class="font-bold text-on-surface">65%</span> (26/40)</span>
+</div>
+<div class="h-1.5 w-full bg-surface-variant rounded-full overflow-hidden">
+<div class="h-full bg-[#12201B]" style="width: 65%"></div>
+</div>
+</div>
+<!-- 7. Operating Systems -->
+<div class="space-y-1">
+<div class="flex justify-between items-center font-body-sm text-[13px]">
+<span class="text-on-surface font-medium">Operating Systems</span>
+<span class="text-tertiary"><span class="font-bold text-on-surface">58%</span> (23/40)</span>
+</div>
+<div class="h-1.5 w-full bg-surface-variant rounded-full overflow-hidden">
+<div class="h-full bg-[#12201B]" style="width: 58%"></div>
+</div>
+</div>
+<!-- 8. Computer Networks -->
+<div class="space-y-1">
+<div class="flex justify-between items-center font-body-sm text-[13px]">
+<div class="flex items-center space-x-2">
+<span class="text-on-surface font-medium">Computer Networks</span>
+<span class="px-1.5 py-0.2 bg-error-container text-error text-[11px] font-label-mono-sm rounded font-semibold tracking-wider">FOCUS NEEDED</span>
+</div>
+<span class="text-primary font-bold">46% (19/41)</span>
+</div>
+<div class="h-1.5 w-full bg-surface-variant rounded-full overflow-hidden">
+<div class="h-full bg-primary" style="width: 46%"></div>
+</div>
+</div>
+</div>
+</div>
+<div class="mt-4 pt-3 border-t border-surface-dim flex items-center justify-between text-tertiary font-body-sm text-[12px]">
+<span>Recommendation: Practice CN questions</span>
+<a class="text-primary font-semibold hover:underline" href="#">Drill CN →</a>
+</div>
+</div>
+</section>
+<!-- Row 3: Recent Attempts Audit Log (75%) & Mock Interview (25%) -->
+<section class="grid grid-cols-1 lg:grid-cols-12 gap-6 items-stretch">
+<!-- Recent Attempts Audit Log -->
+<div class="lg:col-span-9 bg-surface-bright rounded-lg border border-surface-dim p-6 flex flex-col justify-between">
+<div>
+<div class="flex items-center justify-between pb-3 border-b border-surface-dim mb-4">
+<div class="flex items-center space-x-3">
+<span class="font-label-mono-sm text-[11px] text-outline tracking-wider uppercase font-medium">
+                05  Recent attempts
+              </span>
+<span class="h-3 w-px bg-surface-dim"></span>
+<span class="font-headline-sm text-[22px] text-on-surface font-serif">Recent attempts</span>
+</div>
+</div>
+<div class="overflow-x-auto">
+<table class="w-full text-left border-collapse">
+<thead>
+<tr class="border-b border-surface-dim font-label-mono-sm text-[11px] text-tertiary uppercase">
+<th class="py-2.5 px-3 font-semibold">Timestamp</th>
+<th class="py-2.5 px-3 font-semibold">Subject / Module</th>
+<th class="py-2.5 px-3 font-semibold">Difficulty</th>
+<th class="py-2.5 px-3 font-semibold">Accuracy</th>
+<th class="py-2.5 px-3 font-semibold">Time Elapsed</th>
+<th class="py-2.5 px-3 text-right font-semibold">Operation</th>
+</tr>
+</thead>
+<tbody class="divide-y divide-surface-variant font-body-sm text-[13px]">
+<!-- Row 1 -->
+<tr class="hover:bg-surface-container-low transition-colors group">
+<td class="py-3 px-3 font-label-mono-sm text-[11px] text-tertiary">
+                    Today, 15:10
+                  </td>
+<td class="py-3 px-3 font-medium text-on-surface">
+                    DBMS &amp; SQL Queries
+                  </td>
+<td class="py-3 px-3">
+<span class="px-2 py-0.5 font-label-mono-sm text-[11px] rounded bg-surface-container border border-surface-dim text-on-surface-variant uppercase">
+                      Hard
+                    </span>
+</td>
+<td class="py-3 px-3">
+<span class="inline-flex items-center px-2 py-0.5 rounded font-label-mono-sm text-[11px] font-bold bg-[#12201B] text-[#CFE86A]">
+                      88%
+                    </span>
+</td>
+<td class="py-3 px-3 font-label-mono-sm text-[11px] text-tertiary">
+                    22m 14s
+                  </td>
+<td class="py-3 px-3 text-right">
+<a class="inline-flex items-center text-primary hover:text-primary-container font-label-mono-sm text-[11px] font-semibold transition-colors" href="#">
+                      Review <span class="material-symbols-outlined text-[14px] ml-1">arrow_forward</span>
+</a>
+</td>
+</tr>
+<!-- Row 2 -->
+<tr class="hover:bg-surface-container-low transition-colors group">
+<td class="py-3 px-3 font-label-mono-sm text-[11px] text-tertiary">
+                    Yesterday, 21:04
+                  </td>
+<td class="py-3 px-3 font-medium text-on-surface">
+                    DSA: Binary Trees &amp; Traversal
+                  </td>
+<td class="py-3 px-3">
+<span class="px-2 py-0.5 font-label-mono-sm text-[11px] rounded bg-surface-container border border-surface-dim text-on-surface-variant uppercase">
+                      Medium
+                    </span>
+</td>
+<td class="py-3 px-3">
+<span class="inline-flex items-center px-2 py-0.5 rounded font-label-mono-sm text-[11px] font-bold bg-primary text-on-primary">
+                      94%
+                    </span>
+</td>
+<td class="py-3 px-3 font-label-mono-sm text-[11px] text-tertiary">
+                    18m 40s
+                  </td>
+<td class="py-3 px-3 text-right">
+<a class="inline-flex items-center text-primary hover:text-primary-container font-label-mono-sm text-[11px] font-semibold transition-colors" href="#">
+                      Review <span class="material-symbols-outlined text-[14px] ml-1">arrow_forward</span>
+</a>
+</td>
+</tr>
+<!-- Row 3 -->
+<tr class="hover:bg-surface-container-low transition-colors group">
+<td class="py-3 px-3 font-label-mono-sm text-[11px] text-tertiary">
+                    21 Oct, 11:22
+                  </td>
+<td class="py-3 px-3 font-medium text-on-surface">
+                    Operating Systems: Semaphores
+                  </td>
+<td class="py-3 px-3">
+<span class="px-2 py-0.5 font-label-mono-sm text-[11px] rounded bg-surface-container border border-surface-dim text-on-surface-variant uppercase">
+                      Medium
+                    </span>
+</td>
+<td class="py-3 px-3">
+<span class="inline-flex items-center px-2 py-0.5 rounded font-label-mono-sm text-[11px] font-semibold bg-surface-container border border-surface-dim text-on-surface">
+                      65%
+                    </span>
+</td>
+<td class="py-3 px-3 font-label-mono-sm text-[11px] text-tertiary">
+                    24m 55s
+                  </td>
+<td class="py-3 px-3 text-right">
+<a class="inline-flex items-center text-primary hover:text-primary-container font-label-mono-sm text-[11px] font-semibold transition-colors" href="#">
+                      Review <span class="material-symbols-outlined text-[14px] ml-1">arrow_forward</span>
+</a>
+</td>
+</tr>
+<!-- Row 4 -->
+<tr class="hover:bg-surface-container-low transition-colors group">
+<td class="py-3 px-3 font-label-mono-sm text-[11px] text-tertiary">
+                    19 Oct, 17:40
+                  </td>
+<td class="py-3 px-3 font-medium text-on-surface">
+                    Computer Networks: Subnetting &amp; Routing
+                  </td>
+<td class="py-3 px-3">
+<span class="px-2 py-0.5 font-label-mono-sm text-[11px] rounded bg-surface-container border border-surface-dim text-on-surface-variant uppercase">
+                      Hard
+                    </span>
+</td>
+<td class="py-3 px-3">
+<span class="inline-flex items-center px-2 py-0.5 rounded font-label-mono-sm text-[11px] font-bold bg-error-container text-error">
+                      48%
+                    </span>
+</td>
+<td class="py-3 px-3 font-label-mono-sm text-[11px] text-tertiary">
+                    26m 10s
+                  </td>
+<td class="py-3 px-3 text-right">
+<a class="inline-flex items-center text-primary hover:text-primary-container font-label-mono-sm text-[11px] font-semibold transition-colors" href="#">
+                      Review <span class="material-symbols-outlined text-[14px] ml-1">arrow_forward</span>
+</a>
+</td>
+</tr>
+<!-- Row 5 -->
+<tr class="hover:bg-surface-container-low transition-colors group">
+<td class="py-3 px-3 font-label-mono-sm text-[11px] text-tertiary">
+                    18 Oct, 20:15
+                  </td>
+<td class="py-3 px-3 font-medium text-on-surface">
+                    Algorithms: Dynamic Programming
+                  </td>
+<td class="py-3 px-3">
+<span class="px-2 py-0.5 font-label-mono-sm text-[11px] rounded bg-surface-container border border-surface-dim text-on-surface-variant uppercase">
+                      Hard
+                    </span>
+</td>
+<td class="py-3 px-3">
+<span class="inline-flex items-center px-2 py-0.5 rounded font-label-mono-sm text-[11px] font-semibold bg-surface-container border border-surface-dim text-on-surface">
+                      70%
+                    </span>
+</td>
+<td class="py-3 px-3 font-label-mono-sm text-[11px] text-tertiary">
+                    29m 02s
+                  </td>
+<td class="py-3 px-3 text-right">
+<a class="inline-flex items-center text-primary hover:text-primary-container font-label-mono-sm text-[11px] font-semibold transition-colors" href="#">
+                      Review <span class="material-symbols-outlined text-[14px] ml-1">arrow_forward</span>
+</a>
+</td>
+</tr>
+</tbody>
+</table>
+</div>
+</div>
+<div class="mt-4 pt-3 border-t border-surface-dim flex items-center justify-between text-tertiary font-body-sm text-[13px]">
+<span>Total attempts: 23 sessions</span>
+<a class="text-on-surface hover:text-primary font-semibold transition-colors" href="#">
+            View all attempts (23) →
+          </a>
+</div>
+</div>
+<!-- Phase 2 Mock Interview Tile -->
+<div class="lg:col-span-3 bg-surface-container-low rounded-lg p-6 flex flex-col justify-between relative overflow-hidden" style="border: 1px dashed #D9D3C5;">
+<div>
+<!-- Header Pip -->
+<div class="flex items-center justify-between pb-3 border-b border-surface-dim mb-4">
+<span class="font-label-mono-sm text-[11px] text-tertiary uppercase font-medium">
+              Phase 2
+            </span>
+<span class="px-2 py-0.5 bg-[#12201B] text-[#CFE86A] text-[11px] font-label-mono-sm font-semibold rounded tracking-wider uppercase">
+              PLANNED
+            </span>
+</div>
+<div class="space-y-2">
+<h4 class="font-headline-sm text-[22px] text-on-surface font-serif">
+              Mock Interview
+            </h4>
+<p class="font-body-sm text-[13px] text-on-surface-variant leading-relaxed">
+              AI-powered mock interviews — planned for the next phase.
+            </p>
+</div>
+</div>
+<div class="pt-4 border-t border-surface-dim">
+<span class="font-body-sm text-[12px] text-tertiary italic">Available in upcoming update</span>
+</div>
+</div>
+</section>
+<!-- Student-oriented Footer -->
+<footer class="pt-2 pb-6 flex flex-col sm:flex-row items-center justify-between border-t border-surface-dim text-tertiary font-body-sm text-[12px] gap-2">
+<div class="flex items-center space-x-3">
+<span>PrepAI Studio • CSE Placement Preparation 2024–2025</span>
+</div>
+<div>
+<span>All practice records saved locally</span>
+</div>
+</footer>
+</div>
+</div>
+<script>
+  // Topic Chip Multi-Select Interaction
+  document.querySelectorAll('.topic-chip').forEach(chip => {
+    chip.addEventListener('click', () => {
+      const isSelected = chip.classList.contains('bg-[#12201B]');
+      if (isSelected) {
+        chip.classList.remove('bg-[#12201B]', 'border-[#24332D]', 'text-[#E8E5DD]', 'font-semibold');
+        chip.classList.add('bg-surface-container-low', 'border-surface-dim', 'text-on-surface-variant');
+        chip.innerText = chip.innerText.replace(' ✓', '');
+      } else {
+        chip.classList.remove('bg-surface-container-low', 'border-surface-dim', 'text-on-surface-variant');
+        chip.classList.add('bg-[#12201B]', 'border-[#24332D]', 'text-[#E8E5DD]', 'font-semibold');
+        chip.innerText = chip.innerText + ' ✓';
+      }
+    });
+  });
+</script></main></div></div></body></html>

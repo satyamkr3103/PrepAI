@@ -1,0 +1,359 @@
+.display-hero {
+    -fx-font-family: -font-serif;
+    -fx-font-size: 56px;
+    -fx-text-fill: -color-text-primary;
+}
+
+.headline-lg {
+    -fx-font-family: -font-serif-medium;
+    -fx-font-size: 36px;
+    -fx-text-fill: -color-text-primary;
+}
+
+.headline-md {
+    -fx-font-family: -font-serif-medium;
+    -fx-font-size: 26px;
+    -fx-text-fill: -color-text-primary;
+}
+
+.headline-sm {
+    -fx-font-family: -font-serif-semibold;
+    -fx-font-size: 20px;
+    -fx-text-fill: -color-text-primary;
+}
+
+.body-lg {
+    -fx-font-family: -font-sans;
+    -fx-font-size: 16px;
+    -fx-text-fill: -color-text-primary;
+}
+
+.body-md {
+    -fx-font-family: -font-sans;
+    -fx-font-size: 14px;
+    -fx-text-fill: -color-text-primary;
+}
+
+.body-sm {
+    -fx-font-family: -font-sans;
+    -fx-font-size: 13px;
+    -fx-text-fill: -color-text-secondary;
+}
+
+.label-mono-lg {
+    -fx-font-family: -font-mono-medium;
+    -fx-font-size: 14px;
+    -fx-text-fill: -color-text-secondary;
+}
+
+.label-mono-md {
+    -fx-font-family: -font-mono-medium;
+    -fx-font-size: 12px;
+    -fx-text-fill: -color-text-secondary;
+}
+
+.label-mono-sm {
+    -fx-font-family: -font-mono;
+    -fx-font-size: 11px;
+    -fx-text-fill: -color-text-muted;
+}
+
+.text-muted {
+    -fx-text-fill: -color-text-muted;
+}
+
+.text-vermilion {
+    -fx-text-fill: -color-vermilion;
+}
+
+.text-lime {
+    -fx-text-fill: -color-lime;
+}
+
+.text-error {
+    -fx-text-fill: -color-error;
+}
+
+.btn-primary {
+    -fx-background-color: -color-vermilion;
+    -fx-text-fill: -color-vermilion-text;
+    -fx-font-family: -font-sans;
+    -fx-font-size: 14px;
+    -fx-font-weight: bold;
+    -fx-padding: 10px 20px;
+    -fx-background-radius: 4px;
+    -fx-border-radius: 4px;
+    -fx-border-width: 0;
+    -fx-cursor: hand;
+}
+
+.btn-primary:hover {
+    -fx-background-color: -color-vermilion-hover;
+}
+
+.btn-secondary {
+    -fx-background-color: -color-card-raised;
+    -fx-text-fill: -color-text-primary;
+    -fx-font-family: -font-sans;
+    -fx-font-size: 14px;
+    -fx-padding: 9px 19px;
+    -fx-background-radius: 4px;
+    -fx-border-radius: 4px;
+    -fx-border-color: -color-hairline;
+    -fx-border-width: 1px;
+    -fx-cursor: hand;
+}
+
+.btn-secondary:hover {
+    -fx-border-color: -color-text-secondary;
+}
+
+.btn-outline {
+    -fx-background-color: transparent;
+    -fx-text-fill: -color-text-primary;
+    -fx-font-family: -font-sans;
+    -fx-font-size: 13px;
+    -fx-padding: 7px 15px;
+    -fx-background-radius: 4px;
+    -fx-border-radius: 4px;
+    -fx-border-color: -color-hairline;
+    -fx-border-width: 1px;
+    -fx-cursor: hand;
+}
+
+.btn-outline:hover {
+    -fx-border-color: -color-vermilion;
+    -fx-text-fill: -color-vermilion;
+}
+
+.btn-ghost {
+    -fx-background-color: transparent;
+    -fx-text-fill: -color-text-secondary;
+    -fx-font-family: -font-sans;
+    -fx-font-size: 13px;
+    -fx-padding: 6px 12px;
+    -fx-background-radius: 4px;
+    -fx-cursor: hand;
+}
+
+.btn-ghost:hover {
+    -fx-text-fill: -color-text-primary;
+}
+
+.btn-link {
+    -fx-background-color: transparent;
+    -fx-text-fill: -color-vermilion;
+    -fx-font-family: -font-sans;
+    -fx-font-size: 13px;
+    -fx-padding: 0;
+    -fx-cursor: hand;
+    -fx-underline: true;
+}
+
+.btn-link:hover {
+    -fx-text-fill: -color-vermilion-hover;
+}
+
+.segmented-control {
+    -fx-background-color: -color-card-bg;
+    -fx-border-color: -color-hairline;
+    -fx-border-width: 1px;
+    -fx-border-radius: 4px;
+    -fx-background-radius: 4px;
+    -fx-padding: 3px;
+}
+
+.segmented-button {
+    -fx-background-color: transparent;
+    -fx-text-fill: -color-text-secondary;
+    -fx-font-family: -font-sans;
+    -fx-font-size: 13px;
+    -fx-padding: 6px 16px;
+    -fx-background-radius: 3px;
+    -fx-cursor: hand;
+}
+
+.segmented-button:hover {
+    -fx-text-fill: -color-text-primary;
+}
+
+.segmented-button-active {
+    -fx-background-color: -color-card-raised;
+    -fx-text-fill: -color-text-primary;
+    -fx-font-weight: bold;
+    -fx-border-color: -color-hairline;
+    -fx-border-width: 1px;
+    -fx-border-radius: 3px;
+    -fx-background-radius: 3px;
+}
+
+.card {
+    -fx-background-color: -color-card-bg;
+    -fx-border-color: -color-card-border;
+    -fx-border-width: 1px;
+    -fx-border-radius: 8px;
+    -fx-background-radius: 8px;
+    -fx-padding: 24px;
+}
+
+.card-raised {
+    -fx-background-color: -color-card-raised;
+    -fx-border-color: -color-card-border;
+    -fx-border-width: 1px;
+    -fx-border-radius: 8px;
+    -fx-background-radius: 8px;
+    -fx-padding: 24px;
+}
+
+.card-interactive {
+    -fx-background-color: -color-card-bg;
+    -fx-border-color: -color-hairline;
+    -fx-border-width: 1px;
+    -fx-border-radius: 6px;
+    -fx-background-radius: 6px;
+    -fx-padding: 16px;
+    -fx-cursor: hand;
+}
+
+.card-interactive:hover {
+    -fx-border-color: -color-text-secondary;
+    -fx-background-color: -color-card-raised;
+}
+
+.card-interactive-selected {
+    -fx-background-color: -color-card-raised;
+    -fx-border-color: -color-vermilion;
+    -fx-border-width: 2px;
+    -fx-border-radius: 6px;
+    -fx-background-radius: 6px;
+    -fx-padding: 15px;
+}
+
+.text-field, .password-field {
+    -fx-background-color: -color-card-raised;
+    -fx-text-fill: -color-text-primary;
+    -fx-prompt-text-fill: -color-text-muted;
+    -fx-font-family: -font-sans;
+    -fx-font-size: 14px;
+    -fx-padding: 10px 14px;
+    -fx-border-color: -color-hairline;
+    -fx-border-width: 1px;
+    -fx-border-radius: 4px;
+    -fx-background-radius: 4px;
+}
+
+.text-field:focused, .password-field:focused {
+    -fx-border-color: -color-vermilion;
+}
+
+.text-field-error, .password-field-error {
+    -fx-border-color: -color-error;
+}
+
+.input-label {
+    -fx-font-family: -font-sans;
+    -fx-font-size: 13px;
+    -fx-font-weight: bold;
+    -fx-text-fill: -color-text-primary;
+}
+
+.pill {
+    -fx-font-family: -font-mono;
+    -fx-font-size: 11px;
+    -fx-font-weight: bold;
+    -fx-padding: 3px 8px;
+    -fx-background-radius: 12px;
+    -fx-border-radius: 12px;
+}
+
+.pill-vermilion {
+    -fx-background-color: -color-vermilion;
+    -fx-text-fill: -color-vermilion-text;
+}
+
+.pill-lime {
+    -fx-background-color: -color-lime;
+    -fx-text-fill: -color-lime-text;
+    -fx-border-color: -color-lime-border;
+    -fx-border-width: 1px;
+}
+
+.pill-muted {
+    -fx-background-color: -color-card-bg;
+    -fx-text-fill: -color-text-muted;
+    -fx-border-color: -color-hairline;
+    -fx-border-width: 1px;
+}
+
+.sidebar {
+    -fx-background-color: -color-sidebar-bg;
+    -fx-border-color: transparent -color-sidebar-border transparent transparent;
+    -fx-border-width: 0 1px 0 0;
+    -fx-pref-width: 240px;
+    -fx-min-width: 240px;
+    -fx-max-width: 240px;
+}
+
+.sidebar-brand-title {
+    -fx-font-family: -font-serif;
+    -fx-font-size: 22px;
+    -fx-text-fill: -color-sidebar-text;
+}
+
+.sidebar-brand-sub {
+    -fx-font-family: -font-mono;
+    -fx-font-size: 11px;
+    -fx-text-fill: -color-sidebar-muted;
+}
+
+.sidebar-nav-item {
+    -fx-background-color: transparent;
+    -fx-text-fill: -color-sidebar-muted;
+    -fx-font-family: -font-sans;
+    -fx-font-size: 14px;
+    -fx-padding: 10px 16px;
+    -fx-alignment: CENTER_LEFT;
+    -fx-cursor: hand;
+    -fx-border-width: 0 0 0 3px;
+    -fx-border-color: transparent;
+}
+
+.sidebar-nav-item:hover {
+    -fx-background-color: -color-sidebar-hover;
+    -fx-text-fill: -color-sidebar-text;
+}
+
+.sidebar-nav-item-active {
+    -fx-background-color: -color-sidebar-active;
+    -fx-text-fill: -color-sidebar-text;
+    -fx-border-width: 0 0 0 3px;
+    -fx-border-color: -color-vermilion;
+}
+
+.sidebar-badge {
+    -fx-background-color: -color-sidebar-border;
+    -fx-text-fill: -color-sidebar-muted;
+    -fx-font-family: -font-mono;
+    -fx-font-size: 11px;
+    -fx-padding: 2px 6px;
+    -fx-background-radius: 8px;
+}
+
+.sidebar-user-block {
+    -fx-border-color: -color-sidebar-border transparent transparent transparent;
+    -fx-border-width: 1px 0 0 0;
+    -fx-padding: 16px;
+}
+
+.sidebar-user-name {
+    -fx-font-family: -font-sans;
+    -fx-font-size: 14px;
+    -fx-font-weight: bold;
+    -fx-text-fill: -color-sidebar-text;
+}
+
+.sidebar-user-email {
+    -fx-font-family: -font-sans;
+    -fx-font-size: 12px;
+    -fx-text-fill: -color-sidebar-muted;
+}

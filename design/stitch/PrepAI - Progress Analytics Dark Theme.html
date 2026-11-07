@@ -1,0 +1,624 @@
+﻿<!DOCTYPE html>
+
+<html class="dark" lang="en"><head><meta charset="utf-8"/><meta content="width=device-width, initial-scale=1.0" name="viewport"/><meta content="web_dashboard" name="shell-type"/><link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:opsz,wght,FILL,GRAD@20..48,100..700,0..1,-50..200" rel="stylesheet"/><link href="https://fonts.googleapis.com" rel="preconnect"/><link crossorigin="" href="https://fonts.gstatic.com" rel="preconnect"/><link href="https://fonts.googleapis.com/css2?family=Geist:wght@300;400;500;600&amp;family=JetBrains+Mono:wght@400;500;600&amp;family=Newsreader:ital,opsz,wght@0,6..72,400;0,6..72,500;0,6..72,600;1,6..72,400&amp;family=Source+Sans+3:ital,wght@0,300;0,400;0,500;0,600;1,400&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/><style>@layer base{html,body{margin:0;padding:0;}body{overscroll-behavior:none;}main>:first-child{margin-top:0!important;}main>:last-child{margin-bottom:0!important;}}::-webkit-scrollbar{display:none;}</style><script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script><script id="tailwind-config">
+  tailwind.config = {
+    darkMode: "class",
+    theme: {
+      extend: {
+        "colors": {
+          "primary-fixed-dim": "#ffb5a0",
+          "primary": "#ffb5a0",
+          "on-primary-fixed": "#3b0900",
+          "error-container": "#93000a",
+          "on-primary-container": "#5a1300",
+          "on-surface": "#d9e6dd",
+          "inverse-on-surface": "#28332d",
+          "on-secondary-container": "#252d00",
+          "background": "#0b1611",
+          "on-secondary-fixed": "#181e00",
+          "surface-container-low": "#131e19",
+          "on-background": "#d9e6dd",
+          "primary-fixed": "#ffdbd1",
+          "surface-container-highest": "#2c3731",
+          "on-tertiary-fixed-variant": "#394b41",
+          "on-tertiary": "#23342b",
+          "inverse-surface": "#d9e6dd",
+          "surface-dim": "#0b1611",
+          "tertiary-fixed": "#d3e7da",
+          "secondary-fixed": "#d5ee6f",
+          "surface-container-high": "#212c27",
+          "secondary-fixed-dim": "#b9d156",
+          "on-surface-variant": "#e0bfb7",
+          "secondary-container": "#849a24",
+          "on-secondary": "#2b3400",
+          "tertiary-container": "#86998e",
+          "tertiary-fixed-dim": "#b8cbbf",
+          "on-tertiary-fixed": "#0e1f17",
+          "outline-variant": "#58413b",
+          "primary-container": "#f26b43",
+          "secondary": "#b9d156",
+          "inverse-primary": "#a93713",
+          "on-primary": "#5f1500",
+          "surface-bright": "#303c36",
+          "on-error": "#690005",
+          "on-tertiary-container": "#203128",
+          "tertiary": "#b8cbbf",
+          "error": "#ffb4ab",
+          "on-secondary-fixed-variant": "#3f4c00",
+          "outline": "#a78a83",
+          "surface-variant": "#2c3731",
+          "surface-tint": "#ffb5a0",
+          "surface": "#0b1611",
+          "surface-container": "#17221d",
+          "on-primary-fixed-variant": "#862200",
+          "surface-container-lowest": "#06100c",
+          "on-error-container": "#ffdad6"
+        },
+        "borderRadius": {
+          "DEFAULT": "0.125rem",
+          "lg": "0.25rem",
+          "xl": "0.5rem",
+          "full": "0.75rem"
+        },
+        "spacing": {
+          "gutter-mobile": "1rem",
+          "margin": "2rem",
+          "space-md": "1rem",
+          "gutter": "1.5rem",
+          "space-xl": "2.5rem",
+          "space-lg": "1.5rem",
+          "space-xs": "0.25rem",
+          "margin-mobile": "1rem",
+          "space-sm": "0.5rem"
+        },
+        "fontFamily": {
+          "body-lg": [
+            "\"Source Sans 3\"", "Geist", "sans-serif"
+          ],
+          "headline-md": [
+            "Newsreader", "serif"
+          ],
+          "label-md": [
+            "JetBrains Mono", "monospace"
+          ],
+          "headline-sm": [
+            "Newsreader", "serif"
+          ],
+          "headline-xl": [
+            "Newsreader", "serif"
+          ],
+          "body-sm": [
+            "\"Source Sans 3\"", "Geist", "sans-serif"
+          ],
+          "body-md": [
+            "\"Source Sans 3\"", "Geist", "sans-serif"
+          ],
+          "headline-lg": [
+            "Newsreader", "serif"
+          ],
+          "display-lg-mobile": [
+            "Newsreader", "serif"
+          ],
+          "code-md": [
+            "JetBrains Mono", "monospace"
+          ],
+          "label-sm": [
+            "JetBrains Mono", "monospace"
+          ],
+          "headline-xl-mobile": [
+            "Newsreader", "serif"
+          ],
+          "display-lg": [
+            "Newsreader", "serif"
+          ],
+          "display-hero": [
+            "Newsreader", "serif"
+          ],
+          "label-mono-sm": [
+            "JetBrains Mono", "monospace"
+          ],
+          "label-mono-md": [
+            "JetBrains Mono", "monospace"
+          ]
+        },
+        "fontSize": {
+          "body-lg": [
+            "18px",
+            {
+              "lineHeight": "28px",
+              "fontWeight": "400"
+            }
+          ],
+          "headline-md": [
+            "22px",
+            {
+              "lineHeight": "30px",
+              "letterSpacing": "-0.005em",
+              "fontWeight": "500"
+            }
+          ],
+          "label-md": [
+            "12px",
+            {
+              "lineHeight": "16px",
+              "letterSpacing": "0.06em",
+              "fontWeight": "500"
+            }
+          ],
+          "headline-sm": [
+            "18px",
+            {
+              "lineHeight": "26px",
+              "fontWeight": "500"
+            }
+          ],
+          "headline-xl": [
+            "36px",
+            {
+              "lineHeight": "44px",
+              "letterSpacing": "-0.015em",
+              "fontWeight": "400"
+            }
+          ],
+          "body-sm": [
+            "13px",
+            {
+              "lineHeight": "20px",
+              "fontWeight": "400"
+            }
+          ],
+          "body-md": [
+            "15px",
+            {
+              "lineHeight": "24px",
+              "fontWeight": "400"
+            }
+          ],
+          "headline-lg": [
+            "28px",
+            {
+              "lineHeight": "36px",
+              "letterSpacing": "-0.01em",
+              "fontWeight": "400"
+            }
+          ],
+          "display-lg-mobile": [
+            "36px",
+            {
+              "lineHeight": "44px",
+              "letterSpacing": "-0.015em",
+              "fontWeight": "400"
+            }
+          ],
+          "code-md": [
+            "14px",
+            {
+              "lineHeight": "22px",
+              "fontWeight": "400"
+            }
+          ],
+          "label-sm": [
+            "10px",
+            {
+              "lineHeight": "14px",
+              "letterSpacing": "0.08em",
+              "fontWeight": "600"
+            }
+          ],
+          "label-mono-sm": [
+            "11px",
+            {
+              "lineHeight": "14px",
+              "letterSpacing": "0.08em",
+              "fontWeight": "500"
+            }
+          ],
+          "label-mono-md": [
+            "12px",
+            {
+              "lineHeight": "16px",
+              "letterSpacing": "0.06em",
+              "fontWeight": "500"
+            }
+          ],
+          "headline-xl-mobile": [
+            "28px",
+            {
+              "lineHeight": "36px",
+              "letterSpacing": "-0.01em",
+              "fontWeight": "400"
+            }
+          ],
+          "display-lg": [
+            "48px",
+            {
+              "lineHeight": "56px",
+              "letterSpacing": "-0.02em",
+              "fontWeight": "400"
+            }
+          ],
+          "display-hero": [
+            "52px",
+            {
+              "lineHeight": "56px",
+              "letterSpacing": "-0.02em",
+              "fontWeight": "400"
+            }
+          ]
+        }
+      },
+    },
+  }
+</script></head><body class="bg-[#0B1611] font-body-md text-[#D6DBD6] antialiased selection:bg-[#F26B43]/30"><aside class="fixed left-0 top-0 h-screen w-64 bg-[#0A120E] border-r border-[#1F2D26] z-50 flex flex-col justify-between select-none"><div class="flex flex-col"><div class="h-16 px-space-md border-b border-[#1F2D26] flex items-center justify-between"><div class="flex items-center gap-space-sm"><div class="flex items-center gap-1.5"><span class="w-2 h-2 rounded-full bg-[#F26B43]"></span><span class="w-2 h-2 rounded-full bg-[#88928A]"></span><span class="w-2 h-2 rounded-full bg-[#394B41]"></span></div><span class="font-headline-sm text-xl text-[#F3EFE6] tracking-tight pl-1 font-serif">PrepAI</span></div><span class="font-label-mono-sm text-[10px] uppercase text-[#7E8982] border border-[#23342B] px-1.5 py-0.5 rounded bg-[#101B16]">v1.2</span></div><nav class="flex flex-col py-space-sm px-space-xs gap-1"><a class="flex items-center justify-between px-space-md py-2.5 rounded text-[#9AA39B] hover:bg-[#131E19] hover:text-[#F3EFE6] transition-colors" data-path="dashboard" href="#"><div class="flex items-center gap-space-sm"><span class="material-symbols-outlined text-[18px]">grid_view</span><span class="font-body-md text-sm">Dashboard</span></div></a><a class="flex items-center justify-between px-space-md py-2.5 rounded text-[#9AA39B] hover:bg-[#131E19] hover:text-[#F3EFE6] transition-colors" data-path="practice" href="#"><div class="flex items-center gap-space-sm"><span class="material-symbols-outlined text-[18px]">code</span><span class="font-body-md text-sm">Practice</span></div></a><a class="flex items-center justify-between px-space-md py-2.5 rounded text-[#9AA39B] hover:bg-[#131E19] hover:text-[#F3EFE6] transition-colors" data-path="quiz" href="#"><div class="flex items-center gap-space-sm"><span class="material-symbols-outlined text-[18px]">quiz</span><span class="font-body-md text-sm">Quiz</span></div></a><a class="flex items-center justify-between px-space-md py-2.5 rounded text-[#9AA39B] hover:bg-[#131E19] hover:text-[#F3EFE6] transition-colors" data-path="results" href="#"><div class="flex items-center gap-space-sm"><span class="material-symbols-outlined text-[18px]">fact_check</span><span class="font-body-md text-sm">Results</span></div></a><a aria-current="page" class="flex items-center justify-between px-space-md py-2.5 rounded transition-colors bg-[#182820] text-[#F3EFE6] border border-[#2B3C33] font-medium" data-path="analytics" href="#"><div class="flex items-center gap-space-sm"><span class="material-symbols-outlined text-[18px] text-[#CFE86A]">insights</span><span class="font-body-md text-sm font-medium">Analytics</span></div><span class="w-1.5 h-1.5 rounded-full bg-[#CFE86A]"></span></a><a class="flex items-center justify-between px-space-md py-2.5 rounded text-[#9AA39B] hover:bg-[#131E19] hover:text-[#F3EFE6] transition-colors" data-path="mock-interview" href="#"><div class="flex items-center gap-space-sm"><span class="material-symbols-outlined text-[18px]">mic</span><span class="font-body-md text-sm">Mock Interview</span></div><span class="font-label-mono-sm text-[9px] tracking-widest uppercase bg-[#182820] border border-[#2B3C33] text-[#CFE86A] px-1.5 py-0.5 rounded">SOON</span></a><a class="flex items-center justify-between px-space-md py-2.5 rounded text-[#9AA39B] hover:bg-[#131E19] hover:text-[#F3EFE6] transition-colors" data-path="settings" href="#"><div class="flex items-center gap-space-sm"><span class="material-symbols-outlined text-[18px]">settings</span><span class="font-body-md text-sm">Settings</span></div></a></nav></div><div class="p-space-md border-t border-[#1F2D26] bg-[#0A120E]"><div class="flex items-center justify-between p-2 rounded bg-[#131E19] border border-[#23342B]"><div class="flex items-center gap-space-sm min-w-0"><div class="w-8 h-8 rounded-sm bg-[#1A2922] text-[#F3EFE6] flex items-center justify-center font-label-mono-md text-xs font-semibold shrink-0 border border-[#2B3C33]">AK</div><div class="flex flex-col min-w-0"><span class="font-body-sm text-xs text-[#F3EFE6] font-medium truncate">Ananya Kumar</span><span class="font-label-mono-sm text-[10px] text-[#7E8982] truncate">B.Tech CSE · Final Year</span></div></div><button class="text-[#7E8982] hover:text-[#F3EFE6] transition-colors p-1 rounded hover:bg-[#1F2D26] flex items-center justify-center" title="Sign out" type="button"><span class="material-symbols-outlined text-[18px]">logout</span></button></div></div></aside><div class="pl-64 min-h-screen bg-[#0B1611]"><header class="fixed top-0 left-64 right-0 h-16 bg-[#0B1611]/90 backdrop-blur-md border-b border-[#1F2D26] z-40 px-space-lg flex items-center justify-between"><div class="flex items-center gap-space-md"><div class="inline-flex items-center gap-2 px-2.5 py-1 border border-[#23342B] rounded bg-[#131E19]"><span class="material-symbols-outlined text-[#7E8982] text-[14px]">calendar_today</span><span class="font-label-mono-md text-xs uppercase tracking-wider text-[#9AA39B]">Wednesday, 24 October 2024</span></div></div><div class="flex items-center gap-space-md"><div class="w-8 h-8 rounded-full bg-[#F26B43] flex items-center justify-center shadow-sm"><span class="material-symbols-outlined text-[#0B1611] text-[18px] font-semibold">person</span></div></div></header><main class="relative pt-16 w-full px-space-lg py-space-lg"><div class="flex flex-col w-full">
+<div class="max-w-[1180px] w-full mx-auto space-y-8 pb-12">
+<!-- Breadcrumb & Header -->
+<div class="space-y-2 pt-2">
+<div class="flex items-center gap-2">
+<span class="font-label-mono-sm text-[11px] uppercase text-[#7E8982] tracking-wider font-mono">STUDENT TELEMETRY</span>
+<span class="text-[#394B41] text-xs">/</span>
+<span class="font-label-mono-sm text-[11px] uppercase text-[#9AA39B] tracking-wider font-semibold font-mono">LONGITUDINAL PERFORMANCE DOSSIER</span>
+</div>
+<div class="flex items-baseline justify-between border-b border-[#1F2D26] pb-4">
+<h1 class="font-headline-lg text-4xl text-[#F3EFE6] font-normal font-serif">Your progress</h1>
+<div class="flex items-center gap-2 font-label-mono-sm text-[11px] text-[#7E8982] font-mono">
+<span>COHORT: CS-2025</span>
+<span class="w-1 h-1 rounded-full bg-[#394B41]"></span>
+<span>RECORD ID: #4489-AK</span>
+</div>
+</div>
+</div>
+<!-- Top Metric Strip: Four large serif numbers divided strictly by hairlines -->
+<div class="grid grid-cols-4 bg-[#131E19] border border-[#23342B] rounded-lg">
+<!-- Metric 1 -->
+<div class="p-6 border-r border-[#1F2D26] flex flex-col justify-between">
+<span class="font-label-mono-sm text-[11px] uppercase tracking-widest text-[#7E8982] font-mono">QUIZZES COMPLETED</span>
+<div class="mt-4 flex items-baseline gap-2">
+<span class="font-display-hero text-[44px] leading-none text-[#F3EFE6] font-normal font-serif">23</span>
+<span class="font-label-mono-sm text-[11px] text-[#7E8982] font-mono">UNITS</span>
+</div>
+</div>
+<!-- Metric 2 -->
+<div class="p-6 border-r border-[#1F2D26] flex flex-col justify-between">
+<span class="font-label-mono-sm text-[11px] uppercase tracking-widest text-[#7E8982] font-mono">QUESTIONS ATTEMPTED</span>
+<div class="mt-4 flex items-baseline gap-2">
+<span class="font-display-hero text-[44px] leading-none text-[#F3EFE6] font-normal font-serif">412</span>
+<span class="font-label-mono-sm text-[11px] text-[#7E8982] font-mono">TOTAL</span>
+</div>
+</div>
+<!-- Metric 3 -->
+<div class="p-6 border-r border-[#1F2D26] flex flex-col justify-between">
+<span class="font-label-mono-sm text-[11px] uppercase tracking-widest text-[#7E8982] font-mono">AVERAGE SCORE</span>
+<div class="mt-4 flex items-baseline gap-2">
+<span class="font-display-hero text-[44px] leading-none text-[#F3EFE6] font-normal font-serif">72%</span>
+<span class="font-label-mono-sm text-[11px] text-[#7E8982] font-mono">CUMULATIVE</span>
+</div>
+</div>
+<!-- Metric 4 -->
+<div class="p-6 flex flex-col justify-between">
+<div class="flex items-center justify-between">
+<span class="font-label-mono-sm text-[11px] uppercase tracking-widest text-[#7E8982] font-mono">BEST SCORE</span>
+<span class="font-label-mono-sm text-[10px] tracking-wider uppercase bg-[#CFE86A] text-[#0E1F17] px-1.5 py-0.5 rounded font-semibold font-mono">APEX / BEST</span>
+</div>
+<div class="mt-4 flex items-baseline gap-2">
+<span class="font-display-hero text-[44px] leading-none text-[#F3EFE6] font-normal font-serif">94%</span>
+<span class="font-label-mono-sm text-[11px] text-[#7E8982] font-mono">RECORDED</span>
+</div>
+</div>
+</div>
+<!-- Main Analytics Section (60% / 40%) -->
+<div class="grid grid-cols-12 gap-6 items-start">
+<!-- Left Column: 60% (7 cols) -->
+<div class="col-span-12 lg:col-span-7 bg-[#131E19] border border-[#23342B] rounded-lg p-6 space-y-6">
+<div class="flex items-center justify-between border-b border-[#1F2D26] pb-4">
+<div>
+<h2 class="font-headline-md text-2xl text-[#F3EFE6] font-serif">Score history</h2>
+<p class="font-label-mono-sm text-[11px] text-[#7E8982] font-mono mt-0.5">TIME-SERIES ASSESSMENT SERIES</p>
+</div>
+<div class="inline-flex rounded border border-[#23342B] p-0.5 bg-[#0A120E]" id="range-toggle-group">
+<button class="px-3 py-1 font-label-mono-sm text-xs rounded text-[#7E8982] hover:text-[#F3EFE6] transition-colors font-mono" type="button">Last 10</button>
+<button class="px-3 py-1 font-label-mono-sm text-xs rounded bg-[#182820] text-[#F3EFE6] font-medium border border-[#2B3C33] font-mono" type="button">Last 30</button>
+<button class="px-3 py-1 font-label-mono-sm text-xs rounded text-[#7E8982] hover:text-[#F3EFE6] transition-colors font-mono" type="button">All</button>
+</div>
+</div>
+<!-- Academic Hairline Line Chart -->
+<div class="relative bg-[#0E1713] rounded p-4 border border-[#1F2D26] select-none">
+<div class="w-full h-72">
+<svg class="w-full h-full overflow-visible" preserveaspectratio="none" viewbox="0 0 640 280">
+<!-- Gridlines and Y Labels -->
+<!-- 100% (y = 20) -->
+<line stroke="#1F2D26" stroke-dasharray="2 2" stroke-width="1" x1="42" x2="620" y1="20" y2="20"></line>
+<text fill="#7E8982" font-family="JetBrains Mono" font-size="10" font-weight="500" text-anchor="end" x="36" y="24">100%</text>
+<!-- 75% (y = 80) -->
+<line stroke="#1F2D26" stroke-dasharray="2 2" stroke-width="1" x1="42" x2="620" y1="80" y2="80"></line>
+<text fill="#7E8982" font-family="JetBrains Mono" font-size="10" font-weight="500" text-anchor="end" x="36" y="84">75%</text>
+<!-- 50% (y = 140) -->
+<line stroke="#1F2D26" stroke-dasharray="2 2" stroke-width="1" x1="42" x2="620" y1="140" y2="140"></line>
+<text fill="#7E8982" font-family="JetBrains Mono" font-size="10" font-weight="500" text-anchor="end" x="36" y="144">50%</text>
+<!-- 25% (y = 200) -->
+<line stroke="#1F2D26" stroke-dasharray="2 2" stroke-width="1" x1="42" x2="620" y1="200" y2="200"></line>
+<text fill="#7E8982" font-family="JetBrains Mono" font-size="10" font-weight="500" text-anchor="end" x="36" y="204">25%</text>
+<!-- 0% (y = 260) -->
+<line opacity="0.6" stroke="#23342B" stroke-width="1" x1="42" x2="620" y1="260" y2="260"></line>
+<text fill="#7E8982" font-family="JetBrains Mono" font-size="10" font-weight="500" text-anchor="end" x="36" y="263">0%</text>
+<!-- Average Guideline: 72% -> y = 20 + (100 - 72)*2.4 = 87.2 -->
+<line stroke="#4E5B52" stroke-dasharray="4 4" stroke-width="1" x1="42" x2="620" y1="87.2" y2="87.2"></line>
+<!-- Apex 94% Drop Hairline: x = 520, y = 34.4 -->
+<line stroke="#CFE86A" stroke-dasharray="2 2" stroke-opacity="0.6" stroke-width="1" x1="520" x2="520" y1="34.4" y2="260"></line>
+<!-- Score Path (12 Data Points)
+                   Points:
+                   P1: (70, 120.8)   [58%]
+                   P2: (115, 92.0)   [70%]
+                   P3: (160, 68.0)   [80%]
+                   P4: (205, 104.0)  [65%]
+                   P5: (250, 56.0)   [85%]
+                   P6: (295, 80.0)   [75%]
+                   P7: (340, 44.0)   [90%]
+                   P8: (385, 116.0)  [60%]
+                   P9: (430, 92.0)   [70%]
+                   P10:(475, 149.6)  [46%]
+                   P11:(520, 34.4)   [94%] - Apex
+                   P12:(585, 56.0)   [85%] - Latest
+              -->
+<polyline fill="none" points="70,120.8 115,92.0 160,68.0 205,104.0 250,56.0 295,80.0 340,44.0 385,116.0 430,92.0 475,149.6 520,34.4 585,56.0" stroke="#D6DBD6" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.75"></polyline>
+<!-- Discrete Points -->
+<circle cx="70" cy="120.8" fill="#0E1713" r="2.5" stroke="#D6DBD6" stroke-width="1.5"></circle>
+<circle cx="115" cy="92.0" fill="#0E1713" r="2.5" stroke="#D6DBD6" stroke-width="1.5"></circle>
+<circle cx="160" cy="68.0" fill="#0E1713" r="2.5" stroke="#D6DBD6" stroke-width="1.5"></circle>
+<circle cx="205" cy="104.0" fill="#0E1713" r="2.5" stroke="#D6DBD6" stroke-width="1.5"></circle>
+<circle cx="250" cy="56.0" fill="#0E1713" r="2.5" stroke="#D6DBD6" stroke-width="1.5"></circle>
+<circle cx="295" cy="80.0" fill="#0E1713" r="2.5" stroke="#D6DBD6" stroke-width="1.5"></circle>
+<circle cx="340" cy="44.0" fill="#0E1713" r="2.5" stroke="#D6DBD6" stroke-width="1.5"></circle>
+<circle cx="385" cy="116.0" fill="#0E1713" r="2.5" stroke="#D6DBD6" stroke-width="1.5"></circle>
+<circle cx="430" cy="92.0" fill="#0E1713" r="2.5" stroke="#D6DBD6" stroke-width="1.5"></circle>
+<circle cx="475" cy="149.6" fill="#F26B43" r="3" stroke="#F26B43" stroke-width="1.5"></circle>
+<!-- Apex Point Highlight (94%) -->
+<circle cx="520" cy="34.4" fill="#CFE86A" r="4.5" stroke="#0E1713" stroke-width="2"></circle>
+<!-- Latest Point Highlight (85%) -->
+<circle cx="585" cy="56.0" fill="#F3EFE6" r="3.5" stroke="#0E1713" stroke-width="1.5"></circle>
+</svg>
+<!-- Embedded Apex Badge Overlay -->
+<div class="absolute top-4 left-[75%] -translate-x-1/2 flex items-center gap-1.5 px-2 py-0.5 bg-[#CFE86A] text-[#0A120E] rounded shadow-sm">
+<span class="w-1.5 h-1.5 rounded-full bg-[#0A120E]"></span>
+<span class="font-label-mono-sm text-[10px] font-semibold tracking-wider font-mono">94% · 22 OCT (BEST)</span>
+</div>
+<!-- Average Guideline Pill -->
+<div class="absolute top-[82px] left-12 px-1.5 py-0.5 bg-[#182820] border border-[#2B3C33] rounded">
+<span class="font-label-mono-sm text-[10px] tracking-wide text-[#9AA39B] font-medium font-mono">AVG: 72%</span>
+</div>
+<!-- Latest Quiz Indicator Callout -->
+<div class="absolute top-12 right-2 px-1.5 py-0.5 bg-[#182820] border border-[#2B3C33] rounded text-right">
+<span class="font-label-mono-sm text-[10px] text-[#F3EFE6] font-mono">LATEST · 85%</span>
+</div>
+</div>
+<!-- X-Axis Timeline Dates -->
+<div class="flex justify-between items-center px-10 pt-3 border-t border-[#1F2D26] text-[#7E8982] font-label-mono-sm text-[11px] font-mono">
+<span>05 OCT</span>
+<span>10 OCT</span>
+<span>14 OCT</span>
+<span>18 OCT</span>
+<span class="text-[#D6DBD6] font-medium">22 OCT</span>
+<span class="text-[#F3EFE6] font-semibold">24 OCT</span>
+</div>
+</div>
+<!-- Metric Ledger Footnote -->
+<div class="flex items-center justify-between text-[#7E8982] font-label-mono-sm text-[11px] font-mono pt-1">
+<div class="flex items-center gap-4">
+<span class="inline-flex items-center gap-1.5">
+<span class="w-2.5 h-0.5 bg-[#D6DBD6]"></span> Trajectory
+            </span>
+<span class="inline-flex items-center gap-1.5">
+<span class="w-2.5 h-0.5 border-t border-dashed border-[#7E8982]"></span> Baseline Mean (72%)
+            </span>
+</div>
+<span>SIGMA: ±12.4% DEVIATION</span>
+</div>
+</div>
+<!-- Right Column: 40% (5 cols) -->
+<div class="col-span-12 lg:col-span-5 bg-[#131E19] border border-[#23342B] rounded-lg p-6 space-y-5">
+<div class="border-b border-[#1F2D26] pb-4 flex items-baseline justify-between">
+<div>
+<h2 class="font-headline-md text-2xl text-[#F3EFE6] font-serif">Category performance</h2>
+<p class="font-label-mono-sm text-[11px] text-[#7E8982] font-mono mt-0.5">8 SUBJECTS · RANKED BY MASTERY</p>
+</div>
+<span class="font-label-mono-sm text-[11px] text-[#7E8982] font-mono">CRITERIA: ≥75%</span>
+</div>
+<!-- 8 Ranked Horizontal Bars -->
+<div class="space-y-4 pt-1">
+<!-- 1. DBMS & SQL (88%) Strongest -->
+<div class="space-y-1.5">
+<div class="flex items-center justify-between text-[#F3EFE6] font-body-sm">
+<div class="flex items-center gap-2">
+<span class="font-label-mono-sm text-[11px] text-[#7E8982] font-mono">01</span>
+<span class="font-medium text-sm text-[#F3EFE6]">DBMS &amp; SQL</span>
+</div>
+<div class="flex items-center gap-3">
+<span class="font-label-mono-sm text-[11px] text-[#7E8982] font-mono">14 ATTEMPTS</span>
+<span class="font-label-mono-md text-xs font-semibold text-[#CFE86A] font-mono">88%</span>
+</div>
+</div>
+<div class="w-full h-2 bg-[#0A1410] rounded-sm overflow-hidden flex">
+<div class="h-full bg-[#CFE86A] rounded-sm" style="width: 88%;"></div>
+</div>
+</div>
+<!-- 2. Data Structures (84%) -->
+<div class="space-y-1.5">
+<div class="flex items-center justify-between text-[#F3EFE6] font-body-sm">
+<div class="flex items-center gap-2">
+<span class="font-label-mono-sm text-[11px] text-[#7E8982] font-mono">02</span>
+<span class="font-medium text-sm text-[#F3EFE6]">Data Structures</span>
+</div>
+<div class="flex items-center gap-3">
+<span class="font-label-mono-sm text-[11px] text-[#7E8982] font-mono">12 ATTEMPTS</span>
+<span class="font-label-mono-md text-xs font-semibold text-[#F3EFE6] font-mono">84%</span>
+</div>
+</div>
+<div class="w-full h-2 bg-[#0A1410] rounded-sm overflow-hidden flex">
+<div class="h-full bg-[#D6DBD6] rounded-sm" style="width: 84%;"></div>
+</div>
+</div>
+<!-- 3. OOP Concepts (80%) -->
+<div class="space-y-1.5">
+<div class="flex items-center justify-between text-[#F3EFE6] font-body-sm">
+<div class="flex items-center gap-2">
+<span class="font-label-mono-sm text-[11px] text-[#7E8982] font-mono">03</span>
+<span class="font-medium text-sm text-[#F3EFE6]">OOP Concepts</span>
+</div>
+<div class="flex items-center gap-3">
+<span class="font-label-mono-sm text-[11px] text-[#7E8982] font-mono">8 ATTEMPTS</span>
+<span class="font-label-mono-md text-xs font-semibold text-[#F3EFE6] font-mono">80%</span>
+</div>
+</div>
+<div class="w-full h-2 bg-[#0A1410] rounded-sm overflow-hidden flex">
+<div class="h-full bg-[#D6DBD6] rounded-sm" style="width: 80%;"></div>
+</div>
+</div>
+<!-- 4. Core Java (75%) -->
+<div class="space-y-1.5">
+<div class="flex items-center justify-between text-[#F3EFE6] font-body-sm">
+<div class="flex items-center gap-2">
+<span class="font-label-mono-sm text-[11px] text-[#7E8982] font-mono">04</span>
+<span class="font-medium text-sm text-[#F3EFE6]">Core Java</span>
+</div>
+<div class="flex items-center gap-3">
+<span class="font-label-mono-sm text-[11px] text-[#7E8982] font-mono">6 ATTEMPTS</span>
+<span class="font-label-mono-md text-xs font-semibold text-[#F3EFE6] font-mono">75%</span>
+</div>
+</div>
+<div class="w-full h-2 bg-[#0A1410] rounded-sm overflow-hidden flex">
+<div class="h-full bg-[#D6DBD6] rounded-sm" style="width: 75%;"></div>
+</div>
+</div>
+<!-- 5. Algorithms (70%) -->
+<div class="space-y-1.5">
+<div class="flex items-center justify-between text-[#F3EFE6] font-body-sm">
+<div class="flex items-center gap-2">
+<span class="font-label-mono-sm text-[11px] text-[#7E8982] font-mono">05</span>
+<span class="font-medium text-sm text-[#F3EFE6]">Algorithms</span>
+</div>
+<div class="flex items-center gap-3">
+<span class="font-label-mono-sm text-[11px] text-[#7E8982] font-mono">10 ATTEMPTS</span>
+<span class="font-label-mono-md text-xs font-semibold text-[#D6DBD6] font-mono">70%</span>
+</div>
+</div>
+<div class="w-full h-2 bg-[#0A1410] rounded-sm overflow-hidden flex">
+<div class="h-full bg-[#88928A] rounded-sm" style="width: 70%;"></div>
+</div>
+</div>
+<!-- 6. Operating Systems (62%) -->
+<div class="space-y-1.5">
+<div class="flex items-center justify-between text-[#F3EFE6] font-body-sm">
+<div class="flex items-center gap-2">
+<span class="font-label-mono-sm text-[11px] text-[#7E8982] font-mono">06</span>
+<span class="font-medium text-sm text-[#F3EFE6]">Operating Systems</span>
+</div>
+<div class="flex items-center gap-3">
+<span class="font-label-mono-sm text-[11px] text-[#7E8982] font-mono">7 ATTEMPTS</span>
+<span class="font-label-mono-md text-xs font-semibold text-[#D6DBD6] font-mono">62%</span>
+</div>
+</div>
+<div class="w-full h-2 bg-[#0A1410] rounded-sm overflow-hidden flex">
+<div class="h-full bg-[#88928A] rounded-sm" style="width: 62%;"></div>
+</div>
+</div>
+<!-- 7. Aptitude (58%) -->
+<div class="space-y-1.5">
+<div class="flex items-center justify-between text-[#F3EFE6] font-body-sm">
+<div class="flex items-center gap-2">
+<span class="font-label-mono-sm text-[11px] text-[#7E8982] font-mono">07</span>
+<span class="font-medium text-sm text-[#F3EFE6]">Aptitude</span>
+</div>
+<div class="flex items-center gap-3">
+<span class="font-label-mono-sm text-[11px] text-[#7E8982] font-mono">5 ATTEMPTS</span>
+<span class="font-label-mono-md text-xs font-semibold text-[#D6DBD6] font-mono">58%</span>
+</div>
+</div>
+<div class="w-full h-2 bg-[#0A1410] rounded-sm overflow-hidden flex">
+<div class="h-full bg-[#88928A] rounded-sm" style="width: 58%;"></div>
+</div>
+</div>
+<!-- 8. Computer Networks (46%) Weakest -->
+<div class="space-y-1.5">
+<div class="flex items-center justify-between text-[#F3EFE6] font-body-sm">
+<div class="flex items-center gap-2">
+<span class="font-label-mono-sm text-[11px] text-[#7E8982] font-mono">08</span>
+<span class="font-medium text-sm text-[#F3EFE6]">Computer Networks</span>
+</div>
+<div class="flex items-center gap-3">
+<span class="font-label-mono-sm text-[11px] text-[#7E8982] font-mono">9 ATTEMPTS</span>
+<span class="font-label-mono-md text-xs font-semibold text-[#F26B43] font-mono">46%</span>
+</div>
+</div>
+<div class="w-full h-2 bg-[#0A1410] rounded-sm overflow-hidden flex">
+<div class="h-full bg-[#F26B43] rounded-sm" style="width: 46%;"></div>
+</div>
+</div>
+</div>
+</div>
+</div>
+<!-- Below Section: Quiet Calculated Summary Callout Banners -->
+<div class="grid grid-cols-1 md:grid-cols-2 gap-6 pt-2">
+<!-- Callout 1: Strongest Domain -->
+<div class="relative bg-[#131E19] border border-[#23342B] rounded-lg p-5 pl-6 overflow-hidden">
+<div class="absolute left-0 top-0 bottom-0 w-1.5 bg-[#CFE86A]"></div>
+<div class="space-y-2">
+<div class="flex items-center justify-between">
+<span class="font-label-mono-sm text-[11px] uppercase tracking-widest text-[#9AA39B] font-semibold font-mono">STRONGEST DOMAIN</span>
+<span class="font-label-mono-sm text-[11px] text-[#CFE86A] font-medium font-mono">RANK #1</span>
+</div>
+<div class="font-headline-sm text-2xl text-[#F3EFE6] font-normal font-serif">
+            DBMS &amp; SQL · 88%
+          </div>
+<p class="font-body-md text-sm text-[#9AA39B] pt-1">
+            Calculated across 14 quizzes. +16% over cohort baseline.
+          </p>
+</div>
+</div>
+<!-- Callout 2: Needs Work -->
+<div class="relative bg-[#131E19] border border-[#23342B] rounded-lg p-5 pl-6 overflow-hidden">
+<div class="absolute left-0 top-0 bottom-0 w-1.5 bg-[#F26B43]"></div>
+<div class="space-y-2">
+<div class="flex items-center justify-between">
+<span class="font-label-mono-sm text-[11px] uppercase tracking-widest text-[#F26B43] font-semibold font-mono">NEEDS WORK</span>
+<span class="font-label-mono-sm text-[11px] text-[#F26B43] font-medium font-mono">DEFICIT</span>
+</div>
+<div class="font-headline-sm text-2xl text-[#F3EFE6] font-normal font-serif">
+            Computer Networks · 46%
+          </div>
+<p class="font-body-md text-sm text-[#9AA39B] pt-1">
+            Calculated across 9 quizzes. -26% below target cutoff.
+          </p>
+</div>
+</div>
+</div>
+<!-- Supplementary Ledger Section / Exam Readiness Breakdown -->
+<div class="bg-[#131E19] border border-[#23342B] rounded-lg p-6 space-y-4">
+<div class="flex items-center justify-between border-b border-[#1F2D26] pb-3">
+<div class="flex items-center gap-3">
+<span class="font-headline-sm text-xl text-[#F3EFE6] font-serif">Placement assessment criteria</span>
+<span class="font-label-mono-sm text-[10px] px-2 py-0.5 bg-[#0F1A15] border border-[#23342B] rounded text-[#9AA39B] font-mono">BATCH THRESHOLD</span>
+</div>
+<div class="font-label-mono-sm text-[11px] text-[#7E8982] font-mono">
+          LAST AUDIT: 24 OCT 2024 · 16:42 IST
+        </div>
+</div>
+<div class="grid grid-cols-3 gap-6 font-body-sm text-sm text-[#C8CEC8] pt-1">
+<div class="space-y-1">
+<span class="font-label-mono-sm text-[11px] text-[#7E8982] block font-mono">INTERVIEW BENCHMARK</span>
+<p class="text-[#F3EFE6] font-medium">Core CS minimum set at 70% aggregate.</p>
+<p class="text-xs text-[#7E8982]">Current student aggregate: 72% (+2% clearance margin).</p>
+</div>
+<div class="space-y-1">
+<span class="font-label-mono-sm text-[11px] text-[#7E8982] block font-mono">CRITICAL PREREQUISITES</span>
+<p class="text-[#F3EFE6] font-medium">Networks protocol modules flagged.</p>
+<p class="text-xs text-[#7E8982]">TCP/IP and OSI stack test scores sub-50% in 4 runs.</p>
+</div>
+<div class="space-y-1">
+<span class="font-label-mono-sm text-[11px] text-[#7E8982] block font-mono">TARGET CADENCE</span>
+<p class="text-[#F3EFE6] font-medium">Recommended 2 remedial sets before Nov 02.</p>
+<p class="text-xs text-[#7E8982]">Focused routing and packet telemetry modules.</p>
+</div>
+</div>
+</div>
+</div>
+</div></main></div></body></html>

@@ -1,0 +1,30 @@
+.root.dark {
+    -color-window-bg: #0F1A15;
+    -color-sidebar-bg: #0A120E;
+    -color-sidebar-border: #1F2D26;
+    -color-sidebar-text: #F3EFE6;
+    -color-sidebar-muted: #7D8C83;
+    -color-sidebar-hover: #14221B;
+    -color-sidebar-active: #1A2B23;
+    -color-card-bg: #15231C;
+    -color-card-raised: #1B2B23;
+    -color-card-border: #2B3C33;
+    -color-hairline: #2B3C33;
+
+    -color-text-primary: #F3EFE6;
+    -color-text-secondary: #9AA39B;
+    -color-text-muted: #6E7D73;
+
+    -color-vermilion: #F26B43;
+    -color-vermilion-text: #122018;
+    -color-vermilion-hover: #FA7B55;
+    -color-lime: #CFE86A;
+    -color-lime-text: #181E00;
+    -color-lime-border: #CFE86A;
+    -color-error: #FFB4AB;
+    -color-error-text: #FFB4AB;
+
+    -color-overlay-bg: rgba(10, 18, 14, 0.65);
+
+    -fx-background-color: -color-window-bg;
+}

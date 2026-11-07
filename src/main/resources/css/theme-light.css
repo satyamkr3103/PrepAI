@@ -1,0 +1,41 @@
+.root {
+    -color-window-bg: #F3EFE6;
+    -color-sidebar-bg: #122018;
+    -color-sidebar-border: #24332D;
+    -color-sidebar-text: #F3EFE6;
+    -color-sidebar-muted: #8A968F;
+    -color-sidebar-hover: #1A2E23;
+    -color-sidebar-active: #20382B;
+    -color-card-bg: #FAF7F0;
+    -color-card-raised: #FFFFFF;
+    -color-card-border: #D9D3C5;
+    -color-hairline: #D9D3C5;
+
+    -color-text-primary: #1C1C16;
+    -color-text-secondary: #59413B;
+    -color-text-muted: #8A857A;
+
+    -color-vermilion: #E4572E;
+    -color-vermilion-text: #FFFFFF;
+    -color-vermilion-hover: #D04A23;
+    -color-lime: #CFE86A;
+    -color-lime-text: #181E00;
+    -color-lime-border: #A8C738;
+    -color-error: #BA1A1A;
+    -color-error-text: #BA1A1A;
+
+    -color-overlay-bg: rgba(18, 32, 24, 0.45);
+
+    -font-serif: "Newsreader", "Newsreader Regular", "Georgia", serif;
+    -font-serif-medium: "Newsreader Medium", "Newsreader", "Georgia", serif;
+    -font-serif-semibold: "Newsreader SemiBold", "Newsreader", "Georgia", serif;
+    -font-sans: "Geist", "Geist Regular", "System", sans-serif;
+    -font-sans-medium: "Geist Medium", "Geist", "System", sans-serif;
+    -font-sans-semibold: "Geist SemiBold", "Geist", "System", sans-serif;
+    -font-mono: "JetBrains Mono", "JetBrains Mono Regular", "Courier New", monospace;
+    -font-mono-medium: "JetBrains Mono Medium", "JetBrains Mono", "Courier New", monospace;
+
+    -fx-background-color: -color-window-bg;
+    -fx-font-family: -font-sans;
+    -fx-font-size: 14px;
+}

@@ -1,0 +1,663 @@
+﻿<!DOCTYPE html>
+
+<html class="dark" lang="en"><head><meta charset="utf-8"/><meta content="width=device-width, initial-scale=1.0" name="viewport"/><meta content="web_dashboard" name="shell-type"/><link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:opsz,wght,FILL,GRAD@20..48,100..700,0..1,-50..200" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Geist:wght@100..900&amp;family=JetBrains+Mono:wght@100..900&amp;family=Newsreader:ital,opsz,wght@0,6..72,200..800;1,6..72,200..800&amp;family=Source+Sans+3:ital,wght@0,200..900;1,200..900&amp;display=swap" rel="stylesheet"/>
+<style>@layer base{html,body{margin:0;padding:0;}body{overscroll-behavior:none;}main>:first-child{margin-top:0!important;}main>:last-child{margin-bottom:0!important;}}::-webkit-scrollbar{display:none;}</style><script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script><script id="tailwind-config">
+  tailwind.config = {
+    darkMode: "class",
+    theme: {
+      extend: {
+        colors: {
+          "inverse-surface": "#d9e6dd",
+          "secondary": "#cfe86a",
+          "outline": "#9aa39b",
+          "on-background": "#f3efe6",
+          "tertiary-fixed": "#d3e7da",
+          "on-tertiary-fixed-variant": "#394b41",
+          "on-error-container": "#ffdad6",
+          "on-tertiary-container": "#203128",
+          "background": "#0b1611",
+          "on-secondary-fixed": "#181e00",
+          "outline-variant": "#23342b",
+          "on-secondary-container": "#252d00",
+          "on-tertiary": "#23342b",
+          "tertiary-fixed-dim": "#b8cbbf",
+          "tertiary": "#b8cbbf",
+          "on-primary-fixed-variant": "#862200",
+          "secondary-container": "#1a2e1e",
+          "primary-fixed-dim": "#ffb5a0",
+          "surface": "#0f1a15",
+          "primary-container": "#f26b43",
+          "error-container": "#93000a",
+          "secondary-fixed": "#cfe86a",
+          "on-surface-variant": "#9aa39b",
+          "error": "#f26b43",
+          "on-primary": "#0b1611",
+          "surface-container-highest": "#24332d",
+          "on-surface": "#f3efe6",
+          "secondary-fixed-dim": "#cfe86a",
+          "surface-bright": "#212c27",
+          "surface-container": "#131e19",
+          "surface-tint": "#f26b43",
+          "on-secondary-fixed-variant": "#3f4c00",
+          "on-tertiary-fixed": "#0e1f17",
+          "on-secondary": "#12201b",
+          "on-error": "#690005",
+          "inverse-primary": "#a93713",
+          "surface-container-lowest": "#08110d",
+          "on-primary-fixed": "#3b0900",
+          "surface-dim": "#0b1611",
+          "primary": "#f26b43",
+          "surface-container-high": "#1b2b23",
+          "surface-container-low": "#131e19",
+          "on-primary-container": "#ffffff",
+          "inverse-on-surface": "#28332d",
+          "tertiary-container": "#1b2f28",
+          "surface-variant": "#1f2d26",
+          "primary-fixed": "#ffdbd1"
+        },
+        borderRadius: {
+          "DEFAULT": "0.125rem",
+          "lg": "0.25rem",
+          "xl": "0.5rem",
+          "full": "0.75rem"
+        },
+        spacing: {
+          "space-xs": "0.25rem",
+          "gutter-mobile": "1rem",
+          "gutter": "1.5rem",
+          "margin-mobile": "1rem",
+          "margin": "2rem",
+          "space-xl": "2.5rem",
+          "space-md": "1rem",
+          "space-lg": "1.5rem",
+          "space-sm": "0.5rem"
+        },
+        fontFamily: {
+          "label-mono-sm": ["JetBrains Mono"],
+          "label-mono-md": ["JetBrains Mono"],
+          "label-mono-lg": ["JetBrains Mono"],
+          "label-sm": ["JetBrains Mono"],
+          "display-hero": ["Newsreader"],
+          "headline-lg": ["Newsreader"],
+          "headline-md": ["Newsreader"],
+          "headline-sm": ["Newsreader"],
+          "body-lg": ["Geist", "Source Sans 3"],
+          "body-md": ["Geist", "Source Sans 3"],
+          "body-sm": ["Geist", "Source Sans 3"],
+          "code-md": ["JetBrains Mono"],
+          "label-md": ["JetBrains Mono"]
+        },
+        fontSize: {
+          "label-mono-sm": ["11px", { lineHeight: "15px", letterSpacing: "0.06em", fontWeight: "500" }],
+          "body-sm": ["13px", { lineHeight: "19px", fontWeight: "400" }],
+          "display-hero": ["56px", { lineHeight: "60px", letterSpacing: "-0.02em", fontWeight: "400" }],
+          "headline-md": ["26px", { lineHeight: "32px", letterSpacing: "-0.01em", fontWeight: "500" }],
+          "headline-lg": ["36px", { lineHeight: "42px", letterSpacing: "-0.01em", fontWeight: "500" }],
+          "label-mono-md": ["12px", { lineHeight: "16px", letterSpacing: "0.05em", fontWeight: "500" }],
+          "body-lg": ["16px", { lineHeight: "24px", fontWeight: "400" }],
+          "label-mono-lg": ["14px", { lineHeight: "18px", letterSpacing: "0.04em", fontWeight: "500" }],
+          "headline-sm": ["22px", { lineHeight: "28px", letterSpacing: "-0.01em", fontWeight: "600" }],
+          "body-md": ["14px", { lineHeight: "20px", fontWeight: "400" }]
+        }
+      }
+    }
+  };
+</script></head><body class="bg-[#0B1611] text-[#F3EFE6] antialiased selection:bg-[#F26B43]/30 selection:text-[#F3EFE6]"><div class="min-h-screen w-full flex"><aside class="fixed left-0 top-0 h-full w-[240px] bg-[#0A120E] border-r border-[#1F2D26] z-50 flex flex-col justify-between select-none"><div class="flex flex-col"><div class="h-14 px-5 flex items-center border-b border-[#1F2D26]"><div class="flex items-center gap-2 mr-3"><span class="w-2.5 h-2.5 rounded-full bg-[#F26B43] inline-block"></span><span class="w-2.5 h-2.5 rounded-full bg-[#CFE86A] inline-block"></span><span class="w-2.5 h-2.5 rounded-full bg-[#23342B] inline-block"></span></div><span class="font-headline-md text-headline-md tracking-tight text-[#F3EFE6] italic font-serif">PrepAI</span></div><nav class="flex flex-col py-3 space-y-0.5"><a class="group relative flex items-center px-4 py-2 text-[#9AA39B] hover:text-[#F3EFE6] hover:bg-[#16241D] transition-colors font-body-md text-body-md" data-path="dashboard" href="#"><span class="material-symbols-outlined text-[18px] mr-3 text-[#9AA39B] group-hover:text-[#F3EFE6]">grid_view</span><span>Dashboard</span></a><a class="group relative flex items-center px-4 py-2 text-[#F3EFE6] bg-[#182820] border-l-[3px] border-[#F26B43] font-medium pl-[13px] transition-colors font-body-md text-body-md" data-path="practice" href="#"><span class="material-symbols-outlined text-[18px] mr-3 text-[#F26B43]">terminal</span><span>Practice</span></a><a class="group relative flex items-center px-4 py-2 text-[#9AA39B] hover:text-[#F3EFE6] hover:bg-[#16241D] transition-colors font-body-md text-body-md" data-path="quiz" href="#"><span class="material-symbols-outlined text-[18px] mr-3 text-[#9AA39B] group-hover:text-[#F3EFE6]">quiz</span><span>Quiz</span></a><a class="group relative flex items-center px-4 py-2 text-[#9AA39B] hover:text-[#F3EFE6] hover:bg-[#16241D] transition-colors font-body-md text-body-md" data-path="results" href="#"><span class="material-symbols-outlined text-[18px] mr-3 text-[#9AA39B] group-hover:text-[#F3EFE6]">task_alt</span><span>Results</span></a><a class="group relative flex items-center px-4 py-2 text-[#9AA39B] hover:text-[#F3EFE6] hover:bg-[#16241D] transition-colors font-body-md text-body-md" data-path="analytics" href="#"><span class="material-symbols-outlined text-[18px] mr-3 text-[#9AA39B] group-hover:text-[#F3EFE6]">insights</span><span>Analytics</span></a><a class="group relative flex items-center justify-between px-4 py-2 text-[#9AA39B] hover:text-[#F3EFE6] hover:bg-[#16241D] transition-colors font-body-md text-body-md" data-path="mock-interview" href="#"><div class="flex items-center"><span class="material-symbols-outlined text-[18px] mr-3 text-[#9AA39B] group-hover:text-[#F3EFE6]">mic</span><span>Mock Interview</span></div><span class="px-1.5 py-0.5 font-label-mono-sm text-[11px] uppercase text-[#CFE86A] bg-[#1A2E1E] border border-[#23342B] rounded-[2px] tracking-wider">Soon</span></a><a class="group relative flex items-center px-4 py-2 text-[#9AA39B] hover:text-[#F3EFE6] hover:bg-[#16241D] transition-colors font-body-md text-body-md" data-path="settings" href="#"><span class="material-symbols-outlined text-[18px] mr-3 text-[#9AA39B] group-hover:text-[#F3EFE6]">settings</span><span>Settings</span></a></nav></div><div class="p-3 border-t border-[#1F2D26]"><div class="p-2 rounded bg-[#0F1A15] border border-[#1F2D26] flex items-center justify-between"><div class="flex items-center space-x-2.5 overflow-hidden"><div class="w-8 h-8 rounded-full bg-[#F26B43] flex items-center justify-center shrink-0 border border-[#F26B43]/30"><span class="font-label-mono-md text-[12px] text-[#0B1611] font-bold tracking-normal">AK</span></div><div class="flex flex-col min-w-0"><span class="text-[#F3EFE6] font-body-sm text-[13px] font-medium truncate leading-tight">Ananya Kumar</span><span class="text-[#9AA39B] font-label-mono-sm text-[11px] truncate leading-tight mt-0.5">B.Tech CSE · Final Year</span></div></div><a class="text-[#9AA39B] hover:text-[#F26B43] transition-colors p-1 shrink-0" data-path="logout" href="#" title="Log out"><span class="material-symbols-outlined text-[16px]">logout</span></a></div></div></aside><div class="flex-1 pl-[240px] flex flex-col min-h-screen bg-[#0F1A15]"><header class="fixed top-0 left-[240px] right-0 h-14 bg-[#0A120E]/90 backdrop-blur border-b border-[#1F2D26] z-40 flex items-center justify-between px-6"><div class="flex items-center space-x-3"><div class="flex items-center bg-[#131E19] border border-[#1F2D26] rounded px-3 py-1 text-[#9AA39B]"><span class="material-symbols-outlined text-[16px] mr-2 text-[#9AA39B]">calendar_today</span><span class="font-body-sm text-[13px] tracking-normal text-[#9AA39B]">Wednesday, 24 October 2024</span></div></div><div class="flex items-center space-x-3"><div class="w-8 h-8 rounded-full bg-[#F26B43] flex items-center justify-center"><span class="material-symbols-outlined text-[#0B1611] text-[18px]">person</span></div></div></header><main class="relative pt-14 flex-1 bg-[#0F1A15]"><div class="flex flex-col w-full">
+<div class="p-8 max-w-[1240px] mx-auto w-full">
+<!-- Page Header -->
+<header class="mb-8">
+<div class="flex items-center gap-2 mb-2">
+<span class="font-label-mono-sm text-label-mono-sm text-[#9AA39B] uppercase tracking-widest">DRILL CONFIGURATION</span>
+<span class="text-[#9AA39B] text-body-sm">•</span>
+<span class="font-label-mono-sm text-label-mono-sm text-[#F26B43] tracking-wider">REVISION PROTOCOL V4</span>
+</div>
+<h1 class="font-headline-lg text-headline-lg text-[#F3EFE6] tracking-tight font-serif italic mb-1">Set up your quiz</h1>
+<p class="font-body-md text-body-md text-[#9AA39B] max-w-3xl">
+        Configure custom focus drills across technical placement modules. Timed and evaluated against standard interview cutoffs.
+      </p>
+</header>
+<!-- Two-Column Layout -->
+<div class="grid grid-cols-1 lg:grid-cols-12 gap-6 items-start">
+<!-- Left Configuration Workspace (~65% -> 8 cols) -->
+<div class="lg:col-span-8 space-y-8">
+<!-- SECTION 01: SUBJECTS -->
+<section class="bg-[#131E19] p-6 rounded-lg border border-[#23342B]">
+<div class="flex items-baseline justify-between mb-4 pb-2 border-b border-[#23342B]">
+<div class="flex items-center gap-3">
+<span class="font-label-mono-sm text-label-mono-sm text-[#F26B43] font-bold">01 // SUBJECT</span>
+<h2 class="font-headline-sm text-headline-sm text-[#F3EFE6] font-serif">Select technical modules</h2>
+</div>
+<span class="font-label-mono-sm text-label-mono-sm text-[#9AA39B]" id="selected-count-badge">3 SELECTED</span>
+</div>
+<div class="grid grid-cols-1 sm:grid-cols-2 gap-3" id="modules-grid">
+<!-- 1. Data Structures (Selected) -->
+<button class="module-card group text-left p-4 rounded bg-[#182820] border-[1.5px] border-[#F26B43] transition-all relative flex flex-col justify-between h-32 select-none" data-module="DSA" type="button">
+<div class="flex justify-between items-start">
+<div>
+<div class="font-body-md text-body-md font-semibold text-[#F3EFE6] group-hover:text-[#F26B43] transition-colors">Data Structures</div>
+<div class="font-label-mono-sm text-label-mono-sm text-[#9AA39B] mt-0.5">160 QUESTIONS</div>
+</div>
+<div class="check-box w-5 h-5 rounded bg-[#F26B43] text-[#0B1611] flex items-center justify-center">
+<span class="material-symbols-outlined text-[14px] font-bold">check</span>
+</div>
+</div>
+<div class="w-full space-y-1 mt-auto">
+<div class="flex justify-between text-[#F3EFE6] font-label-mono-sm text-label-mono-sm">
+<span class="text-[#9AA39B]">ACCURACY</span>
+<span class="font-semibold text-[#F3EFE6]">78%</span>
+</div>
+<div class="w-full h-1 bg-[#1B2B23] rounded-full overflow-hidden">
+<div class="h-full bg-[#CFE86A]" style="width: 78%"></div>
+</div>
+</div>
+</button>
+<!-- 2. DBMS & SQL (Selected) -->
+<button class="module-card group text-left p-4 rounded bg-[#182820] border-[1.5px] border-[#F26B43] transition-all relative flex flex-col justify-between h-32 select-none" data-module="DBMS" type="button">
+<div class="flex justify-between items-start">
+<div>
+<div class="font-body-md text-body-md font-semibold text-[#F3EFE6] group-hover:text-[#F26B43] transition-colors">DBMS &amp; SQL</div>
+<div class="font-label-mono-sm text-label-mono-sm text-[#9AA39B] mt-0.5">140 QUESTIONS</div>
+</div>
+<div class="check-box w-5 h-5 rounded bg-[#F26B43] text-[#0B1611] flex items-center justify-center">
+<span class="material-symbols-outlined text-[14px] font-bold">check</span>
+</div>
+</div>
+<div class="w-full space-y-1 mt-auto">
+<div class="flex justify-between text-[#F3EFE6] font-label-mono-sm text-label-mono-sm">
+<span class="text-[#9AA39B]">ACCURACY</span>
+<span class="font-semibold text-[#F3EFE6]">88%</span>
+</div>
+<div class="w-full h-1 bg-[#1B2B23] rounded-full overflow-hidden">
+<div class="h-full bg-[#CFE86A]" style="width: 88%"></div>
+</div>
+</div>
+</button>
+<!-- 3. Algorithms (Unselected) -->
+<button class="module-card group text-left p-4 rounded bg-[#131E19] border border-[#23342B] hover:border-[#9AA39B]/50 transition-all relative flex flex-col justify-between h-32 select-none" data-module="Algorithms" type="button">
+<div class="flex justify-between items-start">
+<div>
+<div class="font-body-md text-body-md font-semibold text-[#F3EFE6] group-hover:text-[#F26B43] transition-colors">Algorithms</div>
+<div class="font-label-mono-sm text-label-mono-sm text-[#9AA39B] mt-0.5">180 QUESTIONS</div>
+</div>
+<div class="check-box w-5 h-5 rounded border border-[#2B3C33] bg-[#0F1A15] flex items-center justify-center">
+<span class="material-symbols-outlined text-[14px] opacity-0 text-[#0B1611]">check</span>
+</div>
+</div>
+<div class="w-full space-y-1 mt-auto">
+<div class="flex justify-between text-[#F3EFE6] font-label-mono-sm text-label-mono-sm">
+<span class="text-[#9AA39B]">ACCURACY</span>
+<span class="font-semibold text-[#9AA39B]">71%</span>
+</div>
+<div class="w-full h-1 bg-[#1B2B23] rounded-full overflow-hidden">
+<div class="h-full bg-[#CFE86A]" style="width: 71%"></div>
+</div>
+</div>
+</button>
+<!-- 4. OOP Concepts (Unselected) -->
+<button class="module-card group text-left p-4 rounded bg-[#131E19] border border-[#23342B] hover:border-[#9AA39B]/50 transition-all relative flex flex-col justify-between h-32 select-none" data-module="OOP" type="button">
+<div class="flex justify-between items-start">
+<div>
+<div class="font-body-md text-body-md font-semibold text-[#F3EFE6] group-hover:text-[#F26B43] transition-colors">OOP Concepts</div>
+<div class="font-label-mono-sm text-label-mono-sm text-[#9AA39B] mt-0.5">120 QUESTIONS</div>
+</div>
+<div class="check-box w-5 h-5 rounded border border-[#2B3C33] bg-[#0F1A15] flex items-center justify-center">
+<span class="material-symbols-outlined text-[14px] opacity-0 text-[#0B1611]">check</span>
+</div>
+</div>
+<div class="w-full space-y-1 mt-auto">
+<div class="flex justify-between text-[#F3EFE6] font-label-mono-sm text-label-mono-sm">
+<span class="text-[#9AA39B]">ACCURACY</span>
+<span class="font-semibold text-[#9AA39B]">82%</span>
+</div>
+<div class="w-full h-1 bg-[#1B2B23] rounded-full overflow-hidden">
+<div class="h-full bg-[#CFE86A]" style="width: 82%"></div>
+</div>
+</div>
+</button>
+<!-- 5. Core Java (Unselected) -->
+<button class="module-card group text-left p-4 rounded bg-[#131E19] border border-[#23342B] hover:border-[#9AA39B]/50 transition-all relative flex flex-col justify-between h-32 select-none" data-module="Core Java" type="button">
+<div class="flex justify-between items-start">
+<div>
+<div class="font-body-md text-body-md font-semibold text-[#F3EFE6] group-hover:text-[#F26B43] transition-colors">Core Java</div>
+<div class="font-label-mono-sm text-label-mono-sm text-[#9AA39B] mt-0.5">135 QUESTIONS</div>
+</div>
+<div class="check-box w-5 h-5 rounded border border-[#2B3C33] bg-[#0F1A15] flex items-center justify-center">
+<span class="material-symbols-outlined text-[14px] opacity-0 text-[#0B1611]">check</span>
+</div>
+</div>
+<div class="w-full space-y-1 mt-auto">
+<div class="flex justify-between text-[#F3EFE6] font-label-mono-sm text-label-mono-sm">
+<span class="text-[#9AA39B]">ACCURACY</span>
+<span class="font-semibold text-[#9AA39B]">75%</span>
+</div>
+<div class="w-full h-1 bg-[#1B2B23] rounded-full overflow-hidden">
+<div class="h-full bg-[#CFE86A]" style="width: 75%"></div>
+</div>
+</div>
+</button>
+<!-- 6. Computer Networks (Selected with Attention Tag) -->
+<button class="module-card group text-left p-4 rounded bg-[#182820] border-[1.5px] border-[#F26B43] transition-all relative flex flex-col justify-between h-32 select-none" data-module="Networks" type="button">
+<div class="flex justify-between items-start">
+<div>
+<div class="flex items-center gap-1.5">
+<span class="font-body-md text-body-md font-semibold text-[#F3EFE6] group-hover:text-[#F26B43] transition-colors">Computer Networks</span>
+<span class="px-1 py-0.2 bg-[#F26B43]/20 border border-[#F26B43]/40 text-[#F26B43] font-label-mono-sm text-[9px] uppercase tracking-wider rounded">Focus</span>
+</div>
+<div class="font-label-mono-sm text-label-mono-sm text-[#9AA39B] mt-0.5">110 QUESTIONS</div>
+</div>
+<div class="check-box w-5 h-5 rounded bg-[#F26B43] text-[#0B1611] flex items-center justify-center">
+<span class="material-symbols-outlined text-[14px] font-bold">check</span>
+</div>
+</div>
+<div class="w-full space-y-1 mt-auto">
+<div class="flex justify-between text-[#F3EFE6] font-label-mono-sm text-label-mono-sm">
+<span class="text-[#F26B43] font-semibold">ATTENTION REQUIRED</span>
+<span class="font-semibold text-[#F26B43]">46%</span>
+</div>
+<div class="w-full h-1 bg-[#1B2B23] rounded-full overflow-hidden">
+<div class="h-full bg-[#F26B43]" style="width: 46%"></div>
+</div>
+</div>
+</button>
+<!-- 7. Operating Systems (Unselected) -->
+<button class="module-card group text-left p-4 rounded bg-[#131E19] border border-[#23342B] hover:border-[#9AA39B]/50 transition-all relative flex flex-col justify-between h-32 select-none" data-module="OS" type="button">
+<div class="flex justify-between items-start">
+<div>
+<div class="font-body-md text-body-md font-semibold text-[#F3EFE6] group-hover:text-[#F26B43] transition-colors">Operating Systems</div>
+<div class="font-label-mono-sm text-label-mono-sm text-[#9AA39B] mt-0.5">125 QUESTIONS</div>
+</div>
+<div class="check-box w-5 h-5 rounded border border-[#2B3C33] bg-[#0F1A15] flex items-center justify-center">
+<span class="material-symbols-outlined text-[14px] opacity-0 text-[#0B1611]">check</span>
+</div>
+</div>
+<div class="w-full space-y-1 mt-auto">
+<div class="flex justify-between text-[#F3EFE6] font-label-mono-sm text-label-mono-sm">
+<span class="text-[#9AA39B]">ACCURACY</span>
+<span class="font-semibold text-[#9AA39B]">58%</span>
+</div>
+<div class="w-full h-1 bg-[#1B2B23] rounded-full overflow-hidden">
+<div class="h-full bg-[#CFE86A]" style="width: 58%"></div>
+</div>
+</div>
+</button>
+<!-- 8. Quantitative Aptitude (Unselected) -->
+<button class="module-card group text-left p-4 rounded bg-[#131E19] border border-[#23342B] hover:border-[#9AA39B]/50 transition-all relative flex flex-col justify-between h-32 select-none" data-module="Aptitude" type="button">
+<div class="flex justify-between items-start">
+<div>
+<div class="font-body-md text-body-md font-semibold text-[#F3EFE6] group-hover:text-[#F26B43] transition-colors">Aptitude</div>
+<div class="font-label-mono-sm text-label-mono-sm text-[#9AA39B] mt-0.5">95 QUESTIONS</div>
+</div>
+<div class="check-box w-5 h-5 rounded border border-[#2B3C33] bg-[#0F1A15] flex items-center justify-center">
+<span class="material-symbols-outlined text-[14px] opacity-0 text-[#0B1611]">check</span>
+</div>
+</div>
+<div class="w-full space-y-1 mt-auto">
+<div class="flex justify-between text-[#F3EFE6] font-label-mono-sm text-label-mono-sm">
+<span class="text-[#9AA39B]">STATUS</span>
+<span class="font-mono text-[#9AA39B]">UNATTEMPTED</span>
+</div>
+<div class="w-full h-1 bg-[#1B2B23] rounded-full overflow-hidden">
+<div class="h-full bg-[#1B2B23]" style="width: 0%"></div>
+</div>
+</div>
+</button>
+</div>
+</section>
+<!-- SECTION 02: TARGET DIFFICULTY -->
+<section class="bg-[#131E19] p-6 rounded-lg border border-[#23342B]">
+<div class="flex items-baseline justify-between mb-4 pb-2 border-b border-[#23342B]">
+<div class="flex items-center gap-3">
+<span class="font-label-mono-sm text-label-mono-sm text-[#F26B43] font-bold">02 // DIFFICULTY</span>
+<h2 class="font-headline-sm text-headline-sm text-[#F3EFE6] font-serif">Target difficulty</h2>
+</div>
+<span class="font-label-mono-sm text-label-mono-sm text-[#9AA39B]">ADAPTIVE WEIGHTING</span>
+</div>
+<div class="grid grid-cols-1 md:grid-cols-3 gap-3" id="difficulty-group">
+<!-- Easy -->
+<button class="difficulty-card text-left p-4 rounded border border-[#23342B] bg-[#131E19] hover:border-[#9AA39B]/50 transition-all select-none" data-diff="Easy" data-rate="60" type="button">
+<div class="flex justify-between items-center mb-1">
+<span class="font-body-md text-body-md font-bold text-[#F3EFE6]">Tier 1: Easy</span>
+<span class="w-2 h-2 rounded-full border border-[#2B3C33] bg-transparent indicator"></span>
+</div>
+<p class="font-body-sm text-body-sm text-[#9AA39B] line-clamp-2">Fundamental syntax, standard concepts &amp; direct logic flow.</p>
+</button>
+<!-- Medium (Selected) -->
+<button class="difficulty-card text-left p-4 rounded border-[1.5px] border-[#F26B43] bg-[#182820] transition-all relative select-none" data-diff="Medium" data-rate="75" type="button">
+<div class="flex justify-between items-center mb-1">
+<span class="font-body-md text-body-md font-bold text-[#F3EFE6]">Tier 2: Medium</span>
+<span class="w-2 h-2 rounded-full bg-[#F26B43] indicator"></span>
+</div>
+<p class="font-body-sm text-body-sm text-[#9AA39B] line-clamp-2">Standard campus placement &amp; service company patterns.</p>
+</button>
+<!-- Hard -->
+<button class="difficulty-card text-left p-4 rounded border border-[#23342B] bg-[#131E19] hover:border-[#9AA39B]/50 transition-all select-none" data-diff="Hard" data-rate="90" type="button">
+<div class="flex justify-between items-center mb-1">
+<span class="font-body-md text-body-md font-bold text-[#F3EFE6]">Tier 3: Hard</span>
+<span class="w-2 h-2 rounded-full border border-[#2B3C33] bg-transparent indicator"></span>
+</div>
+<p class="font-body-sm text-body-sm text-[#9AA39B] line-clamp-2">Product tier algorithmic depth, complexity constraints &amp; edge cases.</p>
+</button>
+</div>
+</section>
+<!-- SECTION 03: QUESTION VOLUME -->
+<section class="bg-[#131E19] p-6 rounded-lg border border-[#23342B]">
+<div class="flex items-baseline justify-between mb-4 pb-2 border-b border-[#23342B]">
+<div class="flex items-center gap-3">
+<span class="font-label-mono-sm text-label-mono-sm text-[#F26B43] font-bold">03 // VOLUME</span>
+<h2 class="font-headline-sm text-headline-sm text-[#F3EFE6] font-serif">Question volume &amp; pacing</h2>
+</div>
+<span class="font-label-mono-sm text-label-mono-sm text-[#9AA39B]">EST. 75s / ITEM</span>
+</div>
+<div class="flex flex-col sm:flex-row items-center justify-between gap-4">
+<!-- Quick select buttons -->
+<div class="flex items-center gap-2 w-full sm:w-auto" id="quick-picks">
+<button class="vol-btn flex-1 sm:flex-initial px-4 py-2 border border-[#23342B] bg-[#131E19] rounded text-[#9AA39B] font-label-mono-md text-label-mono-md hover:border-[#9AA39B]/50 hover:text-[#F3EFE6] transition-all" data-count="10" type="button">
+                10 Qs
+              </button>
+<button class="vol-btn flex-1 sm:flex-initial px-4 py-2 border-[1.5px] border-[#F26B43] bg-[#182820] font-bold rounded text-[#F3EFE6] font-label-mono-md text-label-mono-md transition-all" data-count="20" type="button">
+                20 Qs
+              </button>
+<button class="vol-btn flex-1 sm:flex-initial px-4 py-2 border border-[#23342B] bg-[#131E19] rounded text-[#9AA39B] font-label-mono-md text-label-mono-md hover:border-[#9AA39B]/50 hover:text-[#F3EFE6] transition-all" data-count="30" type="button">
+                30 Qs
+              </button>
+</div>
+<!-- Custom Stepper -->
+<div class="flex items-center border border-[#23342B] rounded bg-[#131E19] p-1">
+<button class="w-8 h-8 rounded flex items-center justify-center text-[#9AA39B] hover:text-[#F3EFE6] hover:bg-[#1B2B23] transition-colors" id="step-dec" type="button">
+<span class="material-symbols-outlined text-[18px]">remove</span>
+</button>
+<div class="w-14 text-center font-label-mono-lg text-label-mono-lg font-bold text-[#F3EFE6]" id="custom-display">20</div>
+<button class="w-8 h-8 rounded flex items-center justify-center text-[#9AA39B] hover:text-[#F3EFE6] hover:bg-[#1B2B23] transition-colors" id="step-inc" type="button">
+<span class="material-symbols-outlined text-[18px]">add</span>
+</button>
+</div>
+</div>
+</section>
+</div>
+<!-- Right Column: Archival Summary Receipt (~35% -> 4 cols) -->
+<div class="lg:col-span-4 lg:sticky lg:top-20">
+<div class="bg-[#131E19] p-6 rounded-lg border border-[#2B3C33] shadow-sm relative">
+<!-- Top subtle receipt header line -->
+<div class="flex items-center justify-between pb-3 border-b border-[#23342B] mb-5">
+<div>
+<span class="font-label-mono-sm text-label-mono-sm text-[#F26B43] font-bold">04 // SPECIFICATION</span>
+<h3 class="font-headline-md text-headline-md font-serif italic text-[#F3EFE6] mt-0.5">Your quiz</h3>
+</div>
+<div class="w-8 h-8 rounded border border-[#23342B] bg-[#0F1A15] flex items-center justify-center text-[#9AA39B]">
+<span class="material-symbols-outlined text-[18px]">receipt_long</span>
+</div>
+</div>
+<!-- Receipt Details Rows -->
+<dl class="space-y-4 mb-6">
+<div class="flex justify-between items-start pb-3 border-b border-[#23342B]/60">
+<dt class="font-body-sm text-body-sm text-[#9AA39B]">Modules</dt>
+<dd class="text-right">
+<span class="font-body-sm text-body-sm font-semibold text-[#F3EFE6] block" id="summary-modules">DSA, DBMS, Networks</span>
+<span class="font-label-mono-sm text-label-mono-sm text-[#9AA39B]" id="summary-count">3 modules enabled</span>
+</dd>
+</div>
+<div class="flex justify-between items-center pb-3 border-b border-[#23342B]/60">
+<dt class="font-body-sm text-body-sm text-[#9AA39B]">Target tier</dt>
+<dd class="font-label-mono-md text-label-mono-md font-semibold text-[#F3EFE6]" id="summary-diff">MEDIUM TIER</dd>
+</div>
+<div class="flex justify-between items-center pb-3 border-b border-[#23342B]/60">
+<dt class="font-body-sm text-body-sm text-[#9AA39B]">Problem count</dt>
+<dd class="font-label-mono-md text-label-mono-md font-semibold text-[#F3EFE6]" id="summary-volume">20 QUESTIONS</dd>
+</div>
+<div class="flex justify-between items-baseline pb-3 border-b border-[#23342B]/60">
+<dt class="font-body-sm text-body-sm text-[#9AA39B]">Time limit</dt>
+<dd class="text-right">
+<span class="font-label-mono-lg text-headline-sm font-bold text-[#F26B43] tracking-tight" id="summary-time">25:00</span>
+<span class="block font-label-mono-sm text-label-mono-sm text-[#9AA39B]">MINUTES:SECONDS</span>
+</dd>
+</div>
+<div class="flex justify-between items-center pb-3 border-b border-[#23342B]/60">
+<dt class="font-body-sm text-body-sm text-[#9AA39B]">Score cutoff</dt>
+<dd class="font-label-mono-md text-label-mono-md text-[#CFE86A] font-bold" id="summary-cutoff">75% (15/20)</dd>
+</div>
+</dl>
+<!-- Disclaimer / Instruction -->
+<div class="p-3 bg-[#0B1611] rounded border border-[#1F2D26] mb-6 flex items-start gap-2.5">
+<span class="material-symbols-outlined text-[16px] text-[#9AA39B] shrink-0 mt-0.5">timer</span>
+<p class="font-label-mono-sm text-label-mono-sm text-[#9AA39B] leading-tight">
+              Test clock starts immediately on launch. Unanswered prompts are evaluated at cutoff.
+            </p>
+</div>
+<!-- Primary CTA Button -->
+<button class="w-full py-3.5 px-4 bg-[#F26B43] hover:bg-[#ff825c] active:bg-[#d95630] text-[#0B1611] font-body-md text-body-md font-bold rounded transition-all flex items-center justify-center gap-2 group shadow-sm" id="start-quiz-btn" type="button">
+<span>Begin quiz</span>
+<span class="material-symbols-outlined text-[18px] group-hover:translate-x-1 transition-transform">arrow_forward</span>
+</button>
+<!-- Secondary Actions -->
+<div class="flex items-center justify-between mt-4 px-1">
+<button class="font-label-mono-sm text-label-mono-sm text-[#9AA39B] hover:text-[#F3EFE6] transition-colors" id="reset-defaults-btn" type="button">
+              Reset defaults
+            </button>
+<button class="font-label-mono-sm text-label-mono-sm text-[#9AA39B] hover:text-[#F26B43] transition-colors flex items-center gap-1" id="save-preset-btn" type="button">
+<span class="material-symbols-outlined text-[13px]">bookmark</span>
+<span>Save preset</span>
+</button>
+</div>
+</div>
+<!-- Archival Student Benchmarking Plaque -->
+<div class="mt-4 p-4 rounded border border-[#23342B] bg-[#131E19] flex items-center gap-3">
+<div class="w-8 h-8 rounded-full bg-[#1A2E1E] text-[#CFE86A] border border-[#23342B] flex items-center justify-center font-bold text-label-mono-sm">
+            CSE
+          </div>
+<div class="flex-1 min-w-0">
+<div class="font-label-mono-sm text-label-mono-sm text-[#9AA39B] uppercase">Placement Index</div>
+<div class="font-body-sm text-body-sm text-[#F3EFE6] font-medium truncate">Tier-1 Company Benchmark: Ready</div>
+</div>
+<span class="material-symbols-outlined text-[16px] text-[#CFE86A]">verified</span>
+</div>
+</div>
+</div>
+</div>
+</div>
+<script>
+  (function initPracticeConfig() {
+    let selectedModules = ['DSA', 'DBMS', 'Networks'];
+    let selectedDifficulty = 'Medium';
+    let questionCount = 20;
+
+    const moduleCards = document.querySelectorAll('.module-card');
+    const diffCards = document.querySelectorAll('.difficulty-card');
+    const volButtons = document.querySelectorAll('.vol-btn');
+    const customDisplay = document.getElementById('custom-display');
+    const stepDec = document.getElementById('step-dec');
+    const stepInc = document.getElementById('step-inc');
+
+    const summaryModules = document.getElementById('summary-modules');
+    const summaryCount = document.getElementById('summary-count');
+    const summaryDiff = document.getElementById('summary-diff');
+    const summaryVolume = document.getElementById('summary-volume');
+    const summaryTime = document.getElementById('summary-time');
+    const summaryCutoff = document.getElementById('summary-cutoff');
+    const selectedCountBadge = document.getElementById('selected-count-badge');
+    const resetBtn = document.getElementById('reset-defaults-btn');
+    const startBtn = document.getElementById('start-quiz-btn');
+
+    function updateSummary() {
+      // Modules summary
+      if (selectedModules.length === 0) {
+        summaryModules.textContent = 'None selected';
+        summaryCount.textContent = 'Select at least 1 module';
+      } else {
+        summaryModules.textContent = selectedModules.join(', ');
+        summaryCount.textContent = selectedModules.length + ' module' + (selectedModules.length > 1 ? 's' : '') + ' enabled';
+      }
+      selectedCountBadge.textContent = selectedModules.length + ' SELECTED';
+
+      // Difficulty summary
+      summaryDiff.textContent = selectedDifficulty.toUpperCase() + ' TIER';
+
+      // Volume summary
+      summaryVolume.textContent = questionCount + ' QUESTIONS';
+      customDisplay.textContent = questionCount;
+
+      // Calculate time: 75 seconds per question
+      const totalSeconds = questionCount * 75;
+      const mins = Math.floor(totalSeconds / 60);
+      const secs = totalSeconds % 60;
+      summaryTime.textContent = String(mins).padStart(2, '0') + ':' + String(secs).padStart(2, '0');
+
+      // Cutoff calculation based on difficulty
+      let cutoffRatio = 0.75;
+      if (selectedDifficulty === 'Easy') cutoffRatio = 0.60;
+      if (selectedDifficulty === 'Hard') cutoffRatio = 0.85;
+      const passTarget = Math.ceil(questionCount * cutoffRatio);
+      summaryCutoff.textContent = Math.round(cutoffRatio * 100) + '% (' + passTarget + '/' + questionCount + ')';
+
+      // Disable launch if 0 modules selected
+      if (selectedModules.length === 0) {
+        startBtn.disabled = true;
+        startBtn.classList.add('opacity-50', 'cursor-not-allowed');
+      } else {
+        startBtn.disabled = false;
+        startBtn.classList.remove('opacity-50', 'cursor-not-allowed');
+      }
+    }
+
+    // Toggle modules
+    moduleCards.forEach(card => {
+      card.addEventListener('click', () => {
+        const mod = card.getAttribute('data-module');
+        const box = card.querySelector('.check-box');
+        const checkIcon = box.querySelector('.material-symbols-outlined');
+        
+        if (selectedModules.includes(mod)) {
+          selectedModules = selectedModules.filter(m => m !== mod);
+          card.classList.remove('border-[1.5px]', 'border-[#F26B43]', 'bg-[#182820]');
+          card.classList.add('border', 'border-[#23342B]', 'bg-[#131E19]');
+          box.classList.remove('bg-[#F26B43]', 'text-[#0B1611]');
+          box.classList.add('border', 'border-[#2B3C33]', 'bg-[#0F1A15]');
+          checkIcon.classList.add('opacity-0');
+        } else {
+          selectedModules.push(mod);
+          card.classList.add('border-[1.5px]', 'border-[#F26B43]', 'bg-[#182820]');
+          card.classList.remove('border', 'border-[#23342B]', 'bg-[#131E19]');
+          box.classList.add('bg-[#F26B43]', 'text-[#0B1611]');
+          box.classList.remove('border', 'border-[#2B3C33]', 'bg-[#0F1A15]');
+          checkIcon.classList.remove('opacity-0');
+        }
+        updateSummary();
+      });
+    });
+
+    // Difficulty switch
+    diffCards.forEach(card => {
+      card.addEventListener('click', () => {
+        diffCards.forEach(c => {
+          c.classList.remove('border-[1.5px]', 'border-[#F26B43]', 'bg-[#182820]');
+          c.classList.add('border', 'border-[#23342B]', 'bg-[#131E19]');
+          const ind = c.querySelector('.indicator');
+          ind.classList.remove('bg-[#F26B43]');
+          ind.classList.add('border', 'border-[#2B3C33]', 'bg-transparent');
+        });
+
+        card.classList.add('border-[1.5px]', 'border-[#F26B43]', 'bg-[#182820]');
+        card.classList.remove('border', 'border-[#23342B]', 'bg-[#131E19]');
+        const ind = card.querySelector('.indicator');
+        ind.classList.add('bg-[#F26B43]');
+        ind.classList.remove('border', 'border-[#2B3C33]', 'bg-transparent');
+
+        selectedDifficulty = card.getAttribute('data-diff');
+        updateSummary();
+      });
+    });
+
+    // Volume Quick Picks
+    volButtons.forEach(btn => {
+      btn.addEventListener('click', () => {
+        volButtons.forEach(b => {
+          b.classList.remove('border-[1.5px]', 'border-[#F26B43]', 'bg-[#182820]', 'font-bold', 'text-[#F3EFE6]');
+          b.classList.add('border', 'border-[#23342B]', 'bg-[#131E19]', 'text-[#9AA39B]');
+        });
+        btn.classList.add('border-[1.5px]', 'border-[#F26B43]', 'bg-[#182820]', 'font-bold', 'text-[#F3EFE6]');
+        btn.classList.remove('border', 'border-[#23342B]', 'bg-[#131E19]', 'text-[#9AA39B]');
+
+        questionCount = parseInt(btn.getAttribute('data-count'), 10);
+        updateSummary();
+      });
+    });
+
+    // Stepper logic
+    stepDec.addEventListener('click', () => {
+      if (questionCount > 5) {
+        questionCount -= 5;
+        syncQuickPickClasses();
+        updateSummary();
+      }
+    });
+
+    stepInc.addEventListener('click', () => {
+      if (questionCount < 60) {
+        questionCount += 5;
+        syncQuickPickClasses();
+        updateSummary();
+      }
+    });
+
+    function syncQuickPickClasses() {
+      volButtons.forEach(b => {
+        const val = parseInt(b.getAttribute('data-count'), 10);
+        if (val === questionCount) {
+          b.classList.add('border-[1.5px]', 'border-[#F26B43]', 'bg-[#182820]', 'font-bold', 'text-[#F3EFE6]');
+          b.classList.remove('border', 'border-[#23342B]', 'bg-[#131E19]', 'text-[#9AA39B]');
+        } else {
+          b.classList.remove('border-[1.5px]', 'border-[#F26B43]', 'bg-[#182820]', 'font-bold', 'text-[#F3EFE6]');
+          b.classList.add('border', 'border-[#23342B]', 'bg-[#131E19]', 'text-[#9AA39B]');
+        }
+      });
+    }
+
+    // Reset Defaults
+    resetBtn.addEventListener('click', () => {
+      selectedModules = ['DSA', 'DBMS', 'Networks'];
+      selectedDifficulty = 'Medium';
+      questionCount = 20;
+
+      moduleCards.forEach(card => {
+        const mod = card.getAttribute('data-module');
+        const box = card.querySelector('.check-box');
+        const checkIcon = box.querySelector('.material-symbols-outlined');
+        if (selectedModules.includes(mod)) {
+          card.classList.add('border-[1.5px]', 'border-[#F26B43]', 'bg-[#182820]');
+          card.classList.remove('border', 'border-[#23342B]', 'bg-[#131E19]');
+          box.classList.add('bg-[#F26B43]', 'text-[#0B1611]');
+          box.classList.remove('border', 'border-[#2B3C33]', 'bg-[#0F1A15]');
+          checkIcon.classList.remove('opacity-0');
+        } else {
+          card.classList.remove('border-[1.5px]', 'border-[#F26B43]', 'bg-[#182820]');
+          card.classList.add('border', 'border-[#23342B]', 'bg-[#131E19]');
+          box.classList.remove('bg-[#F26B43]', 'text-[#0B1611]');
+          box.classList.add('border', 'border-[#2B3C33]', 'bg-[#0F1A15]');
+          checkIcon.classList.add('opacity-0');
+        }
+      });
+
+      diffCards.forEach(c => {
+        const d = c.getAttribute('data-diff');
+        const ind = c.querySelector('.indicator');
+        if (d === 'Medium') {
+          c.classList.add('border-[1.5px]', 'border-[#F26B43]', 'bg-[#182820]');
+          c.classList.remove('border', 'border-[#23342B]', 'bg-[#131E19]');
+          ind.classList.add('bg-[#F26B43]');
+          ind.classList.remove('border', 'border-[#2B3C33]', 'bg-transparent');
+        } else {
+          c.classList.remove('border-[1.5px]', 'border-[#F26B43]', 'bg-[#182820]');
+          c.classList.add('border', 'border-[#23342B]', 'bg-[#131E19]');
+          ind.classList.remove('bg-[#F26B43]');
+          ind.classList.add('border', 'border-[#2B3C33]', 'bg-transparent');
+        }
+      });
+
+      syncQuickPickClasses();
+      updateSummary();
+    });
+
+    updateSummary();
+  })();
+</script></main></div></div></body></html>

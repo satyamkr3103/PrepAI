@@ -1,0 +1,498 @@
+﻿<!DOCTYPE html>
+
+<html lang="en"><head><meta charset="utf-8"/><meta content="width=device-width, initial-scale=1.0" name="viewport"/><meta content="web_dashboard" name="shell-type"/><link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:opsz,wght,FILL,GRAD@20..48,100..700,0..1,-50..200" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Geist:wght@100..900&amp;family=JetBrains+Mono:wght@100..900&amp;family=Newsreader:wght@100..900&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/><style>@layer base{html,body{margin:0;padding:0;}body{overscroll-behavior:none;}main>:first-child{margin-top:0!important;}main>:last-child{margin-bottom:0!important;}}::-webkit-scrollbar{display:none;}</style><script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script><script id="tailwind-config">tailwind.config={darkMode:"class",theme:{extend:{colors:{"on-primary-fixed":"#3b0900","surface-container-low":"#f7f3ea","outline-variant":"#e1bfb6","on-tertiary-fixed":"#101e19","on-primary-container":"#fffbff","on-secondary":"#ffffff","error":"#ba1a1a","on-secondary-container":"#5a6c00","inverse-on-surface":"#f4f0e7","surface-variant":"#e6e2d9","error-container":"#ffdad6","primary":"#ab2f05","tertiary-fixed":"#d6e6de","on-surface":"#1c1c16","secondary-fixed-dim":"#b9d156","surface-bright":"#fdf9f0","secondary":"#546500","inverse-surface":"#31302b","surface":"#fdf9f0","on-error-container":"#93000a","secondary-container":"#d5ee6f","outline":"#8d7169","surface-container-high":"#ece8df","primary-container":"#cd471f","surface-dim":"#dddad1","primary-fixed":"#ffdbd1","on-primary-fixed-variant":"#872100","surface-container-highest":"#e6e2d9","tertiary-fixed-dim":"#bacac2","on-tertiary-fixed-variant":"#3b4a44","surface-tint":"#ae3108","primary-fixed-dim":"#ffb5a0","on-primary":"#ffffff","background":"#fdf9f0","inverse-primary":"#ffb5a0","on-surface-variant":"#59413b","on-tertiary":"#ffffff","on-error":"#ffffff","tertiary":"#505f59","on-secondary-fixed":"#181e00","surface-container-lowest":"#ffffff","surface-container":"#f1ede5","on-background":"#1c1c16","secondary-fixed":"#d5ee6f","tertiary-container":"#697871","on-secondary-fixed-variant":"#3f4c00","on-tertiary-container":"#f5fff9"},borderRadius:{"DEFAULT":"0.125rem","lg":"0.25rem","xl":"0.5rem","full":"0.75rem"},spacing:{"space-lg":"1.5rem","space-xl":"2rem","gutter":"1rem","margin":"1.5rem","space-xs":"0.25rem","space-md":"1rem","space-sm":"0.5rem"},fontFamily:{"label-mono-sm":["JetBrains Mono"],"body-sm":["Geist"],"display-hero":["Newsreader"],"headline-md":["Newsreader"],"headline-lg":["Newsreader"],"label-mono-md":["JetBrains Mono"],"body-lg":["Geist"],"label-mono-lg":["JetBrains Mono"],"headline-sm":["Newsreader"],"body-md":["Geist"]},fontSize:{"label-mono-sm":["11px",{lineHeight:"15px",letterSpacing:"0.06em",fontWeight:"500"}],"body-sm":["13px",{lineHeight:"19px",fontWeight:"400"}],"display-hero":["56px",{lineHeight:"60px",letterSpacing:"-0.02em",fontWeight:"400"}],"headline-md":["26px",{lineHeight:"32px",letterSpacing:"-0.01em",fontWeight:"500"}],"headline-lg":["36px",{lineHeight:"42px",letterSpacing:"-0.01em",fontWeight:"500"}],"label-mono-md":["12px",{lineHeight:"16px",letterSpacing:"0.05em",fontWeight:"500"}],"body-lg":["16px",{lineHeight:"24px",fontWeight:"400"}],"label-mono-lg":["14px",{lineHeight:"18px",letterSpacing:"0.04em",fontWeight:"500"}],"headline-sm":["22px",{lineHeight:"28px",letterSpacing:"-0.01em",fontWeight:"600"}],"body-md":["14px",{lineHeight:"20px",fontWeight:"400"}]}}}};</script></head><body class="bg-[#F3EFE6] text-on-surface antialiased selection:bg-primary-fixed selection:text-on-primary-fixed"><div class="min-h-screen w-full flex"><aside class="fixed left-0 top-0 h-full w-[240px] bg-[#12201B] border-r border-[#24332D] z-50 flex flex-col justify-between select-none"><div class="flex flex-col"><div class="h-14 px-5 flex items-center border-b border-[#24332D]/70"><div class="flex items-center gap-2 mr-3"><span class="w-2.5 h-2.5 rounded-full bg-[#E4572E]/80 inline-block"></span><span class="w-2.5 h-2.5 rounded-full bg-surface-variant/40 inline-block"></span><span class="w-2.5 h-2.5 rounded-full bg-surface-variant/40 inline-block"></span></div><span class="font-headline-md text-headline-md tracking-tight text-[#E8E5DD] italic font-serif">PrepAI</span></div><nav class="flex flex-col py-3 space-y-0.5" data-active-classes="bg-[#1B2F28] text-[#FFFFFF] border-l-[3px] border-[#E4572E] font-medium pl-[13px]"><a class="group relative flex items-center px-4 py-2 text-[#E8E5DD]/80 hover:text-[#FFFFFF] hover:bg-[#1B2F28]/60 transition-colors font-body-md text-body-md" data-path="dashboard" href="#"><span class="material-symbols-outlined text-[18px] mr-3 text-[#E8E5DD]/70 group-hover:text-[#FFFFFF]">grid_view</span><span>Dashboard</span></a><a class="group relative flex items-center px-4 py-2 text-[#E8E5DD]/80 hover:text-[#FFFFFF] hover:bg-[#1B2F28]/60 transition-colors font-body-md text-body-md" data-path="practice" href="#"><span class="material-symbols-outlined text-[18px] mr-3 text-[#E8E5DD]/70 group-hover:text-[#FFFFFF]">terminal</span><span>Practice</span></a><a class="group relative flex items-center px-4 py-2 text-[#E8E5DD]/80 hover:text-[#FFFFFF] hover:bg-[#1B2F28]/60 transition-colors font-body-md text-body-md" data-path="quiz" href="#"><span class="material-symbols-outlined text-[18px] mr-3 text-[#E8E5DD]/70 group-hover:text-[#FFFFFF]">quiz</span><span>Quiz</span></a><a class="group relative flex items-center px-4 py-2 text-[#E8E5DD]/80 hover:text-[#FFFFFF] hover:bg-[#1B2F28]/60 transition-colors font-body-md text-body-md" data-path="results" href="#"><span class="material-symbols-outlined text-[18px] mr-3 text-[#E8E5DD]/70 group-hover:text-[#FFFFFF]">task_alt</span><span>Results</span></a><a class="group relative flex items-center px-4 py-2 text-[#E8E5DD]/80 hover:text-[#FFFFFF] hover:bg-[#1B2F28]/60 transition-colors font-body-md text-body-md" data-path="analytics" href="#"><span class="material-symbols-outlined text-[18px] mr-3 text-[#E8E5DD]/70 group-hover:text-[#FFFFFF]">insights</span><span>Analytics</span></a><a class="group relative flex items-center justify-between px-4 py-2 text-[#E8E5DD]/80 hover:text-[#FFFFFF] hover:bg-[#1B2F28]/60 transition-colors font-body-md text-body-md" data-path="mock-interview" href="#"><div class="flex items-center"><span class="material-symbols-outlined text-[18px] mr-3 text-[#E8E5DD]/70 group-hover:text-[#FFFFFF]">mic</span><span>Mock Interview</span></div><span class="px-1.5 py-0.5 font-label-mono-sm text-[11px] uppercase text-[#CFE86A] bg-[#24332D] rounded-[2px] tracking-wider">Soon</span></a><a class="group relative flex items-center px-4 py-2 text-[#E8E5DD]/80 hover:text-[#FFFFFF] hover:bg-[#1B2F28]/60 transition-colors font-body-md text-body-md" data-path="settings" href="#"><span class="material-symbols-outlined text-[18px] mr-3 text-[#E8E5DD]/70 group-hover:text-[#FFFFFF]">settings</span><span>Settings</span></a></nav></div><div class="p-3 border-t border-[#24332D]"><div class="p-2 rounded bg-[#162721] border border-[#24332D] flex items-center justify-between"><div class="flex items-center space-x-2.5 overflow-hidden"><div class="w-8 h-8 rounded-full bg-primary flex items-center justify-center shrink-0 border border-outline-variant/30"><span class="font-label-mono-md text-[12px] text-on-primary font-semibold tracking-normal">AK</span></div><div class="flex flex-col min-w-0"><span class="text-[#E8E5DD] font-body-sm text-[13px] font-medium truncate leading-tight">Ananya Kumar</span><span class="text-[#E8E5DD]/60 font-label-mono-sm text-[11px] truncate leading-tight mt-0.5">B.Tech CSE · Final Year</span></div></div><a class="text-[#E8E5DD]/60 hover:text-primary-fixed-dim transition-colors p-1 shrink-0" data-path="logout" href="#" title="Log out"><span class="material-symbols-outlined text-[16px]">logout</span></a></div></div></aside><div class="flex-1 pl-[240px] flex flex-col min-h-screen bg-[#F3EFE6]"><header class="fixed top-0 left-[240px] right-0 h-14 bg-[#F3EFE6]/90 backdrop-blur border-b border-[#D9D3C5] z-40 flex items-center justify-between px-6"><div class="flex items-center space-x-3"><div class="flex items-center bg-[#FAF7F0] border border-[#D9D3C5] rounded px-3 py-1 text-on-surface-variant"><span class="material-symbols-outlined text-[16px] mr-2 text-outline">calendar_today</span><span class="font-body-sm text-[13px] tracking-normal text-on-surface">Wednesday, 24 October 2024</span></div></div><div class="flex items-center space-x-3"><div class="w-8 h-8 rounded-full bg-primary flex items-center justify-center"><span class="material-symbols-outlined text-on-primary text-[18px]">person</span></div></div></header><main class="relative pt-14 flex-1 bg-[#F3EFE6]"><div class="flex flex-col w-full">
+<div class="px-8 py-8 flex flex-col space-y-8 max-w-[1240px] w-full">
+<!-- Sub-header Meta Banner -->
+<div class="flex flex-col space-y-2">
+<div class="flex items-center justify-between">
+<div class="flex items-center space-x-3">
+<span class="font-label-mono-sm text-label-mono-sm uppercase text-tertiary tracking-widest">
+            REPORT_REF // DB-8924-A
+          </span>
+<span class="text-surface-dim">/</span>
+<span class="px-2 py-0.5 bg-surface-container text-on-surface-variant font-label-mono-sm text-label-mono-sm rounded-DEFAULT uppercase tracking-wider">
+            DBMS · MEDIUM · 24 OCT
+          </span>
+<span class="text-surface-dim">/</span>
+<span class="font-label-mono-sm text-label-mono-sm text-tertiary">
+            PROCTOR STATUS: VERIFIED
+          </span>
+</div>
+<div class="flex items-center space-x-2">
+<span class="w-1.5 h-1.5 rounded-full bg-secondary"></span>
+<span class="font-label-mono-sm text-label-mono-sm text-on-surface-variant uppercase tracking-wider">
+            SYNCHRONIZED TO STUDENT TRANSCRIPT
+          </span>
+</div>
+</div>
+<div class="flex items-baseline justify-between pt-1">
+<h1 class="font-headline-lg text-headline-lg text-on-surface tracking-tight">
+          Evaluation Report <span class="italic font-normal font-display-hero text-tertiary">/ Diagnostic Performance Dossier</span>
+</h1>
+<span class="font-label-mono-sm text-label-mono-sm text-tertiary tracking-widest uppercase">
+          BENCHMARK: CAMPUS CS 2024–25
+        </span>
+</div>
+</div>
+<!-- Editorial Hero: Score Statement & Metric Receipt -->
+<div class="grid grid-cols-12 gap-6 items-stretch">
+<!-- Large Score Block -->
+<div class="col-span-12 lg:col-span-6 bg-surface-container-lowest p-8 rounded-lg flex flex-col justify-between">
+<div>
+<div class="flex items-center justify-between">
+<span class="font-label-mono-md text-label-mono-md uppercase text-tertiary tracking-widest">
+              PRIMARY EVALUATION SCORE
+            </span>
+<div class="flex items-center space-x-1.5 bg-secondary-container text-on-secondary-fixed px-2.5 py-1 rounded-DEFAULT">
+<span class="material-symbols-outlined text-[14px]">arrow_upward</span>
+<span class="font-label-mono-sm text-label-mono-sm font-semibold tracking-wider">
+                +13% OVER BASELINE
+              </span>
+</div>
+</div>
+<div class="mt-4 flex items-baseline space-x-3">
+<div class="font-display-hero text-[128px] leading-[116px] tracking-tight font-serif italic text-on-surface select-none">
+              85<span class="text-primary font-body-lg text-[48px] leading-none not-italic align-top ml-1">%</span>
+</div>
+</div>
+</div>
+<div class="pt-6 mt-6">
+<p class="font-headline-sm text-headline-sm text-on-surface leading-snug">
+            13 percentage points above your archival cohort average of 72.0%.
+          </p>
+<p class="font-body-sm text-body-sm text-on-surface-variant mt-2 max-w-md">
+            Candidate demonstrated robust command over Relational Algebra expressions and functional dependency decomposition. Primary degradation occurred within multiversion concurrency edge-cases.
+          </p>
+<div class="mt-6 pt-4 flex items-center space-x-6 text-on-surface-variant font-label-mono-sm text-label-mono-sm">
+<div>
+<span class="text-tertiary block">TARGET PERCENTILE</span>
+<span class="text-on-surface font-label-mono-md text-label-mono-md">TOP 10.0%</span>
+</div>
+<div>
+<span class="text-tertiary block">RELIABILITY INDEX</span>
+<span class="text-on-surface font-label-mono-md text-label-mono-md">0.96 α (HIGH)</span>
+</div>
+<div>
+<span class="text-tertiary block">CREDIT YIELD</span>
+<span class="text-on-surface font-label-mono-md text-label-mono-md">+8.5 UNITS</span>
+</div>
+</div>
+</div>
+</div>
+<!-- Itemized Ledger Receipt -->
+<div class="col-span-12 lg:col-span-6 bg-surface-container-low p-8 rounded-lg flex flex-col justify-between">
+<div class="flex items-center justify-between pb-3">
+<span class="font-label-mono-md text-label-mono-md uppercase tracking-wider text-tertiary">
+            AUDIT BREAKDOWN // RECORD ENTRY
+          </span>
+<span class="font-label-mono-sm text-label-mono-sm text-tertiary uppercase">
+            SCALE: BINARY (1.0/0.0)
+          </span>
+</div>
+<div class="divide-y-0 space-y-0.5 font-body-md text-body-md">
+<div class="py-3 flex items-center justify-between bg-surface-container-lowest px-4 rounded-DEFAULT">
+<span class="font-body-md text-on-surface flex items-center">
+<span class="w-2 h-2 rounded-full bg-on-surface mr-3"></span>
+              Correct Responses
+            </span>
+<span class="font-label-mono-lg text-label-mono-lg font-semibold text-on-surface">17</span>
+</div>
+<div class="py-3 flex items-center justify-between bg-surface-container-lowest px-4 rounded-DEFAULT">
+<span class="font-body-md text-on-surface flex items-center">
+<span class="w-2 h-2 rounded-full bg-primary mr-3"></span>
+              Incorrect Responses
+            </span>
+<span class="font-label-mono-lg text-label-mono-lg font-semibold text-primary">03</span>
+</div>
+<div class="py-3 flex items-center justify-between bg-surface-container-lowest px-4 rounded-DEFAULT">
+<span class="font-body-md text-on-surface-variant flex items-center">
+<span class="w-2 h-2 rounded-full bg-outline-variant mr-3"></span>
+              Unattempted Prompts
+            </span>
+<span class="font-label-mono-lg text-label-mono-lg text-tertiary">00</span>
+</div>
+<div class="py-3 flex items-center justify-between bg-surface-container-lowest px-4 rounded-DEFAULT">
+<span class="font-body-md text-on-surface">Elapsed Time</span>
+<div class="text-right">
+<span class="font-label-mono-lg text-label-mono-lg text-on-surface font-semibold">14m 22s</span>
+<span class="font-label-mono-sm text-label-mono-sm text-tertiary ml-2">/ 25m 00s limit</span>
+</div>
+</div>
+<div class="py-3 flex items-center justify-between bg-surface-container-lowest px-4 rounded-DEFAULT">
+<span class="font-body-md text-on-surface">Cohort Percentile Rank</span>
+<span class="font-label-mono-lg text-label-mono-lg text-on-surface font-semibold">91st Percentile</span>
+</div>
+<div class="py-3 flex items-center justify-between bg-surface-container-lowest px-4 rounded-DEFAULT">
+<span class="font-body-md text-on-surface">Average Pacing Metric</span>
+<span class="font-label-mono-lg text-label-mono-lg text-on-surface">43s / question</span>
+</div>
+</div>
+<div class="pt-4 flex items-center justify-between text-tertiary font-label-mono-sm text-label-mono-sm">
+<span>TIME EXPENDITURE: 57.4% OF ALLOTTED BUFFER</span>
+<span>COMPLETION: OPTIMAL</span>
+</div>
+</div>
+</div>
+<!-- Question Matrix / Question-by-Question Audit Section -->
+<div class="bg-surface-container-lowest p-8 rounded-lg flex flex-col space-y-6">
+<div class="flex flex-col md:flex-row md:items-center justify-between gap-4">
+<div>
+<span class="font-label-mono-md text-label-mono-md text-tertiary uppercase tracking-widest block mb-1">
+            EXAMINATION TELEMETRY
+          </span>
+<h2 class="font-headline-md text-headline-md text-on-surface">
+            Question-by-Question Audit <span class="font-label-mono-sm text-label-mono-sm font-normal text-tertiary ml-2">// 20 PROMPTS</span>
+</h2>
+</div>
+<div class="flex items-center space-x-5 font-label-mono-sm text-label-mono-sm">
+<div class="flex items-center space-x-2">
+<span class="w-3 h-3 bg-inverse-surface rounded-DEFAULT inline-block"></span>
+<span class="text-on-surface">Correct (17)</span>
+</div>
+<div class="flex items-center space-x-2">
+<span class="w-3 h-3 bg-primary rounded-DEFAULT inline-block"></span>
+<span class="text-on-surface">Incorrect (03)</span>
+</div>
+<div class="flex items-center space-x-2">
+<span class="w-3 h-3 bg-surface-container-highest rounded-DEFAULT inline-block"></span>
+<span class="text-tertiary">Skipped (00)</span>
+</div>
+</div>
+</div>
+<!-- Grid of 20 Discrete Question Plaques -->
+<div class="grid grid-cols-5 sm:grid-cols-10 lg:grid-cols-20 gap-2 select-none" id="question-grid">
+<!-- Q01 Correct -->
+<button class="group relative aspect-square bg-inverse-surface rounded-DEFAULT flex flex-col items-center justify-center transition-all hover:ring-2 hover:ring-offset-1 hover:ring-on-surface cursor-pointer" title="Q01: Correct (Relational Algebra · 38s)" type="button">
+<span class="font-label-mono-sm text-label-mono-sm font-semibold text-inverse-on-surface">01</span>
+<span class="absolute -bottom-1 w-1.5 h-1.5 rounded-full bg-secondary-fixed opacity-0 group-hover:opacity-100 transition-opacity"></span>
+</button>
+<!-- Q02 Correct -->
+<button class="group relative aspect-square bg-inverse-surface rounded-DEFAULT flex flex-col items-center justify-center transition-all hover:ring-2 hover:ring-offset-1 hover:ring-on-surface cursor-pointer" title="Q02: Correct (Relational Algebra · 45s)" type="button">
+<span class="font-label-mono-sm text-label-mono-sm font-semibold text-inverse-on-surface">02</span>
+<span class="absolute -bottom-1 w-1.5 h-1.5 rounded-full bg-secondary-fixed opacity-0 group-hover:opacity-100 transition-opacity"></span>
+</button>
+<!-- Q03 Correct -->
+<button class="group relative aspect-square bg-inverse-surface rounded-DEFAULT flex flex-col items-center justify-center transition-all hover:ring-2 hover:ring-offset-1 hover:ring-on-surface cursor-pointer" title="Q03: Correct (Relational Algebra · 29s)" type="button">
+<span class="font-label-mono-sm text-label-mono-sm font-semibold text-inverse-on-surface">03</span>
+<span class="absolute -bottom-1 w-1.5 h-1.5 rounded-full bg-secondary-fixed opacity-0 group-hover:opacity-100 transition-opacity"></span>
+</button>
+<!-- Q04 Incorrect -->
+<button class="group relative aspect-square bg-primary rounded-DEFAULT flex flex-col items-center justify-center transition-all hover:ring-2 hover:ring-offset-1 hover:ring-primary cursor-pointer" title="Q04: Incorrect (Functional Dependencies · 62s)" type="button">
+<span class="font-label-mono-sm text-label-mono-sm font-semibold text-on-primary">04</span>
+<span class="absolute -top-1 w-1.5 h-1.5 rounded-full bg-primary-fixed opacity-100"></span>
+</button>
+<!-- Q05 Correct -->
+<button class="group relative aspect-square bg-inverse-surface rounded-DEFAULT flex flex-col items-center justify-center transition-all hover:ring-2 hover:ring-offset-1 hover:ring-on-surface cursor-pointer" title="Q05: Correct (Normalization · 34s)" type="button">
+<span class="font-label-mono-sm text-label-mono-sm font-semibold text-inverse-on-surface">05</span>
+</button>
+<!-- Q06 Correct -->
+<button class="group relative aspect-square bg-inverse-surface rounded-DEFAULT flex flex-col items-center justify-center transition-all hover:ring-2 hover:ring-offset-1 hover:ring-on-surface cursor-pointer" title="Q06: Correct (Relational Algebra · 41s)" type="button">
+<span class="font-label-mono-sm text-label-mono-sm font-semibold text-inverse-on-surface">06</span>
+</button>
+<!-- Q07 Correct -->
+<button class="group relative aspect-square bg-inverse-surface rounded-DEFAULT flex flex-col items-center justify-center transition-all hover:ring-2 hover:ring-offset-1 hover:ring-on-surface cursor-pointer" title="Q07: Correct (Normalization · 51s)" type="button">
+<span class="font-label-mono-sm text-label-mono-sm font-semibold text-inverse-on-surface">07</span>
+</button>
+<!-- Q08 Correct -->
+<button class="group relative aspect-square bg-inverse-surface rounded-DEFAULT flex flex-col items-center justify-center transition-all hover:ring-2 hover:ring-offset-1 hover:ring-on-surface cursor-pointer" title="Q08: Correct (B-Tree Fanout · 44s)" type="button">
+<span class="font-label-mono-sm text-label-mono-sm font-semibold text-inverse-on-surface">08</span>
+</button>
+<!-- Q09 Incorrect -->
+<button class="group relative aspect-square bg-primary rounded-DEFAULT flex flex-col items-center justify-center transition-all hover:ring-2 hover:ring-offset-1 hover:ring-primary cursor-pointer" title="Q09: Incorrect (B+ Tree Split Logic · 78s)" type="button">
+<span class="font-label-mono-sm text-label-mono-sm font-semibold text-on-primary">09</span>
+<span class="absolute -top-1 w-1.5 h-1.5 rounded-full bg-primary-fixed opacity-100"></span>
+</button>
+<!-- Q10 Correct -->
+<button class="group relative aspect-square bg-inverse-surface rounded-DEFAULT flex flex-col items-center justify-center transition-all hover:ring-2 hover:ring-offset-1 hover:ring-on-surface cursor-pointer" title="Q10: Correct (Indexing · 32s)" type="button">
+<span class="font-label-mono-sm text-label-mono-sm font-semibold text-inverse-on-surface">10</span>
+</button>
+<!-- Q11 Correct -->
+<button class="group relative aspect-square bg-inverse-surface rounded-DEFAULT flex flex-col items-center justify-center transition-all hover:ring-2 hover:ring-offset-1 hover:ring-on-surface cursor-pointer" title="Q11: Correct (Normalization · 39s)" type="button">
+<span class="font-label-mono-sm text-label-mono-sm font-semibold text-inverse-on-surface">11</span>
+</button>
+<!-- Q12 Correct -->
+<button class="group relative aspect-square bg-inverse-surface rounded-DEFAULT flex flex-col items-center justify-center transition-all hover:ring-2 hover:ring-offset-1 hover:ring-on-surface cursor-pointer" title="Q12: Correct (Relational Algebra · 30s)" type="button">
+<span class="font-label-mono-sm text-label-mono-sm font-semibold text-inverse-on-surface">12</span>
+</button>
+<!-- Q13 Correct -->
+<button class="group relative aspect-square bg-inverse-surface rounded-DEFAULT flex flex-col items-center justify-center transition-all hover:ring-2 hover:ring-offset-1 hover:ring-on-surface cursor-pointer" title="Q13: Correct (BCNF Decomposition · 48s)" type="button">
+<span class="font-label-mono-sm text-label-mono-sm font-semibold text-inverse-on-surface">13</span>
+</button>
+<!-- Q14 Correct -->
+<button class="group relative aspect-square bg-inverse-surface rounded-DEFAULT flex flex-col items-center justify-center transition-all hover:ring-2 hover:ring-offset-1 hover:ring-on-surface cursor-pointer" title="Q14: Correct (Indexing · 28s)" type="button">
+<span class="font-label-mono-sm text-label-mono-sm font-semibold text-inverse-on-surface">14</span>
+</button>
+<!-- Q15 Incorrect -->
+<button class="group relative aspect-square bg-primary rounded-DEFAULT flex flex-col items-center justify-center transition-all hover:ring-2 hover:ring-offset-1 hover:ring-primary cursor-pointer" title="Q15: Incorrect (2PL &amp; Strict ACID · 59s)" type="button">
+<span class="font-label-mono-sm text-label-mono-sm font-semibold text-on-primary">15</span>
+<span class="absolute -top-1 w-1.5 h-1.5 rounded-full bg-primary-fixed opacity-100"></span>
+</button>
+<!-- Q16 Correct -->
+<button class="group relative aspect-square bg-inverse-surface rounded-DEFAULT flex flex-col items-center justify-center transition-all hover:ring-2 hover:ring-offset-1 hover:ring-on-surface cursor-pointer" title="Q16: Correct (ACID Isolation · 36s)" type="button">
+<span class="font-label-mono-sm text-label-mono-sm font-semibold text-inverse-on-surface">16</span>
+</button>
+<!-- Q17 Correct -->
+<button class="group relative aspect-square bg-inverse-surface rounded-DEFAULT flex flex-col items-center justify-center transition-all hover:ring-2 hover:ring-offset-1 hover:ring-on-surface cursor-pointer" title="Q17: Correct (Relational Division · 50s)" type="button">
+<span class="font-label-mono-sm text-label-mono-sm font-semibold text-inverse-on-surface">17</span>
+</button>
+<!-- Q18 Correct -->
+<button class="group relative aspect-square bg-inverse-surface rounded-DEFAULT flex flex-col items-center justify-center transition-all hover:ring-2 hover:ring-offset-1 hover:ring-on-surface cursor-pointer" title="Q18: Correct (Clustered Indexing · 41s)" type="button">
+<span class="font-label-mono-sm text-label-mono-sm font-semibold text-inverse-on-surface">18</span>
+</button>
+<!-- Q19 Correct -->
+<button class="group relative aspect-square bg-inverse-surface rounded-DEFAULT flex flex-col items-center justify-center transition-all hover:ring-2 hover:ring-offset-1 hover:ring-on-surface cursor-pointer" title="Q19: Correct (Deadlock Detection · 35s)" type="button">
+<span class="font-label-mono-sm text-label-mono-sm font-semibold text-inverse-on-surface">19</span>
+</button>
+<!-- Q20 Correct -->
+<button class="group relative aspect-square bg-inverse-surface rounded-DEFAULT flex flex-col items-center justify-center transition-all hover:ring-2 hover:ring-offset-1 hover:ring-on-surface cursor-pointer" title="Q20: Correct (Lossless Join Property · 42s)" type="button">
+<span class="font-label-mono-sm text-label-mono-sm font-semibold text-inverse-on-surface">20</span>
+</button>
+</div>
+<!-- Micro Audit Ribbon / Inspect prompt on hover -->
+<div class="bg-surface-container-low p-4 rounded-DEFAULT flex items-center justify-between text-on-surface-variant font-body-sm text-body-sm" id="audit-indicator-bar">
+<div class="flex items-center space-x-3">
+<span class="material-symbols-outlined text-[18px] text-tertiary">info</span>
+<span>Click any block to inspect candidate response versus gold-standard canonical solution.</span>
+</div>
+<div class="font-label-mono-sm text-label-mono-sm text-tertiary uppercase tracking-wider">
+          ERRORS LOCALIZED TO: MODULES 02, 03, 04
+        </div>
+</div>
+</div>
+<!-- Archival Topic Mastery Split & Weakness Diagnostic -->
+<div class="grid grid-cols-12 gap-6 items-stretch">
+<!-- Topic Mastery Dossier -->
+<div class="col-span-12 lg:col-span-7 bg-surface-container-lowest p-8 rounded-lg flex flex-col justify-between">
+<div>
+<div class="flex items-center justify-between pb-4">
+<div>
+<span class="font-label-mono-md text-label-mono-md uppercase tracking-widest text-tertiary block mb-1">
+                CURRICULUM DECOMPOSITION
+              </span>
+<h3 class="font-headline-sm text-headline-sm text-on-surface">
+                Topic Mastery Breakdown
+              </h3>
+</div>
+<span class="font-label-mono-sm text-label-mono-sm text-tertiary uppercase">
+              WEIGHT: ACCREDITED
+            </span>
+</div>
+<!-- Ledger Table -->
+<div class="space-y-4 pt-2">
+<!-- Topic 1 -->
+<div class="bg-surface-container-low p-4 rounded-DEFAULT">
+<div class="flex justify-between items-baseline mb-2">
+<div class="flex items-center space-x-2">
+<span class="font-label-mono-sm text-label-mono-sm text-tertiary">MOD_01</span>
+<span class="font-body-md text-body-md font-medium text-on-surface">Relational Algebra &amp; Tuple Calculus</span>
+</div>
+<div class="flex items-center space-x-3">
+<span class="font-label-mono-md text-label-mono-md text-on-surface font-semibold">6/6</span>
+<span class="px-2 py-0.5 bg-inverse-surface text-secondary-fixed font-label-mono-sm text-label-mono-sm rounded-DEFAULT">100%</span>
+</div>
+</div>
+<div class="w-full bg-surface-container-highest h-1 rounded-full overflow-hidden">
+<div class="bg-secondary h-full rounded-full" style="width: 100%"></div>
+</div>
+<div class="mt-2 flex justify-between font-label-mono-sm text-label-mono-sm text-tertiary">
+<span>Natural Joins, Division Operator, Equi-Join Trees</span>
+<span>MASTERY: LEVEL 4</span>
+</div>
+</div>
+<!-- Topic 2 -->
+<div class="bg-surface-container-low p-4 rounded-DEFAULT">
+<div class="flex justify-between items-baseline mb-2">
+<div class="flex items-center space-x-2">
+<span class="font-label-mono-sm text-label-mono-sm text-tertiary">MOD_02</span>
+<span class="font-body-md text-body-md font-medium text-on-surface">Normalization (1NF → BCNF) &amp; Functional Dep.</span>
+</div>
+<div class="flex items-center space-x-3">
+<span class="font-label-mono-md text-label-mono-md text-on-surface font-semibold">5/6</span>
+<span class="px-2 py-0.5 bg-surface-container text-on-surface-variant font-label-mono-sm text-label-mono-sm rounded-DEFAULT">83.3%</span>
+</div>
+</div>
+<div class="w-full bg-surface-container-highest h-1 rounded-full overflow-hidden">
+<div class="bg-inverse-surface h-full rounded-full" style="width: 83.3%"></div>
+</div>
+<div class="mt-2 flex justify-between font-label-mono-sm text-label-mono-sm text-tertiary">
+<span>Lossless Dependency Preservation, Canonical Cover</span>
+<span>MASTERY: LEVEL 3</span>
+</div>
+</div>
+<!-- Topic 3 -->
+<div class="bg-surface-container-low p-4 rounded-DEFAULT">
+<div class="flex justify-between items-baseline mb-2">
+<div class="flex items-center space-x-2">
+<span class="font-label-mono-sm text-label-mono-sm text-tertiary">MOD_03</span>
+<span class="font-body-md text-body-md font-medium text-on-surface">Indexing Structures &amp; B+ Trees</span>
+</div>
+<div class="flex items-center space-x-3">
+<span class="font-label-mono-md text-label-mono-md text-on-surface font-semibold">4/5</span>
+<span class="px-2 py-0.5 bg-surface-container text-on-surface-variant font-label-mono-sm text-label-mono-sm rounded-DEFAULT">80.0%</span>
+</div>
+</div>
+<div class="w-full bg-surface-container-highest h-1 rounded-full overflow-hidden">
+<div class="bg-inverse-surface h-full rounded-full" style="width: 80%"></div>
+</div>
+<div class="mt-2 flex justify-between font-label-mono-sm text-label-mono-sm text-tertiary">
+<span>Height Calculation, Root Splitting, Sparse Indices</span>
+<span>MASTERY: LEVEL 3</span>
+</div>
+</div>
+<!-- Topic 4 -->
+<div class="bg-surface-container-low p-4 rounded-DEFAULT">
+<div class="flex justify-between items-baseline mb-2">
+<div class="flex items-center space-x-2">
+<span class="font-label-mono-sm text-label-mono-sm text-primary">MOD_04</span>
+<span class="font-body-md text-body-md font-medium text-on-surface">Concurrency Control &amp; ACID Guarantees</span>
+</div>
+<div class="flex items-center space-x-3">
+<span class="font-label-mono-md text-label-mono-md text-primary font-semibold">2/3</span>
+<span class="px-2 py-0.5 bg-primary-fixed text-on-primary-fixed font-label-mono-sm text-label-mono-sm rounded-DEFAULT">66.6%</span>
+</div>
+</div>
+<div class="w-full bg-surface-container-highest h-1 rounded-full overflow-hidden">
+<div class="bg-primary h-full rounded-full" style="width: 66.6%"></div>
+</div>
+<div class="mt-2 flex justify-between font-label-mono-sm text-label-mono-sm text-primary">
+<span>Strict 2PL, Cascading Rollback Prevention, Conflict Serializability</span>
+<span>ATTENTION REQUIRED</span>
+</div>
+</div>
+</div>
+</div>
+<div class="pt-6 mt-4 flex items-center justify-between text-tertiary font-label-mono-sm text-label-mono-sm">
+<span>ALGORITHM CONFIDENCE: 94.2%</span>
+<span>CURATOR: DR. S. BANERJEE, ACM-SIGMOD</span>
+</div>
+</div>
+<!-- Specific Diagnostic Notes on Error Archetypes -->
+<div class="col-span-12 lg:col-span-5 bg-surface-container-low p-8 rounded-lg flex flex-col justify-between">
+<div>
+<span class="font-label-mono-md text-label-mono-md uppercase tracking-widest text-tertiary block mb-1">
+            REMEDIATION PROTOCOL
+          </span>
+<h3 class="font-headline-sm text-headline-sm text-on-surface">
+            Vulnerability Analysis
+          </h3>
+<p class="font-body-sm text-body-sm text-on-surface-variant mt-2">
+            Archival cross-check against campus placement rounds (TCS Digital, Microsoft Core, Oracle Server Technology) highlights two distinct pattern gaps:
+          </p>
+<div class="mt-6 space-y-4">
+<!-- Critical Finding 1 -->
+<div class="bg-surface-container-lowest p-4 rounded-DEFAULT flex flex-col space-y-2">
+<div class="flex items-center justify-between">
+<span class="font-label-mono-sm text-label-mono-sm text-primary font-semibold tracking-wider">
+                  ERROR INCIDENT: PROMPT #15
+                </span>
+<span class="font-label-mono-sm text-label-mono-sm text-tertiary">2PL PROTOCOL</span>
+</div>
+<h4 class="font-body-md text-body-md font-medium text-on-surface">
+                Strict Two-Phase Locking vs Rigorous 2PL
+              </h4>
+<p class="font-body-sm text-body-sm text-on-surface-variant leading-relaxed">
+                Candidate incorrectly selected shared lock release timing during shrinking phase. Under Strict 2PL, exclusive locks are retained until commit, but shared locks may be released early.
+              </p>
+</div>
+<!-- Critical Finding 2 -->
+<div class="bg-surface-container-lowest p-4 rounded-DEFAULT flex flex-col space-y-2">
+<div class="flex items-center justify-between">
+<span class="font-label-mono-sm text-label-mono-sm text-primary font-semibold tracking-wider">
+                  ERROR INCIDENT: PROMPT #09
+                </span>
+<span class="font-label-mono-sm text-label-mono-sm text-tertiary">INDEX FANOUT</span>
+</div>
+<h4 class="font-body-md text-body-md font-medium text-on-surface">
+                B+ Tree Node Split Key Promotion
+              </h4>
+<p class="font-body-sm text-body-sm text-on-surface-variant leading-relaxed">
+                Failed to duplicate key to parent on leaf overflow. B+ trees retain keys in leaves whereas standard B-trees push keys upward exclusively.
+              </p>
+</div>
+</div>
+</div>
+<div class="mt-6 pt-4 bg-surface-container p-3 rounded-DEFAULT flex items-center justify-between text-on-surface-variant">
+<div class="flex items-center space-x-2">
+<span class="material-symbols-outlined text-[16px] text-primary">bookmark_manager</span>
+<span class="font-label-mono-sm text-label-mono-sm font-medium">RECOVERY DRILL SCHEDULED</span>
+</div>
+<span class="font-label-mono-sm text-label-mono-sm text-tertiary">3 TOPICS · 15 MINS</span>
+</div>
+</div>
+</div>
+<!-- Editorial Action Bar & Terminal Controls -->
+<div class="bg-surface-container-lowest p-6 rounded-lg flex flex-col sm:flex-row items-center justify-between gap-4">
+<div class="flex items-center space-x-4">
+<a class="px-5 py-2.5 bg-primary text-on-primary font-body-md text-body-md font-medium rounded-DEFAULT hover:opacity-95 transition-opacity flex items-center shadow-sm" href="#">
+<span>Review Answers</span>
+<span class="material-symbols-outlined text-[18px] ml-2">arrow_forward</span>
+</a>
+<a class="px-5 py-2.5 bg-surface-container-low text-on-surface font-body-md text-body-md font-medium rounded-DEFAULT hover:bg-surface-container transition-colors flex items-center" href="#">
+<span class="material-symbols-outlined text-[18px] mr-2 text-tertiary">refresh</span>
+<span>Start Another Quiz</span>
+</a>
+</div>
+<div class="flex items-center space-x-6">
+<a class="font-body-sm text-body-sm text-tertiary hover:text-on-surface underline underline-offset-4 transition-colors" href="#">
+          Download PDF Transcript (Signed)
+        </a>
+<span class="text-surface-dim">/</span>
+<a class="font-body-sm text-body-sm text-on-surface font-medium hover:text-primary transition-colors flex items-center" href="#">
+<span>Back to Dashboard</span>
+<span class="material-symbols-outlined text-[14px] ml-1">chevron_right</span>
+</a>
+</div>
+</div>
+</div>
+</div>
+<script>
+  // Simple micro-interaction for question matrix inspection
+  document.querySelectorAll('#question-grid button').forEach((btn, idx) => {
+    btn.addEventListener('mouseenter', () => {
+      const qNum = String(idx + 1).padStart(2, '0');
+      const isIncorrect = [4, 9, 15].includes(idx + 1);
+      const indicator = document.getElementById('audit-indicator-bar');
+      if (indicator) {
+        if (isIncorrect) {
+          indicator.innerHTML = `
+            <div class="flex items-center space-x-3 text-primary font-medium">
+              <span class="material-symbols-outlined text-[18px]">cancel</span>
+              <span>Question #${qNum} — Candidate incorrect. Canonical review ready. Click to inspect breakdown.</span>
+            </div>
+            <div class="font-label-mono-sm text-label-mono-sm uppercase text-primary tracking-wider">
+              FLAGGED: HIGH SENSITIVITY
+            </div>
+          `;
+        } else {
+          indicator.innerHTML = `
+            <div class="flex items-center space-x-3 text-on-surface">
+              <span class="material-symbols-outlined text-[18px] text-secondary">check_circle</span>
+              <span>Question #${qNum} — Confirmed optimal solution recorded. Latency within nominal bounds.</span>
+            </div>
+            <div class="font-label-mono-sm text-label-mono-sm uppercase text-tertiary tracking-wider">
+              VALIDATED 1.0 PTS
+            </div>
+          `;
+        }
+      }
+    });
+
+    btn.addEventListener('mouseleave', () => {
+      const indicator = document.getElementById('audit-indicator-bar');
+      if (indicator) {
+        indicator.innerHTML = `
+          <div class="flex items-center space-x-3">
+            <span class="material-symbols-outlined text-[18px] text-tertiary">info</span>
+            <span>Click any block to inspect candidate response versus gold-standard canonical solution.</span>
+          </div>
+          <div class="font-label-mono-sm text-label-mono-sm text-tertiary uppercase tracking-wider">
+            ERRORS LOCALIZED TO: MODULES 02, 03, 04
+          </div>
+        `;
+      }
+    });
+  });
+</script></main></div></div></body></html>

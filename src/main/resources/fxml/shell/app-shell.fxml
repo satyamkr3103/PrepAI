@@ -1,0 +1,108 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<?import javafx.geometry.Insets?>
+<?import javafx.scene.control.*?>
+<?import javafx.scene.layout.*?>
+
+<BorderPane xmlns="http://javafx.com/javafx/21" xmlns:fx="http://javafx.com/fxml/1"
+            fx:controller="com.prepai.controller.shell.AppShellController"
+            prefWidth="1440.0" prefHeight="900.0" minWidth="1280.0" minHeight="800.0">
+
+    <left>
+        <VBox fx:id="sidebar" styleClass="sidebar" spacing="0.0">
+            <VBox spacing="4.0">
+                <padding>
+                    <Insets top="24.0" right="20.0" bottom="24.0" left="20.0"/>
+                </padding>
+                <Label text="PrepAI" styleClass="sidebar-brand-title"/>
+                <Label text="INTERVIEW LAB" styleClass="sidebar-brand-sub"/>
+            </VBox>
+
+            <VBox spacing="4.0" VBox.vgrow="ALWAYS">
+                <Button fx:id="navDashboard" text="Dashboard" maxWidth="Infinity"
+                        styleClass="sidebar-nav-item, sidebar-nav-item-active"
+                        onAction="#onDashboardClick"/>
+
+                <Button fx:id="navPractice" text="Practice" maxWidth="Infinity"
+                        styleClass="sidebar-nav-item"
+                        onAction="#onPracticeClick"/>
+
+                <Button fx:id="navHistory" text="Past Attempts" maxWidth="Infinity"
+                        styleClass="sidebar-nav-item"
+                        onAction="#onHistoryClick"/>
+
+                <Button fx:id="navAnalytics" text="Progress Analytics" maxWidth="Infinity"
+                        styleClass="sidebar-nav-item"
+                        onAction="#onAnalyticsClick"/>
+
+                <HBox alignment="CENTER_LEFT" spacing="8.0" styleClass="sidebar-nav-item-container">
+                    <Button fx:id="navMock" text="Mock Interview" HBox.hgrow="ALWAYS" maxWidth="Infinity"
+                            styleClass="sidebar-nav-item"
+                            onAction="#onMockClick"/>
+                    <Label text="SOON" styleClass="sidebar-badge">
+                        <HBox.margin>
+                            <Insets right="16.0"/>
+                        </HBox.margin>
+                    </Label>
+                </HBox>
+
+                <Button fx:id="navSettings" text="Settings" maxWidth="Infinity"
+                        styleClass="sidebar-nav-item"
+                        onAction="#onSettingsClick"/>
+            </VBox>
+
+            <HBox alignment="CENTER_LEFT" spacing="12.0" styleClass="sidebar-user-block">
+                <VBox spacing="2.0" HBox.hgrow="ALWAYS">
+                    <Label fx:id="userNameLabel" text="Ananya Kumar" styleClass="sidebar-user-name"/>
+                    <Label fx:id="userEmailLabel" text="ananya@university.edu" styleClass="sidebar-user-email"/>
+                </VBox>
+                <Button fx:id="logoutButton" styleClass="btn-ghost" onAction="#onLogoutClick"
+                        tooltip="${'Log out'}"/>
+            </HBox>
+        </VBox>
+    </left>
+
+    <center>
+        <StackPane fx:id="contentArea" style="-fx-background-color: -color-window-bg;">
+            <padding>
+                <Insets top="32.0" right="36.0" bottom="32.0" left="36.0"/>
+            </padding>
+            <VBox spacing="24.0" maxWidth="1100.0" alignment="TOP_LEFT">
+                <VBox spacing="4.0">
+                    <Label text="Good evening, Ananya." styleClass="headline-lg"/>
+                    <Label text="PrepAI Desktop Application Shell Preview (Phase 1)" styleClass="body-sm"/>
+                </VBox>
+
+                <HBox spacing="16.0">
+                    <VBox styleClass="card" spacing="8.0" HBox.hgrow="ALWAYS">
+                        <Label text="QUESTIONS ATTEMPTED" styleClass="label-mono-sm"/>
+                        <Label text="412" styleClass="headline-lg"/>
+                        <Label text="+28 this week" styleClass="label-mono-sm, text-lime"/>
+                    </VBox>
+                    <VBox styleClass="card" spacing="8.0" HBox.hgrow="ALWAYS">
+                        <Label text="QUIZZES COMPLETED" styleClass="label-mono-sm"/>
+                        <Label text="23" styleClass="headline-lg"/>
+                        <Label text="Active practice pace" styleClass="body-sm"/>
+                    </VBox>
+                    <VBox styleClass="card" spacing="8.0" HBox.hgrow="ALWAYS">
+                        <Label text="AVERAGE SCORE" styleClass="label-mono-sm"/>
+                        <Label text="72%" styleClass="headline-lg"/>
+                        <Label text="Prior assessments" styleClass="body-sm"/>
+                    </VBox>
+                    <VBox styleClass="card" spacing="8.0" HBox.hgrow="ALWAYS">
+                        <Label text="BEST SCORE" styleClass="label-mono-sm"/>
+                        <Label text="94%" styleClass="headline-lg, text-vermilion"/>
+                        <Label text="DBMS &amp; SQL" styleClass="label-mono-sm"/>
+                    </VBox>
+                </HBox>
+
+                <VBox styleClass="card-raised" spacing="12.0">
+                    <Label text="DEVELOPER VERIFICATION CONTROLS" styleClass="label-mono-md, text-vermilion"/>
+                    <Label text="• Press Ctrl+Shift+D anywhere to toggle between Light (Paper &amp; Ink) and Dark (Terminal Dark) themes." styleClass="body-md"/>
+                    <Label text="• Press Ctrl+Shift+S anywhere to switch between the AppShell view and the Sign In view." styleClass="body-md"/>
+                    <Label text="• The sidebar is fixed at 240px width with 1px border. Navigation items include the active vermilion indicator." styleClass="body-md"/>
+                </VBox>
+            </VBox>
+        </StackPane>
+    </center>
+</BorderPane>

@@ -1,0 +1,321 @@
+﻿<!DOCTYPE html>
+
+<html class="dark" lang="en"><head><meta charset="utf-8"/><meta content="width=device-width, initial-scale=1.0" name="viewport"/><meta content="web_dashboard" name="shell-type"/><link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:opsz,wght,FILL,GRAD@20..48,100..700,0..1,-50..200" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Geist:wght@100..900&amp;family=JetBrains+Mono:wght@100..900&amp;family=Newsreader:wght@100..900&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/><style>@layer base{html,body{margin:0;padding:0;}body{overscroll-behavior:none;}main>:first-child{margin-top:0!important;}main>:last-child{margin-bottom:0!important;}}::-webkit-scrollbar{display:none;}</style><script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script><script id="tailwind-config">tailwind.config={darkMode:"class",theme:{extend:{colors:{"on-primary-fixed":"#3b0900","surface-container-low":"#101c17","outline-variant":"#2B3C33","on-tertiary-fixed":"#101e19","on-primary-container":"#0F1A15","on-secondary":"#15231C","error":"#ffb4ab","on-secondary-container":"#252d00","inverse-on-surface":"#28332d","surface-variant":"#1B2B23","error-container":"#4b1614","primary":"#F26B43","tertiary-fixed":"#d6e6de","on-surface":"#F3EFE6","secondary-fixed-dim":"#b9d156","surface-bright":"#1B2B23","secondary":"#CFE86A","inverse-surface":"#F3EFE6","surface":"#0F1A15","on-error-container":"#ffdad6","secondary-container":"#849a24","outline":"#9AA39B","surface-container-high":"#1B2B23","primary-container":"#F26B43","surface-dim":"#2B3C33","primary-fixed":"#ffdbd1","on-primary-fixed-variant":"#872100","surface-container-highest":"#22352B","tertiary-fixed-dim":"#bacac2","on-tertiary-fixed-variant":"#3b4a44","surface-tint":"#F26B43","primary-fixed-dim":"#ffb5a0","on-primary":"#0F1A15","background":"#0F1A15","inverse-primary":"#F26B43","on-surface-variant":"#9AA39B","on-tertiary":"#0F1A15","on-error":"#690005","tertiary":"#9AA39B","on-secondary-fixed":"#181e00","surface-container-lowest":"#0A120E","surface-container":"#15231C","on-background":"#F3EFE6","secondary-fixed":"#CFE86A","tertiary-container":"#2B3C33","on-secondary-fixed-variant":"#3f4c00","on-tertiary-container":"#F3EFE6"},borderRadius:{"DEFAULT":"0.125rem","lg":"0.25rem","xl":"0.5rem","full":"0.75rem"},spacing:{"space-lg":"1.5rem","space-xl":"2rem","gutter":"1rem","margin":"1.5rem","space-xs":"0.25rem","space-md":"1rem","space-sm":"0.5rem"},fontFamily:{"label-mono-sm":["JetBrains Mono"],"body-sm":["Geist"],"display-hero":["Newsreader"],"headline-md":["Newsreader"],"headline-lg":["Newsreader"],"label-mono-md":["JetBrains Mono"],"body-lg":["Geist"],"label-mono-lg":["JetBrains Mono"],"headline-sm":["Newsreader"],"body-md":["Geist"]},fontSize:{"label-mono-sm":["11px",{lineHeight:"15px",letterSpacing:"0.06em",fontWeight:"500"}],"body-sm":["13px",{lineHeight:"19px",fontWeight:"400"}],"display-hero":["56px",{lineHeight:"60px",letterSpacing:"-0.02em",fontWeight:"400"}],"headline-md":["26px",{lineHeight:"32px",letterSpacing:"-0.01em",fontWeight:"500"}],"headline-lg":["36px",{lineHeight:"42px",letterSpacing:"-0.01em",fontWeight:"500"}],"label-mono-md":["12px",{lineHeight:"16px",letterSpacing:"0.05em",fontWeight:"500"}],"body-lg":["16px",{lineHeight:"24px",fontWeight:"400"}],"label-mono-lg":["14px",{lineHeight:"18px",letterSpacing:"0.04em",fontWeight:"500"}],"headline-sm":["22px",{lineHeight:"28px",letterSpacing:"-0.01em",fontWeight:"600"}],"body-md":["14px",{lineHeight:"20px",fontWeight:"400"}]}}}};</script></head><body class="bg-[#0F1A15] text-[#F3EFE6] antialiased selection:bg-[#F26B43]/30 selection:text-[#F3EFE6]"><div class="min-h-screen w-full flex"><aside class="fixed left-0 top-0 h-full w-[240px] bg-[#0A120E] border-r border-[#1F2D26] z-50 flex flex-col justify-between select-none"><div class="flex flex-col"><div class="h-14 px-5 flex items-center border-b border-[#1F2D26]"><div class="flex items-center gap-2 mr-3"><span class="w-2.5 h-2.5 rounded-full bg-[#F26B43] inline-block"></span><span class="w-2.5 h-2.5 rounded-full bg-[#2B3C33] inline-block"></span><span class="w-2.5 h-2.5 rounded-full bg-[#2B3C33] inline-block"></span></div><span class="font-headline-md text-headline-md tracking-tight text-[#F3EFE6] italic font-serif">PrepAI</span></div><nav class="flex flex-col py-3 space-y-0.5" data-active-classes="bg-[#15231C] text-[#F3EFE6] border-l-[3px] border-[#F26B43] font-medium pl-[13px]"><a class="group relative flex items-center px-4 py-2 text-[#9AA39B] hover:text-[#F3EFE6] hover:bg-[#15231C]/60 transition-colors font-body-md text-body-md" data-path="dashboard" href="#"><span class="material-symbols-outlined text-[18px] mr-3 text-[#F3EFE6]/90 group-hover:text-[#FFFFFF]">grid_view</span><span>Dashboard</span></a><a class="group relative flex items-center px-4 py-2 text-[#9AA39B] hover:text-[#F3EFE6] hover:bg-[#15231C]/60 transition-colors font-body-md text-body-md" data-path="practice" href="#"><span class="material-symbols-outlined text-[18px] mr-3 text-[#9AA39B] group-hover:text-[#F3EFE6]">terminal</span><span>Practice</span></a><a class="group relative flex items-center px-4 py-2 text-[#9AA39B] hover:text-[#F3EFE6] hover:bg-[#15231C]/60 transition-colors font-body-md text-body-md" data-path="quiz" href="#"><span class="material-symbols-outlined text-[18px] mr-3 text-[#9AA39B] group-hover:text-[#F3EFE6]">quiz</span><span>Quiz</span></a><a class="group relative flex items-center px-4 py-2 text-[#9AA39B] hover:text-[#F3EFE6] hover:bg-[#15231C]/60 transition-colors font-body-md text-body-md" data-path="results" href="#"><span class="material-symbols-outlined text-[18px] mr-3 text-[#9AA39B] group-hover:text-[#F3EFE6]">task_alt</span><span>Results</span></a><a class="group relative flex items-center px-4 py-2 text-[#9AA39B] hover:text-[#F3EFE6] hover:bg-[#15231C]/60 transition-colors font-body-md text-body-md" data-path="analytics" href="#"><span class="material-symbols-outlined text-[18px] mr-3 text-[#9AA39B] group-hover:text-[#F3EFE6]">insights</span><span>Analytics</span></a><a class="group relative flex items-center justify-between px-4 py-2 text-[#9AA39B] hover:text-[#F3EFE6] hover:bg-[#15231C]/60 transition-colors font-body-md text-body-md" data-path="mock-interview" href="#"><div class="flex items-center"><span class="material-symbols-outlined text-[18px] mr-3 text-[#9AA39B] group-hover:text-[#F3EFE6]">mic</span><span>Mock Interview</span></div><span class="px-1.5 py-0.5 font-label-mono-sm text-[11px] uppercase text-[#CFE86A] bg-[#15231C] border border-[#2B3C33] rounded-[2px] tracking-wider font-semibold">Soon</span></a><a class="group relative flex items-center px-4 py-2 text-[#9AA39B] hover:text-[#F3EFE6] hover:bg-[#15231C]/60 transition-colors font-body-md text-body-md" data-path="settings" href="#"><span class="material-symbols-outlined text-[18px] mr-3 text-[#9AA39B] group-hover:text-[#F3EFE6]">settings</span><span>Settings</span></a></nav></div><div class="p-3 border-t border-[#1F2D26]"><div class="p-2 rounded bg-[#101C17] border border-[#1F2D26] flex items-center justify-between"><div class="flex items-center space-x-2.5 overflow-hidden"><div class="w-8 h-8 rounded-full bg-[#F26B43] flex items-center justify-center shrink-0 border border-[#F26B43]/30"><span class="font-label-mono-md text-[12px] text-[#0F1A15] font-bold tracking-normal">AK</span></div><div class="flex flex-col min-w-0"><span class="text-[#F3EFE6] font-body-sm text-[13px] font-medium truncate leading-tight">Ananya Kumar</span><span class="text-[#9AA39B] font-label-mono-sm text-[11px] truncate leading-tight mt-0.5">B.Tech CSE · Final Year</span></div></div><a class="text-[#9AA39B] hover:text-[#F26B43] transition-colors p-1 shrink-0" data-path="logout" href="#" title="Log out"><span class="material-symbols-outlined text-[16px]">logout</span></a></div></div></aside><div class="flex-1 pl-[240px] flex flex-col min-h-screen bg-[#0F1A15]"><header class="fixed top-0 left-[240px] right-0 h-14 bg-[#0F1A15]/90 backdrop-blur border-b border-[#2B3C33] z-40 flex items-center justify-between px-6"><div class="flex items-center space-x-3"><div class="flex items-center bg-[#15231C] border border-[#2B3C33] rounded px-3 py-1 text-[#9AA39B]"><span class="material-symbols-outlined text-[16px] mr-2 text-[#9AA39B]">calendar_today</span><span class="font-body-sm text-[13px] tracking-normal text-[#F3EFE6]">Wednesday, 24 October 2024</span></div></div><div class="flex items-center space-x-3"><div class="w-8 h-8 rounded-full bg-[#F26B43] flex items-center justify-center"><span class="material-symbols-outlined text-[#0F1A15] text-[18px]">person</span></div></div></header><main class="relative pt-14 flex-1 bg-[#0F1A15]"><div class="flex flex-col w-full">
+<div class="px-8 py-7 space-y-7 max-w-[1280px] mx-auto w-full">
+<!-- Header / Breadcrumb Area -->
+<header class="flex flex-col md:flex-row md:items-end justify-between gap-4 pb-6 border-b border-[#23342B]">
+<div class="space-y-1">
+<div class="flex items-center gap-2">
+<span class="w-1.5 h-1.5 rounded-full bg-[#F26B43]"></span>
+<span class="font-label-md text-label-md uppercase tracking-[0.08em] text-[#9AA39B]">SETTINGS / APPLICATION PREFERENCES &amp; STUDENT DOSSIER</span>
+</div>
+<h1 class="font-display-lg text-display-lg text-[#F3EFE6] tracking-tight leading-none italic font-serif">Settings</h1>
+</div>
+<div class="flex items-center">
+<div class="px-3.5 py-1.5 rounded bg-[#131E19] border border-[#23342B] flex items-center gap-2">
+<span class="w-2 h-2 rounded-full bg-[#CFE86A] animate-pulse"></span>
+<span class="font-label-sm text-label-sm uppercase tracking-wider text-[#9AA39B] font-mono">SYSTEM CONFIGURATION • REPOSITORY PROTOCOL V1.2</span>
+</div>
+</div>
+</header>
+<!-- Main Workspace Layout: Index Ledger + Content Panels -->
+<div class="grid grid-cols-1 lg:grid-cols-12 gap-8 items-start">
+<!-- Index Ledger (Left Sticky Sub-navigation Card) -->
+<aside class="lg:col-span-3 sticky top-20 space-y-4">
+<nav class="bg-[#131E19] border border-[#23342B] rounded p-4 flex flex-col space-y-3">
+<div class="flex items-center justify-between pb-2 border-b border-[#23342B]">
+<span class="font-label-sm text-label-sm uppercase tracking-widest text-[#9AA39B] font-mono">INDEX LEDGER</span>
+<span class="font-label-sm text-label-sm text-[#9AA39B]/60 font-mono">04 SECT</span>
+</div>
+<div class="flex flex-col space-y-1 font-mono text-[12px]">
+<a class="flex items-center justify-between px-2.5 py-2 rounded bg-[#0F1A15] border border-[#23342B] text-[#F3EFE6] transition-colors group" href="#section-profile">
+<span class="flex items-center gap-2 font-medium">
+<span class="text-[#F26B43]">01.</span>
+<span>PROFILE</span>
+</span>
+<span class="text-[10px] font-semibold tracking-wider text-[#F26B43] px-1.5 py-0.5 rounded bg-[#F26B43]/10 border border-[#F26B43]/30">[ACTIVE]</span>
+</a>
+<a class="flex items-center justify-between px-2.5 py-2 rounded hover:bg-[#1B2B23] text-[#9AA39B] hover:text-[#F3EFE6] transition-colors group" href="#section-appearance">
+<span class="flex items-center gap-2">
+<span class="text-[#9AA39B]/60 group-hover:text-[#CFE86A]">02.</span>
+<span>APPEARANCE</span>
+</span>
+<span class="text-[10px] font-mono uppercase text-[#9AA39B] px-1 rounded bg-[#0F1A15] border border-[#23342B]">UI</span>
+</a>
+<a class="flex items-center justify-between px-2.5 py-2 rounded hover:bg-[#1B2B23] text-[#9AA39B] hover:text-[#F3EFE6] transition-colors group" href="#section-about">
+<span class="flex items-center gap-2">
+<span class="text-[#9AA39B]/60 group-hover:text-[#CFE86A]">03.</span>
+<span>ABOUT</span>
+</span>
+<span class="text-[10px] font-mono uppercase text-[#9AA39B] px-1 rounded bg-[#0F1A15] border border-[#23342B]">BUILD</span>
+</a>
+<a class="flex items-center justify-between px-2.5 py-2 rounded hover:bg-[#1B2B23] text-[#9AA39B] hover:text-[#F3EFE6] transition-colors group" href="#section-session">
+<span class="flex items-center gap-2">
+<span class="text-[#9AA39B]/60 group-hover:text-[#CFE86A]">04.</span>
+<span>SESSION</span>
+</span>
+<span class="text-[10px] font-mono uppercase text-[#9AA39B] px-1 rounded bg-[#0F1A15] border border-[#23342B]">AUTH</span>
+</a>
+</div>
+<div class="pt-3 border-t border-[#23342B] space-y-2">
+<span class="font-label-sm text-label-sm uppercase tracking-wider text-[#9AA39B] block font-mono">CANDIDATE ID</span>
+<div class="flex items-center justify-between p-2 rounded bg-[#0F1A15] border border-[#1F2D26]">
+<span class="font-mono text-[13px] font-semibold text-[#F3EFE6] tracking-tight">IITB-CSE-2025</span>
+<span class="w-2 h-2 rounded-full bg-[#CFE86A]"></span>
+</div>
+<p class="font-body-sm text-[11px] leading-relaxed text-[#9AA39B]">Verified terminal connection to Indian Institute of Technology Bombay gateway.</p>
+</div>
+</nav>
+<!-- Academic Telemetry Note -->
+<div class="p-3.5 rounded bg-[#0A120E] border border-[#1F2D26] flex items-start gap-2.5">
+<span class="material-symbols-outlined text-[16px] text-[#CFE86A] shrink-0 mt-0.5">verified_user</span>
+<div class="space-y-0.5">
+<span class="font-label-sm text-[10px] text-[#F3EFE6] font-semibold uppercase tracking-wider block">Signed Registry Node</span>
+<p class="font-mono text-[11px] text-[#9AA39B] leading-tight">Keyring: SHA-256 (Ed25519) active.</p>
+</div>
+</div>
+</aside>
+<!-- Right Main Content Stack -->
+<div class="lg:col-span-9 space-y-8">
+<!-- SECTION 1: PROFILE -->
+<section class="space-y-3 scroll-mt-20" id="section-profile">
+<div class="flex items-center justify-between">
+<div class="flex items-baseline gap-3">
+<h2 class="font-headline-md text-headline-md text-[#F3EFE6] font-serif italic">Profile</h2>
+<span class="font-label-sm text-label-sm uppercase tracking-widest text-[#9AA39B] font-mono">STUDENT CREDENTIALS</span>
+</div>
+<span class="font-mono text-[11px] px-2 py-0.5 rounded bg-[#0F1A15] border border-[#23342B] text-[#9AA39B] tracking-wider uppercase">SEC // READ-ONLY</span>
+</div>
+<div class="bg-[#131E19] border border-[#23342B] rounded p-6 space-y-5">
+<div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+<!-- Field 1 -->
+<div class="space-y-1.5 md:col-span-2">
+<div class="flex items-center justify-between">
+<label class="font-label-sm text-[11px] uppercase tracking-wider text-[#9AA39B] font-mono font-semibold">FULL LEGAL NAME</label>
+<span class="font-mono text-[10px] text-[#9AA39B]/70 tracking-wider">READ-ONLY</span>
+</div>
+<div class="flex items-center px-3.5 py-2.5 rounded bg-[#0F1A15] border border-[#1F2D26] text-[#F3EFE6]">
+<input class="bg-transparent border-none p-0 w-full font-body-md text-body-md text-[#F3EFE6] focus:ring-0 cursor-default select-all" readonly="" type="text" value="Ananya Kumar"/>
+<span class="material-symbols-outlined text-[18px] text-[#9AA39B] shrink-0 ml-2">lock</span>
+</div>
+</div>
+<!-- Field 2 -->
+<div class="space-y-1.5">
+<div class="flex items-center justify-between">
+<label class="font-label-sm text-[11px] uppercase tracking-wider text-[#9AA39B] font-mono font-semibold">INSTITUTIONAL EMAIL</label>
+<span class="font-mono text-[10px] text-[#CFE86A] tracking-wider flex items-center gap-1">
+<span class="w-1.5 h-1.5 rounded-full bg-[#CFE86A]"></span>
+                    VERIFIED
+                  </span>
+</div>
+<div class="flex items-center px-3.5 py-2.5 rounded bg-[#0F1A15] border border-[#1F2D26] text-[#F3EFE6]">
+<input class="bg-transparent border-none p-0 w-full font-mono text-[13px] text-[#F3EFE6] focus:ring-0 cursor-default select-all" readonly="" type="text" value="ananya.kumar@iitb.ac.in"/>
+<span class="material-symbols-outlined text-[18px] text-[#9AA39B] shrink-0 ml-2">verified</span>
+</div>
+</div>
+<!-- Field 3 -->
+<div class="space-y-1.5">
+<div class="flex items-center justify-between">
+<label class="font-label-sm text-[11px] uppercase tracking-wider text-[#9AA39B] font-mono font-semibold">PLACEMENT HANDLE / USERNAME</label>
+<span class="font-mono text-[10px] text-[#9AA39B]/70 tracking-wider">READ-ONLY</span>
+</div>
+<div class="flex items-center px-3.5 py-2.5 rounded bg-[#0F1A15] border border-[#1F2D26] text-[#F3EFE6]">
+<input class="bg-transparent border-none p-0 w-full font-mono text-[13px] text-[#F3EFE6] focus:ring-0 cursor-default select-all" readonly="" type="text" value="ananya_k25"/>
+<span class="material-symbols-outlined text-[18px] text-[#9AA39B] shrink-0 ml-2">fingerprint</span>
+</div>
+</div>
+</div>
+<!-- Read-only advisory note -->
+<div class="pt-3 border-t border-[#1F2D26] flex items-center gap-2.5 text-[#9AA39B]">
+<span class="material-symbols-outlined text-[16px] text-[#9AA39B]">info</span>
+<p class="font-body-sm text-[12px] leading-relaxed">
+                Student identity attributes are synchronized from the placement office registry and cannot be modified locally.
+              </p>
+</div>
+</div>
+</section>
+<!-- SECTION 2: APPEARANCE -->
+<section class="space-y-3 scroll-mt-20" id="section-appearance">
+<div class="flex items-center justify-between">
+<div class="flex items-baseline gap-3">
+<h2 class="font-headline-md text-headline-md text-[#F3EFE6] font-serif italic">Appearance</h2>
+<span class="font-label-sm text-label-sm uppercase tracking-widest text-[#9AA39B] font-mono">INTERFACE THEME</span>
+</div>
+<span class="font-mono text-[11px] px-2 py-0.5 rounded bg-[#0F1A15] border border-[#23342B] text-[#9AA39B] tracking-wider uppercase">VISUAL TOKENS</span>
+</div>
+<div class="bg-[#131E19] border border-[#23342B] rounded p-6 space-y-4">
+<div class="grid grid-cols-1 md:grid-cols-2 gap-5">
+<!-- Theme Option 1: Paper & Ink (Light) -->
+<div class="flex flex-col justify-between p-4 rounded bg-[#0F1A15] border border-[#23342B] hover:border-[#9AA39B]/50 transition-all cursor-pointer group">
+<div class="space-y-3">
+<div class="flex items-center justify-between">
+<span class="font-mono text-[12px] font-semibold text-[#9AA39B] tracking-wide uppercase">PAPER &amp; INK (LIGHT)</span>
+<span class="text-[10px] font-mono px-2 py-0.5 rounded bg-[#131E19] border border-[#23342B] text-[#9AA39B]">INACTIVE</span>
+</div>
+<!-- Mockup Preview Paper & Ink -->
+<div class="h-28 w-full rounded bg-[#F7F4EA] p-2.5 flex flex-col justify-between border border-[#E0DBCF] overflow-hidden relative">
+<div class="flex items-center justify-between pb-1.5 border-b border-[#E0DBCF]/80">
+<div class="flex gap-1">
+<span class="w-1.5 h-1.5 rounded-full bg-[#CC4E2A]"></span>
+<span class="w-1.5 h-1.5 rounded-full bg-[#D1C9B8]"></span>
+<span class="w-1.5 h-1.5 rounded-full bg-[#D1C9B8]"></span>
+</div>
+<span class="font-mono text-[8px] text-[#5C5549] uppercase">PrepAI Notebook</span>
+</div>
+<div class="space-y-1 my-auto">
+<div class="w-2/3 h-2 rounded bg-[#2D2A26]/80"></div>
+<div class="w-full h-1.5 rounded bg-[#2D2A26]/20"></div>
+<div class="w-4/5 h-1.5 rounded bg-[#2D2A26]/20"></div>
+</div>
+<div class="flex gap-2">
+<div class="h-4 w-12 rounded bg-[#CC4E2A]"></div>
+<div class="h-4 w-8 rounded border border-[#D1C9B8] bg-white"></div>
+</div>
+</div>
+<p class="font-body-sm text-[12px] text-[#9AA39B] leading-relaxed">
+                    Archival study hall aesthetic calibrated for daylight reading, notebook tactile tone (<span class="font-mono text-[#F3EFE6]">#FDF9F0</span>), and crisp contrast.
+                  </p>
+</div>
+<div class="pt-3 mt-3 border-t border-[#1F2D26]">
+<span class="font-mono text-[11px] text-[#9AA39B] group-hover:text-[#F3EFE6] transition-colors flex items-center gap-1.5">
+<span class="material-symbols-outlined text-[14px]">brush</span>
+                    Switch to daylight study ledger
+                  </span>
+</div>
+</div>
+<!-- Theme Option 2: Nocturne Scholar (Dark - Active) -->
+<div class="flex flex-col justify-between p-4 rounded bg-[#15231C] border-2 border-[#F26B43] relative shadow-lg">
+<div class="space-y-3">
+<div class="flex items-center justify-between">
+<div class="flex items-center gap-2">
+<span class="font-mono text-[12px] font-bold text-[#F3EFE6] tracking-wide uppercase">NOCTURNE SCHOLAR (DARK)</span>
+</div>
+<span class="text-[10px] font-mono font-bold px-2 py-0.5 rounded bg-[#F26B43] text-[#0F1A15] tracking-wider uppercase">● ACTIVE</span>
+</div>
+<!-- Mockup Preview Dark Terminal -->
+<div class="h-28 w-full rounded bg-[#0A120E] p-2.5 flex flex-col justify-between border border-[#23342B] overflow-hidden relative">
+<div class="flex items-center justify-between pb-1.5 border-b border-[#1F2D26]">
+<div class="flex gap-1">
+<span class="w-1.5 h-1.5 rounded-full bg-[#F26B43]"></span>
+<span class="w-1.5 h-1.5 rounded-full bg-[#2B3C33]"></span>
+<span class="w-1.5 h-1.5 rounded-full bg-[#2B3C33]"></span>
+</div>
+<span class="font-mono text-[8px] text-[#CFE86A] uppercase tracking-wide">Terminal Node 01</span>
+</div>
+<div class="space-y-1 my-auto">
+<div class="w-1/2 h-2 rounded bg-[#F26B43]"></div>
+<div class="w-3/4 h-1.5 rounded bg-[#F3EFE6]/30"></div>
+<div class="w-2/3 h-1.5 rounded bg-[#CFE86A]/40"></div>
+</div>
+<div class="flex gap-2">
+<div class="h-4 w-12 rounded bg-[#F26B43] flex items-center justify-center">
+<div class="w-6 h-1 rounded bg-[#0F1A15]"></div>
+</div>
+<div class="h-4 w-10 rounded border border-[#2B3C33] bg-[#15231C]"></div>
+</div>
+</div>
+<p class="font-body-sm text-[12px] text-[#F3EFE6] leading-relaxed">
+                    High-density dark ink console for late-night competitive programming sessions. Currently active across workstation.
+                  </p>
+</div>
+<div class="pt-3 mt-3 border-t border-[#23342B]">
+<span class="font-mono text-[11px] text-[#CFE86A] flex items-center gap-1.5 font-medium">
+<span class="material-symbols-outlined text-[14px]">check_circle</span>
+                    Applied across application runtime
+                  </span>
+</div>
+</div>
+</div>
+</div>
+</section>
+<!-- SECTION 3: ABOUT -->
+<section class="space-y-3 scroll-mt-20" id="section-about">
+<div class="flex items-center justify-between">
+<div class="flex items-baseline gap-3">
+<h2 class="font-headline-md text-headline-md text-[#F3EFE6] font-serif italic">About</h2>
+<span class="font-label-sm text-label-sm uppercase tracking-widest text-[#9AA39B] font-mono">APPLICATION METADATA</span>
+</div>
+<span class="font-mono text-[11px] px-2 py-0.5 rounded bg-[#0F1A15] border border-[#23342B] text-[#9AA39B] tracking-wider uppercase">BUILD SPECIFICATION</span>
+</div>
+<div class="bg-[#131E19] border border-[#23342B] rounded p-6 space-y-6">
+<div class="space-y-2">
+<div class="flex items-center gap-2">
+<span class="w-2 h-2 rounded-full bg-[#F26B43]"></span>
+<h3 class="font-headline-sm text-headline-sm text-[#F3EFE6] font-serif">PrepAI — AI-Powered Interview Preparation Platform</h3>
+</div>
+<p class="font-body-md text-body-md text-[#9AA39B] max-w-2xl leading-relaxed">
+                Engineered for competitive technical placements, system design evaluations, and coding benchmark telemetry. Calibrated for collegiate campus recruitments.
+              </p>
+</div>
+<div class="h-px bg-[#23342B] w-full"></div>
+<!-- 3 Metadata Columns -->
+<div class="grid grid-cols-1 md:grid-cols-3 gap-6 font-mono">
+<div class="space-y-1.5 p-3 rounded bg-[#0F1A15] border border-[#1F2D26]">
+<span class="font-label-sm text-[10px] text-[#9AA39B] uppercase tracking-wider block font-semibold">RELEASE VERSION</span>
+<span class="font-bold text-[14px] text-[#F3EFE6] block">Version 1.0</span>
+<span class="text-[11px] text-[#9AA39B] block">Build 2024.10.24-GA</span>
+</div>
+<div class="space-y-1.5 p-3 rounded bg-[#0F1A15] border border-[#1F2D26]">
+<span class="font-label-sm text-[10px] text-[#9AA39B] uppercase tracking-wider block font-semibold">RUNTIME &amp; CORE</span>
+<span class="font-bold text-[14px] text-[#F3EFE6] block">Java 21 · OpenJFX</span>
+<span class="text-[11px] text-[#CFE86A] block">SQLite 3.45 Ledger</span>
+</div>
+<div class="space-y-1.5 p-3 rounded bg-[#0F1A15] border border-[#1F2D26]">
+<span class="font-label-sm text-[10px] text-[#9AA39B] uppercase tracking-wider block font-semibold">LICENSING TIER</span>
+<span class="font-bold text-[14px] text-[#F3EFE6] block">Academic Edition</span>
+<span class="text-[11px] text-[#9AA39B] block">Institutional Site Node</span>
+</div>
+</div>
+<div class="h-px bg-[#23342B] w-full"></div>
+<!-- Compiler Signature Block -->
+<div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3 p-3 rounded bg-[#0A120E] border border-[#1F2D26]">
+<div class="flex items-center gap-2">
+<span class="material-symbols-outlined text-[16px] text-[#9AA39B]">terminal</span>
+<span class="font-mono text-[11px] text-[#9AA39B] uppercase tracking-wider">COMPILER SIGNATURE</span>
+</div>
+<span class="font-mono text-[11px] text-[#F3EFE6] selection:bg-[#F26B43]/40 tracking-wider">
+                SHA-256: 7f89d42e61a0b5c1a892b17fec04e2289c
+              </span>
+</div>
+</div>
+</section>
+<!-- SECTION 4: SESSION -->
+<section class="space-y-3 scroll-mt-20" id="section-session">
+<div class="flex items-center justify-between">
+<div class="flex items-baseline gap-3">
+<h2 class="font-headline-md text-headline-md text-[#F3EFE6] font-serif italic">Session</h2>
+<span class="font-label-sm text-label-sm uppercase tracking-widest text-[#9AA39B] font-mono">AUTHENTICATION STATUS</span>
+</div>
+<span class="font-mono text-[11px] px-2 py-0.5 rounded bg-[#0F1A15] border border-[#23342B] text-[#CFE86A] tracking-wider uppercase">ACTIVE TOKEN</span>
+</div>
+<div class="bg-[#131E19] border border-[#23342B] rounded p-6">
+<div class="flex flex-col md:flex-row md:items-center justify-between gap-6">
+<div class="space-y-2">
+<div class="flex items-center gap-2">
+<span class="w-2.5 h-2.5 rounded-full bg-[#CFE86A] inline-block shadow-[0_0_8px_rgba(207,232,106,0.4)]"></span>
+<span class="font-mono text-[13px] font-bold text-[#F3EFE6] tracking-wide uppercase">AUTHENTICATED HOST SESSION</span>
+</div>
+<p class="font-body-md text-body-md text-[#F3EFE6]">
+                  Currently authenticated on campus workstation <code class="font-mono px-1.5 py-0.5 rounded bg-[#0F1A15] border border-[#23342B] text-[#CFE86A] text-[12px]">DESKTOP-IITB-L84</code>.
+                </p>
+<p class="font-body-sm text-[12px] text-[#9AA39B] leading-relaxed">
+                  Logging out invalidates active mock interview sessions and returns terminal to login prompt.
+                </p>
+</div>
+<!-- Action button: Outlined vermilion button -->
+<div class="shrink-0">
+<button class="group relative flex items-center gap-2.5 px-5 py-2.5 rounded bg-transparent border border-[#F26B43] text-[#F26B43] hover:bg-[#F26B43] hover:text-[#0F1A15] transition-all font-mono text-[13px] font-semibold tracking-wide" type="button">
+<span class="material-symbols-outlined text-[18px] transition-transform group-hover:-translate-x-0.5">logout</span>
+<span>Log out</span>
+</button>
+</div>
+</div>
+</div>
+</section>
+</div>
+</div>
+</div>
+</div></main></div></div></body></html>
