@@ -1,17 +1,22 @@
 package com.prepai;
 
 import com.prepai.config.AppConfig;
+import com.prepai.database.DatabaseManager;
+import com.prepai.exception.DatabaseException;
 import com.prepai.util.FontLoader;
 import com.prepai.util.ScreenNavigator;
 import com.prepai.util.ThemeManager;
 import javafx.application.Application;
+import javafx.application.Platform;
 import javafx.scene.Scene;
+import javafx.scene.control.Alert;
 import javafx.scene.input.KeyCode;
 import javafx.scene.input.KeyCodeCombination;
 import javafx.scene.input.KeyCombination;
 import javafx.scene.layout.StackPane;
 import javafx.stage.Stage;
 
+import java.util.logging.Level;
 import java.util.logging.Logger;
 
 public class PrepAIApp extends Application {
@@ -21,6 +26,7 @@ public class PrepAIApp extends Application {
     private boolean isDevMode = false;
     private ScreenNavigator navigator;
     private boolean showingAppShellInDev = false;
+    private String databaseInitErrorMessage = null;
 
     @Override
     public void init() {
@@ -34,10 +40,32 @@ public class PrepAIApp extends Application {
         }
 
         FontLoader.loadFonts();
+
+        try {
+            DatabaseManager dbManager = DatabaseManager.getInstance();
+            dbManager.initialize();
+            int qCount = dbManager.getQuestionCount();
+            int cCount = dbManager.getCategoryCount();
+            LOGGER.info("Database ready: " + qCount + " questions in " + cCount + " categories");
+        } catch (DatabaseException e) {
+            LOGGER.log(Level.SEVERE, "Failed to initialize SQLite database", e);
+            databaseInitErrorMessage = e.getMessage();
+        }
     }
 
     @Override
     public void start(Stage primaryStage) {
+        if (databaseInitErrorMessage != null) {
+            Alert alert = new Alert(Alert.AlertType.ERROR);
+            alert.setTitle("PrepAI Database Error");
+            alert.setHeaderText("Database Initialization Failed");
+            alert.setContentText("PrepAI could not start because the local database failed to initialize.\n\n"
+                    + databaseInitErrorMessage);
+            alert.showAndWait();
+            Platform.exit();
+            return;
+        }
+
         primaryStage.setTitle(AppConfig.APP_NAME + " — " + AppConfig.APP_SUBTITLE);
         primaryStage.setMinWidth(AppConfig.MIN_WINDOW_WIDTH);
         primaryStage.setMinHeight(AppConfig.MIN_WINDOW_HEIGHT);
