@@ -59,53 +59,16 @@
                     <Label fx:id="userNameLabel" text="" styleClass="sidebar-user-name"/>
                     <Label fx:id="userEmailLabel" text="" styleClass="sidebar-user-email"/>
                 </VBox>
-                <Button fx:id="logoutButton" styleClass="btn-ghost" onAction="#onLogoutClick"
-                        tooltip="${'Log out'}"/>
+                <Button fx:id="logoutButton" styleClass="btn-ghost" onAction="#onLogoutClick">
+                    <tooltip>
+                        <Tooltip text="Log out"/>
+                    </tooltip>
+                </Button>
             </HBox>
         </VBox>
     </left>
 
     <center>
-        <StackPane fx:id="contentArea" style="-fx-background-color: -color-window-bg;">
-            <padding>
-                <Insets top="32.0" right="36.0" bottom="32.0" left="36.0"/>
-            </padding>
-            <VBox spacing="24.0" maxWidth="1100.0" alignment="TOP_LEFT">
-                <VBox spacing="4.0">
-                    <Label fx:id="greetingLabel" text="Good evening." styleClass="headline-lg"/>
-                    <Label text="AI-Powered Technical Assessment &amp; Placement Practice" styleClass="body-sm"/>
-                </VBox>
-
-                <HBox fx:id="statsCardsContainer" spacing="16.0">
-                    <VBox styleClass="card" spacing="8.0" HBox.hgrow="ALWAYS">
-                        <Label text="QUESTIONS ATTEMPTED" styleClass="label-mono-sm"/>
-                        <Label text="412" styleClass="headline-lg"/>
-                        <Label text="+28 this week" styleClass="label-mono-sm, text-lime"/>
-                    </VBox>
-                    <VBox styleClass="card" spacing="8.0" HBox.hgrow="ALWAYS">
-                        <Label text="QUIZZES COMPLETED" styleClass="label-mono-sm"/>
-                        <Label text="23" styleClass="headline-lg"/>
-                        <Label text="Active practice pace" styleClass="body-sm"/>
-                    </VBox>
-                    <VBox styleClass="card" spacing="8.0" HBox.hgrow="ALWAYS">
-                        <Label text="AVERAGE SCORE" styleClass="label-mono-sm"/>
-                        <Label text="72%" styleClass="headline-lg"/>
-                        <Label text="Prior assessments" styleClass="body-sm"/>
-                    </VBox>
-                    <VBox styleClass="card" spacing="8.0" HBox.hgrow="ALWAYS">
-                        <Label text="BEST SCORE" styleClass="label-mono-sm"/>
-                        <Label text="94%" styleClass="headline-lg, text-vermilion"/>
-                        <Label text="DBMS &amp; SQL" styleClass="label-mono-sm"/>
-                    </VBox>
-                </HBox>
-
-                <VBox fx:id="devNoticeBox" styleClass="card-raised" spacing="12.0">
-                    <Label text="DEVELOPER VERIFICATION CONTROLS" styleClass="label-mono-md, text-vermilion"/>
-                    <Label text="• Press Ctrl+Shift+D anywhere to toggle between Light (Paper &amp; Ink) and Dark (Terminal Dark) themes." styleClass="body-md"/>
-                    <Label text="• Press Ctrl+Shift+S anywhere to switch between the AppShell view and the Sign In view." styleClass="body-md"/>
-                    <Label text="• The sidebar is fixed at 240px width with 1px border. Navigation items include the active vermilion indicator." styleClass="body-md"/>
-                </VBox>
-            </VBox>
-        </StackPane>
+        <StackPane fx:id="contentArea" style="-fx-background-color: -color-window-bg;"/>
     </center>
 </BorderPane>

@@ -13,7 +13,9 @@ import com.prepai.dao.sqlite.SqliteQuizAttemptDao;
 import com.prepai.dao.sqlite.SqliteUserDao;
 import com.prepai.dao.sqlite.SqliteUserPreferenceDao;
 import com.prepai.database.DatabaseManager;
+import com.prepai.model.NavigationState;
 import com.prepai.service.AuthService;
+import com.prepai.service.DashboardService;
 import com.prepai.service.SessionManager;
 import com.prepai.util.AppExecutor;
 import com.prepai.util.PasswordHasher;
@@ -31,8 +33,10 @@ public class AppContext {
     private final UserPreferenceDao userPreferenceDao;
     private final PasswordHasher passwordHasher;
     private final AuthService authService;
+    private final DashboardService dashboardService;
     private final SessionManager sessionManager;
     private final AppExecutor appExecutor;
+    private final NavigationState navigationState;
 
     public AppContext() {
         this(DatabaseManager.getInstance());
@@ -49,8 +53,10 @@ public class AppContext {
 
         this.passwordHasher = new PasswordHasher();
         this.authService = new AuthService(this.userDao, this.passwordHasher);
+        this.dashboardService = new DashboardService(this.analyticsDao, this.quizAttemptDao, this.categoryDao);
         this.sessionManager = new SessionManager();
         this.appExecutor = new AppExecutor();
+        this.navigationState = new NavigationState();
     }
 
     public static synchronized AppContext getInstance() {
@@ -100,12 +106,20 @@ public class AppContext {
         return authService;
     }
 
+    public DashboardService getDashboardService() {
+        return dashboardService;
+    }
+
     public SessionManager getSessionManager() {
         return sessionManager;
     }
 
     public AppExecutor getAppExecutor() {
         return appExecutor;
+    }
+
+    public NavigationState getNavigationState() {
+        return navigationState;
     }
 
     public void shutdown() {

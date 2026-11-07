@@ -167,39 +167,44 @@ An exhaustive audit of all 26 Stitch HTML screens (13 Light and 13 Dark) was con
 * **Controller:** `com.prepai.controller.dashboard.DashboardController`
 * **Layout & Sizing:**
   * Content padding: `32px` horizontal, `28px` vertical. Gap between sections: `24px`.
-  * Header: "Good [morning/afternoon/evening], {firstName}." (Newsreader 32px).
-  * Top Grid:
-    * Quick Start Quiz Card (Width: ~500px, Card padding: 24px): Category chips, difficulty pills (Easy, Medium, Hard), volume buttons (10, 20, 30), "Begin quiz →".
-    * Stats Grid (4 Metric Tiles):
-      1. Questions Attempted (+ 7-day delta if > 0)
-      2. Quizzes Completed
-      3. Average Score (%)
-      4. Best Score (% with date & subject tag)
-  * Middle Section: Score History LineChart (Last 10 attempts) & Subject Accuracy Horizontal Bars.
-  * Bottom Section: Recent Attempts table (last 5 rows, with "Review →" link).
+  * Header: "Good [morning/afternoon/evening], {firstName}." (Newsreader 32px italic).
+    * Subtitle: "You've answered N questions across M quizzes. Keep the momentum going." (Or for a new user: "Take your first quiz to start tracking your progress.")
+    * Date: Today's date displayed on the right in monospace.
+  * Section 01: Start a new quiz (Width: ~60%):
+    * 8 Subject chips (CategoryDao, multi-select, none selected initially).
+    * Under subject chips: small "Select all" and "Clear" text links for convenience.
+    * Difficulty segmented control: Easy | Medium | Hard (Medium by default).
+    * Question count segmented control: 10 | 20 | 30 (20 by default).
+    * Clock icon + time limit preview (`count × 75s`, formatted `mm:ss`, e.g. "25:00") + "Auto-submits when time runs out."
+    * "Begin quiz →" button: disabled with hint "Pick at least one subject" until ≥ 1 subject chosen. Stores `QuizSetup` in `NavigationState`.
+  * Section 02: Your numbers (Width: ~40%):
+    * Four rows with hairline separators & large italic serif numerals:
+      1. Questions attempted (with "+N in the last 7 days" only when N > 0)
+      2. Quizzes completed
+      3. Average score (mean of score_percent over submitted attempts, or "—" if 0 attempts)
+      4. Best score in vermilion (subtext "<category label> · <Difficulty> · <date>", or "—" if 0 attempts)
+  * Section 03: Score history (Width: ~60%):
+    * JavaFX LineChart of the last 10 attempts.
+    * X labels are attempt sequence numbers (#14, #15...), Y runs 0-100 with ticks at 0/25/50/75/100.
+    * Thin ink line, small dot markers, dotted gridlines, no legend, no animation.
+    * Dashed horizontal line for user's own average: "Your average {avg}%".
+    * Best point highlighted in vermilion. Tooltips show date and score.
+    * Empty state for < 2 attempts: "Your score history appears here after your second quiz."
+  * Section 04: Subject map (Width: ~40%):
+    * 8 category rows: name, thin progress bar, "{percent}% ({correct}/{answered})" in mono.
+    * Strongest bar in lime, weakest marked with vermilion marker, rest in ink; unattempted rows show "NOT ATTEMPTED" in grey with empty track.
+    * **Subject-map rule**: Rows are sorted by accuracy (correct / answered) descending; unattempted categories go last. A category is eligible for a tag only if it has at least 5 answered questions and at least 2 categories are eligible; the top eligible row gets "STRONGEST" and the bottom one "NEEDS WORK". Nothing else is labelled.
+  * Section 05: Recent attempts (Width: ~70%):
+    * Columns: Date (relative, e.g. "Today, 15:10"), Subject (first two category names, then "+N"), Difficulty, Score, Time taken, "Review →".
+    * Hairline row dividers, no zebra stripes. Footer: "N quizzes in total" and "View all attempts →" link.
+    * Empty state for 0 attempts: "No quizzes yet."
+  * Mock Interview Tile (Width: ~30%):
+    * Dashed border, disabled look, tag "PLANNED", text: "AI-powered mock interviews — planned for the next phase."
 * **Data Sources & Logic:**
-  * Greeting: Derived from local time (`LocalTime.now().getHour()`) and `currentUser.getFullName().split(" ")[0]`.
-  * Questions Attempted: `SELECT COUNT(*) FROM attempt_answers aa JOIN quiz_attempts qa ON aa.attempt_id = qa.id WHERE qa.user_id = ? AND aa.selected_option IS NOT NULL`
-  * 7-day delta rule: `SELECT COUNT(*) FROM attempt_answers aa JOIN quiz_attempts qa ON aa.attempt_id = qa.id WHERE qa.user_id = ? AND aa.selected_option IS NOT NULL AND qa.submitted_at >= datetime('now', '-7 days')`. Displayed as `+{count} this week` only if count > 0; otherwise omitted.
-  * Quizzes Completed: `SELECT COUNT(*) FROM quiz_attempts WHERE user_id = ?`
-  * Average Score: `SELECT COALESCE(AVG(score_percent), 0) FROM quiz_attempts WHERE user_id = ?`
-  * Best Score: `SELECT score_percent, subjects_label, submitted_at FROM quiz_attempts WHERE user_id = ? ORDER BY score_percent DESC, submitted_at DESC LIMIT 1`
-  * Score History Chart: `SELECT id, score_percent, submitted_at FROM quiz_attempts WHERE user_id = ? ORDER BY submitted_at ASC LIMIT 10`
-  * Category Accuracy:
-    ```sql
-    SELECT c.name,
-           COUNT(aa.id) AS attempted,
-           SUM(CASE WHEN aa.is_correct = 1 THEN 1 ELSE 0 END) AS correct
-    FROM attempt_answers aa
-    JOIN questions q ON aa.question_id = q.id
-    JOIN categories c ON q.category_id = c.id
-    JOIN quiz_attempts qa ON aa.attempt_id = qa.id
-    WHERE qa.user_id = ? AND aa.selected_option IS NOT NULL
-    GROUP BY c.id
-    ORDER BY (CAST(SUM(CASE WHEN aa.is_correct = 1 THEN 1 ELSE 0 END) AS FLOAT) / COUNT(aa.id)) DESC
-    ```
-  * Recent Attempts: `SELECT id, subjects_label, difficulty, score_percent, correct_count, question_count, time_taken_seconds, submitted_at FROM quiz_attempts WHERE user_id = ? ORDER BY submitted_at DESC LIMIT 5`
-  * **Empty State:** If user has 0 attempts, show clear student-friendly message: "No quiz attempts yet. Select your subjects on the left and click 'Begin quiz' to start your first practice drill." Metric tiles display "0" or "—".
+  * Loaded via `DashboardService.loadDashboard(userId)` on a background Task via `AppExecutor`.
+  * Real-time reloading whenever Dashboard is shown.
+  * Loading state: "Loading your dashboard…".
+  * Failure state: Student-friendly error message with "Try again" button.
 
 ---
 

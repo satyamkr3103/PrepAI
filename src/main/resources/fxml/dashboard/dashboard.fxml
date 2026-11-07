@@ -1,0 +1,292 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<?import javafx.geometry.Insets?>
+<?import javafx.scene.chart.CategoryAxis?>
+<?import javafx.scene.chart.LineChart?>
+<?import javafx.scene.chart.NumberAxis?>
+<?import javafx.scene.control.Button?>
+<?import javafx.scene.control.Label?>
+<?import javafx.scene.control.ProgressIndicator?>
+<?import javafx.scene.control.ScrollPane?>
+<?import javafx.scene.layout.FlowPane?>
+<?import javafx.scene.layout.HBox?>
+<?import javafx.scene.layout.Region?>
+<?import javafx.scene.layout.StackPane?>
+<?import javafx.scene.layout.VBox?>
+
+<ScrollPane fx:id="dashboardScrollPane" xmlns="http://javafx.com/javafx/21" xmlns:fx="http://javafx.com/fxml/1"
+            fx:controller="com.prepai.controller.dashboard.DashboardController"
+            fitToWidth="true" hbarPolicy="NEVER" vbarPolicy="AS_NEEDED"
+            styleClass="dashboard-scroll-pane">
+    <content>
+        <StackPane fx:id="rootStackPane" alignment="TOP_CENTER" style="-fx-background-color: transparent;">
+            <children>
+                <VBox fx:id="loadingPane" alignment="CENTER" spacing="16.0" visible="false" managed="false" minHeight="500.0">
+                    <children>
+                        <ProgressIndicator maxWidth="40.0" maxHeight="40.0"/>
+                        <Label text="Loading your dashboard…" styleClass="body-md, text-muted"/>
+                    </children>
+                </VBox>
+
+                <VBox fx:id="errorPane" alignment="CENTER" spacing="16.0" visible="false" managed="false" minHeight="500.0">
+                    <children>
+                        <Label text="Could not load dashboard data." styleClass="headline-sm"/>
+                        <Label text="Please check your connection and try again." styleClass="body-sm, text-muted"/>
+                        <Button text="Try again" styleClass="btn-secondary" onAction="#onRetryClick"/>
+                    </children>
+                </VBox>
+
+                <VBox fx:id="dashboardContent" maxWidth="1100.0" spacing="28.0" alignment="TOP_CENTER">
+                    <padding>
+                        <Insets top="32.0" right="36.0" bottom="36.0" left="36.0"/>
+                    </padding>
+                    <children>
+                        <HBox alignment="BOTTOM_LEFT" spacing="16.0">
+                            <children>
+                                <VBox spacing="4.0" HBox.hgrow="ALWAYS">
+                                    <children>
+                                        <Label fx:id="greetingLabel" text="Good evening, Student." styleClass="headline-lg"/>
+                                        <Label fx:id="subtitleLabel" text="Take your first quiz to start tracking your progress." styleClass="body-sm"/>
+                                    </children>
+                                </VBox>
+                                <VBox alignment="BOTTOM_RIGHT" spacing="4.0">
+                                    <children>
+                                        <Label fx:id="todayDateLabel" text="21 OCT 2026" styleClass="label-mono-md"/>
+                                    </children>
+                                </VBox>
+                            </children>
+                        </HBox>
+
+                        <HBox spacing="24.0" alignment="TOP_LEFT">
+                            <children>
+                                <VBox styleClass="card" spacing="16.0" HBox.hgrow="ALWAYS">
+                                    <children>
+                                        <VBox spacing="2.0">
+                                            <children>
+                                                <Label text="01   START A NEW QUIZ" styleClass="label-mono-sm"/>
+                                                <Label text="Start a new quiz" styleClass="headline-sm"/>
+                                            </children>
+                                        </VBox>
+
+                                        <VBox spacing="8.0">
+                                            <children>
+                                                <Label text="SELECT SUBJECTS" styleClass="label-mono-sm"/>
+                                                <FlowPane fx:id="subjectChipsPane" hgap="8.0" vgap="8.0"/>
+                                                <HBox spacing="12.0" alignment="CENTER_LEFT">
+                                                    <children>
+                                                        <Button text="Select all" styleClass="btn-link-subtle" onAction="#onSelectAllSubjects"/>
+                                                        <Label text="·" styleClass="label-mono-sm"/>
+                                                        <Button text="Clear" styleClass="btn-link-subtle" onAction="#onClearSubjects"/>
+                                                    </children>
+                                                </HBox>
+                                            </children>
+                                        </VBox>
+
+                                        <HBox spacing="24.0" alignment="CENTER_LEFT">
+                                            <children>
+                                                <VBox spacing="8.0" HBox.hgrow="ALWAYS">
+                                                    <children>
+                                                        <Label text="DIFFICULTY" styleClass="label-mono-sm"/>
+                                                        <HBox styleClass="segmented-group">
+                                                            <children>
+                                                                <Button fx:id="diffEasyBtn" text="Easy" styleClass="segmented-btn" onAction="#onDiffEasyClick"/>
+                                                                <Button fx:id="diffMedBtn" text="Medium" styleClass="segmented-btn, segmented-btn-selected" onAction="#onDiffMedClick"/>
+                                                                <Button fx:id="diffHardBtn" text="Hard" styleClass="segmented-btn" onAction="#onDiffHardClick"/>
+                                                            </children>
+                                                        </HBox>
+                                                    </children>
+                                                </VBox>
+
+                                                <VBox spacing="8.0" HBox.hgrow="ALWAYS">
+                                                    <children>
+                                                        <Label text="QUESTIONS" styleClass="label-mono-sm"/>
+                                                        <HBox styleClass="segmented-group">
+                                                            <children>
+                                                                <Button fx:id="count10Btn" text="10" styleClass="segmented-btn" onAction="#onCount10Click"/>
+                                                                <Button fx:id="count20Btn" text="20" styleClass="segmented-btn, segmented-btn-selected" onAction="#onCount20Click"/>
+                                                                <Button fx:id="count30Btn" text="30" styleClass="segmented-btn" onAction="#onCount30Click"/>
+                                                            </children>
+                                                        </HBox>
+                                                    </children>
+                                                </VBox>
+                                            </children>
+                                        </HBox>
+
+                                        <Region styleClass="hairline-row"/>
+
+                                        <HBox alignment="CENTER_LEFT" spacing="16.0">
+                                            <children>
+                                                <HBox alignment="CENTER_LEFT" spacing="8.0" HBox.hgrow="ALWAYS">
+                                                    <children>
+                                                        <StackPane fx:id="clockIconContainer"/>
+                                                        <Label fx:id="timeLimitLabel" text="25:00" styleClass="label-mono-md"/>
+                                                        <Label text="Auto-submits when time runs out." styleClass="body-sm"/>
+                                                    </children>
+                                                </HBox>
+                                                <HBox alignment="CENTER_RIGHT" spacing="12.0">
+                                                    <children>
+                                                        <Label fx:id="subjectHintLabel" text="Pick at least one subject" styleClass="label-mono-sm, text-muted"/>
+                                                        <Button fx:id="beginQuizButton" text="Begin quiz →" styleClass="btn-primary" onAction="#onBeginQuizClick"/>
+                                                    </children>
+                                                </HBox>
+                                            </children>
+                                        </HBox>
+                                    </children>
+                                </VBox>
+
+                                <VBox styleClass="card" spacing="16.0" minWidth="320.0" prefWidth="380.0" HBox.hgrow="NEVER">
+                                    <children>
+                                        <VBox spacing="2.0">
+                                            <children>
+                                                <Label text="02   YOUR NUMBERS" styleClass="label-mono-sm"/>
+                                                <Label text="Your numbers" styleClass="headline-sm"/>
+                                            </children>
+                                        </VBox>
+
+                                        <VBox spacing="14.0">
+                                            <children>
+                                                <VBox spacing="2.0" styleClass="hairline-row">
+                                                    <children>
+                                                        <Label fx:id="numQuestionsAttempted" text="0" styleClass="headline-lg"/>
+                                                        <HBox alignment="CENTER_LEFT" spacing="8.0">
+                                                            <children>
+                                                                <Label text="QUESTIONS ATTEMPTED" styleClass="label-mono-sm"/>
+                                                                <Label fx:id="numQuestions7Days" text="+0 in the last 7 days" styleClass="label-mono-sm, text-lime" visible="false" managed="false"/>
+                                                            </children>
+                                                        </HBox>
+                                                    </children>
+                                                </VBox>
+
+                                                <VBox spacing="2.0" styleClass="hairline-row">
+                                                    <children>
+                                                        <Label fx:id="numQuizzesCompleted" text="0" styleClass="headline-lg"/>
+                                                        <Label text="QUIZZES COMPLETED" styleClass="label-mono-sm"/>
+                                                    </children>
+                                                </VBox>
+
+                                                <VBox spacing="2.0" styleClass="hairline-row">
+                                                    <children>
+                                                        <Label fx:id="numAverageScore" text="—" styleClass="headline-lg"/>
+                                                        <Label text="AVERAGE SCORE" styleClass="label-mono-sm"/>
+                                                    </children>
+                                                </VBox>
+
+                                                <VBox spacing="2.0">
+                                                    <children>
+                                                        <Label fx:id="numBestScore" text="—" styleClass="headline-lg, text-vermilion"/>
+                                                        <Label text="BEST SCORE" styleClass="label-mono-sm"/>
+                                                        <Label fx:id="bestScoreSubtext" text="—" styleClass="label-mono-sm, text-muted"/>
+                                                    </children>
+                                                </VBox>
+                                            </children>
+                                        </VBox>
+                                    </children>
+                                </VBox>
+                            </children>
+                        </HBox>
+
+                        <HBox spacing="24.0" alignment="TOP_LEFT">
+                            <children>
+                                <VBox styleClass="card" spacing="16.0" HBox.hgrow="ALWAYS">
+                                    <children>
+                                        <HBox alignment="CENTER_LEFT">
+                                            <children>
+                                                <VBox spacing="2.0" HBox.hgrow="ALWAYS">
+                                                    <children>
+                                                        <Label text="03   SCORE HISTORY" styleClass="label-mono-sm"/>
+                                                        <Label text="Score history" styleClass="headline-sm"/>
+                                                    </children>
+                                                </VBox>
+                                                <HBox spacing="12.0" alignment="CENTER_RIGHT">
+                                                    <children>
+                                                        <Label fx:id="chartAverageBadge" text="Your average —" styleClass="label-mono-sm"/>
+                                                        <Label fx:id="chartBestBadge" text="Best · —" styleClass="label-mono-sm, text-vermilion"/>
+                                                    </children>
+                                                </HBox>
+                                            </children>
+                                        </HBox>
+
+                                        <StackPane fx:id="chartContainer" prefHeight="220.0">
+                                            <children>
+                                                <LineChart fx:id="scoreLineChart" createSymbols="true" legendVisible="false" animated="false">
+                                                    <xAxis>
+                                                        <CategoryAxis fx:id="chartXAxis" animated="false"/>
+                                                    </xAxis>
+                                                    <yAxis>
+                                                        <NumberAxis fx:id="chartYAxis" lowerBound="0.0" upperBound="100.0" tickUnit="25.0" autoRanging="false" animated="false"/>
+                                                    </yAxis>
+                                                </LineChart>
+                                                <VBox fx:id="chartEmptyBox" alignment="CENTER" spacing="8.0" visible="false" managed="false">
+                                                    <children>
+                                                        <Label text="Your score history appears here after your second quiz." styleClass="body-md, text-muted"/>
+                                                    </children>
+                                                </VBox>
+                                            </children>
+                                        </StackPane>
+                                    </children>
+                                </VBox>
+
+                                <VBox styleClass="card" spacing="16.0" minWidth="320.0" prefWidth="380.0" HBox.hgrow="NEVER">
+                                    <children>
+                                        <VBox spacing="2.0">
+                                            <children>
+                                                <Label text="04   SUBJECT MAP" styleClass="label-mono-sm"/>
+                                                <Label text="Subject map" styleClass="headline-sm"/>
+                                            </children>
+                                        </VBox>
+                                        <VBox fx:id="subjectMapListContainer" spacing="12.0"/>
+                                    </children>
+                                </VBox>
+                            </children>
+                        </HBox>
+
+                        <HBox spacing="24.0" alignment="TOP_LEFT">
+                            <children>
+                                <VBox styleClass="card" spacing="16.0" HBox.hgrow="ALWAYS">
+                                    <children>
+                                        <VBox spacing="2.0">
+                                            <children>
+                                                <Label text="05   RECENT ATTEMPTS" styleClass="label-mono-sm"/>
+                                                <Label text="Recent attempts" styleClass="headline-sm"/>
+                                            </children>
+                                        </VBox>
+
+                                        <VBox fx:id="recentAttemptsTableContainer" spacing="0.0"/>
+
+                                        <VBox fx:id="recentAttemptsEmptyBox" alignment="CENTER" spacing="8.0" visible="false" managed="false" prefHeight="100.0">
+                                            <children>
+                                                <Label text="No quizzes yet." styleClass="body-md, text-muted"/>
+                                            </children>
+                                        </VBox>
+
+                                        <Region styleClass="hairline-row"/>
+
+                                        <HBox alignment="CENTER_LEFT">
+                                            <children>
+                                                <Label fx:id="totalQuizzesFooterLabel" text="0 quizzes in total" styleClass="label-mono-sm, text-muted"/>
+                                                <Region HBox.hgrow="ALWAYS"/>
+                                                <Button text="View all attempts →" styleClass="btn-link" onAction="#onViewAllAttemptsClick"/>
+                                            </children>
+                                        </HBox>
+                                    </children>
+                                </VBox>
+
+                                <VBox styleClass="card, mock-interview-tile" spacing="12.0" minWidth="280.0" prefWidth="320.0" HBox.hgrow="NEVER" mouseTransparent="true">
+                                    <children>
+                                        <HBox>
+                                            <children>
+                                                <Label text="PLANNED" styleClass="pill-tag, tag-planned"/>
+                                            </children>
+                                        </HBox>
+                                        <Label text="Mock Interview" styleClass="headline-sm"/>
+                                        <Label text="AI-powered mock interviews — planned for the next phase." styleClass="body-sm" wrapText="true"/>
+                                    </children>
+                                </VBox>
+                            </children>
+                        </HBox>
+                    </children>
+                </VBox>
+            </children>
+        </StackPane>
+    </content>
+</ScrollPane>

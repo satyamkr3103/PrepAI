@@ -452,3 +452,206 @@
     -fx-font-weight: bold;
     -fx-text-fill: white;
 }
+
+.topic-chip {
+    -fx-font-family: -font-mono;
+    -fx-font-size: 11px;
+    -fx-background-color: -color-card-bg;
+    -fx-border-color: -color-card-border;
+    -fx-border-width: 1px;
+    -fx-border-radius: 4px;
+    -fx-background-radius: 4px;
+    -fx-text-fill: -color-text-primary;
+    -fx-padding: 6px 12px;
+    -fx-cursor: hand;
+}
+
+.topic-chip:hover {
+    -fx-border-color: -color-text-muted;
+}
+
+.topic-chip-selected {
+    -fx-background-color: -color-sidebar-bg;
+    -fx-border-color: -color-sidebar-border;
+    -fx-text-fill: -color-lime;
+    -fx-font-weight: bold;
+}
+
+.segmented-group {
+    -fx-background-color: -color-card-bg;
+    -fx-border-color: -color-card-border;
+    -fx-border-width: 1px;
+    -fx-border-radius: 4px;
+    -fx-background-radius: 4px;
+    -fx-padding: 2px;
+}
+
+.segmented-btn {
+    -fx-font-family: -font-sans;
+    -fx-font-size: 13px;
+    -fx-background-color: transparent;
+    -fx-text-fill: -color-text-secondary;
+    -fx-padding: 6px 14px;
+    -fx-background-radius: 3px;
+    -fx-border-width: 0;
+    -fx-cursor: hand;
+}
+
+.segmented-btn:hover {
+    -fx-text-fill: -color-text-primary;
+}
+
+.segmented-btn-selected {
+    -fx-background-color: -color-card-raised;
+    -fx-text-fill: -color-text-primary;
+    -fx-font-weight: bold;
+    -fx-effect: dropshadow(three-pass-box, rgba(0,0,0,0.06), 2, 0, 0, 1);
+}
+
+.pill-tag {
+    -fx-font-family: -font-mono-medium;
+    -fx-font-size: 10px;
+    -fx-font-weight: bold;
+    -fx-padding: 2px 6px;
+    -fx-background-radius: 3px;
+    -fx-border-radius: 3px;
+}
+
+.tag-strongest {
+    -fx-background-color: -color-lime;
+    -fx-text-fill: -color-lime-text;
+}
+
+.tag-needs-work {
+    -fx-background-color: -color-vermilion;
+    -fx-text-fill: -color-vermilion-text;
+}
+
+.tag-planned {
+    -fx-background-color: -color-card-border;
+    -fx-text-fill: -color-text-secondary;
+}
+
+.subject-progress-track {
+    -fx-background-color: -color-hairline;
+    -fx-background-radius: 2px;
+}
+
+.subject-progress-lime {
+    -fx-background-color: -color-lime;
+    -fx-background-radius: 2px;
+}
+
+.subject-progress-vermilion {
+    -fx-background-color: -color-vermilion;
+    -fx-background-radius: 2px;
+}
+
+.subject-progress-ink {
+    -fx-background-color: -color-text-primary;
+    -fx-background-radius: 2px;
+}
+
+.mock-interview-tile {
+    -fx-border-style: dashed;
+    -fx-border-color: -color-card-border;
+    -fx-border-width: 1px;
+    -fx-background-color: -color-card-bg;
+    -fx-opacity: 0.85;
+}
+
+.hairline-row {
+    -fx-border-color: transparent transparent -color-hairline transparent;
+    -fx-border-width: 0 0 1px 0;
+    -fx-padding: 8px 0;
+}
+
+.btn-link {
+    -fx-font-family: -font-sans;
+    -fx-font-size: 13px;
+    -fx-text-fill: -color-vermilion;
+    -fx-background-color: transparent;
+    -fx-padding: 0;
+    -fx-cursor: hand;
+    -fx-border-width: 0;
+}
+
+.btn-link:hover {
+    -fx-underline: true;
+}
+
+.btn-link-subtle {
+    -fx-font-family: -font-sans;
+    -fx-font-size: 12px;
+    -fx-text-fill: -color-text-muted;
+    -fx-background-color: transparent;
+    -fx-padding: 0;
+    -fx-cursor: hand;
+    -fx-border-width: 0;
+}
+
+.btn-link-subtle:hover {
+    -fx-text-fill: -color-text-primary;
+    -fx-underline: true;
+}
+
+.dashboard-scroll-pane {
+    -fx-background-color: transparent;
+    -fx-background: transparent;
+    -fx-border-width: 0;
+    -fx-padding: 0;
+}
+
+.dashboard-scroll-pane > .viewport {
+    -fx-background-color: transparent;
+}
+
+.dashboard-scroll-pane .scroll-bar:vertical {
+    -fx-background-color: transparent;
+    -fx-pref-width: 8px;
+}
+
+.dashboard-scroll-pane .scroll-bar:vertical .thumb {
+    -fx-background-color: -color-card-border;
+    -fx-background-radius: 4px;
+}
+
+.dashboard-scroll-pane .scroll-bar:vertical .track {
+    -fx-background-color: transparent;
+}
+
+.dashboard-scroll-pane .scroll-bar:vertical .increment-button,
+.dashboard-scroll-pane .scroll-bar:vertical .decrement-button {
+    -fx-pref-height: 0;
+    -fx-padding: 0;
+    -fx-background-color: transparent;
+}
+
+.chart-plot-background {
+    -fx-background-color: transparent;
+}
+
+.chart-vertical-grid-lines,
+.chart-horizontal-grid-lines {
+    -fx-stroke: -color-hairline;
+    -fx-stroke-dash-array: 2 4;
+}
+
+.chart-series-line {
+    -fx-stroke: -color-text-primary;
+    -fx-stroke-width: 2px;
+}
+
+.default-color0.chart-line-symbol {
+    -fx-background-color: -color-text-primary, -color-card-bg;
+    -fx-background-insets: 0, 2;
+    -fx-background-radius: 5px;
+    -fx-padding: 5px;
+}
+
+.chart-best-symbol {
+    -fx-background-color: -color-vermilion, -color-card-bg;
+    -fx-background-insets: 0, 2;
+    -fx-background-radius: 6px;
+    -fx-padding: 6px;
+}

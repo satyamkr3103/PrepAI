@@ -52,6 +52,12 @@ public class PrepAIApp extends Application {
             int qCount = dbManager.getQuestionCount();
             int cCount = dbManager.getCategoryCount();
             LOGGER.info("Database ready: " + qCount + " questions in " + cCount + " categories");
+
+            boolean isSeedDemo = getParameters().getRaw().contains("--seed-demo")
+                    || getParameters().getUnnamed().contains("--seed-demo");
+            if (isSeedDemo) {
+                com.prepai.database.DemoDataSeeder.seed(AppContext.getInstance());
+            }
         } catch (DatabaseException e) {
             LOGGER.log(Level.SEVERE, "Failed to initialize SQLite database", e);
             databaseInitErrorMessage = e.getMessage();

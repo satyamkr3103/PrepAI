@@ -4,7 +4,13 @@ This document registers temporary developer preview stubs and tooling. As featur
 
 | Component / File | Description | Status / Planned Removal |
 |---|---|---|
+| `Practice Placeholder Panel & NavigationState Hand-off` | Temporary placeholder card in AppShell displaying pending `QuizSetup` parameters. | Scheduled for Phase 5 (Practice Quiz & Execution Engine) |
+| `Review Placeholder Panel & NavigationState Hand-off` | Temporary placeholder card in AppShell displaying pending target attempt ID. | Scheduled for Phase 5 (Quiz Results & Answer Review) |
+| `Past Attempts Placeholder Panel` | Temporary placeholder card in AppShell for attempt history. | Scheduled for Phase 5 (Past Attempts Audit Desk) |
+| `Progress Analytics Placeholder Panel` | Temporary placeholder card in AppShell for analytics trends. | Scheduled for Phase 6 (Progress Analytics) |
+| `Settings Placeholder Panel` | Temporary placeholder card in AppShell for preferences. | Scheduled for Phase 7 (Settings & Profile) |
 | `com.prepai.util.DevSnapshot` | Visual snapshot capture tool (`--snapshot`). Generates multi-resolution (1440x900, 1280x800) light and dark PNG renders for visual comparison. | Dev tool; scheduled for removal in Phase 8 |
-| `src/main/resources/fxml/shell/app-shell.fxml` (Preview Metric Cards) | Displays static preview metrics ("412 questions", "23 quizzes", "72% avg", "94% best") and developer shortcut hints within the content area. Visible only in `--dev` mode. | Scheduled for Phase 4 (Dashboard & Navigation Routing) |
+| `PrepAIApp` Developer Shortcuts (`Ctrl+Shift+D`, `Ctrl+Shift+S`) | Keyboard shortcuts for rapid view and theme toggling during pair-programming. | Dev tool; scheduled for removal in Phase 8 |
+| `src/main/resources/fxml/shell/app-shell.fxml` (Preview Metric Cards) | Displays static preview metrics ("412 questions", "23 quizzes", "72% avg", "94% best") and developer shortcut hints. | REMOVED in Phase 4 |
 | `com.prepai.controller.auth.SignInController` (Dev Sign In Bypass) | Dev bypass skipping authentication validation. | REMOVED in Phase 3 |
 | `com.prepai.controller.shell.AppShellController` (Mock Sidebar User Identity) | Hardcoded profile ("Ananya Kumar") in sidebar footer. | REMOVED in Phase 3 |

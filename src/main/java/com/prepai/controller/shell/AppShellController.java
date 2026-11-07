@@ -3,11 +3,17 @@ package com.prepai.controller.shell;
 import com.prepai.config.AppConfig;
 import com.prepai.config.AppContext;
 import com.prepai.controller.BaseController;
+import com.prepai.controller.dashboard.DashboardController;
+import com.prepai.model.QuizSetup;
 import com.prepai.model.User;
 import com.prepai.util.Icons;
 import com.prepai.util.ScreenNavigator;
 import javafx.fxml.FXML;
+import javafx.fxml.FXMLLoader;
+import javafx.geometry.Insets;
+import javafx.geometry.Pos;
 import javafx.scene.Node;
+import javafx.scene.Parent;
 import javafx.scene.control.Button;
 import javafx.scene.control.Label;
 import javafx.scene.layout.HBox;
@@ -15,7 +21,8 @@ import javafx.scene.layout.StackPane;
 import javafx.scene.layout.VBox;
 import javafx.scene.shape.SVGPath;
 
-import java.time.LocalTime;
+import java.io.IOException;
+import java.util.logging.Level;
 import java.util.logging.Logger;
 
 public class AppShellController extends BaseController {
@@ -37,15 +44,13 @@ public class AppShellController extends BaseController {
     @FXML private Label userEmailLabel;
     @FXML private Button logoutButton;
 
-    @FXML private Label greetingLabel;
-    @FXML private HBox statsCardsContainer;
-    @FXML private VBox devNoticeBox;
+    private DashboardController currentDashboardController;
 
     @Override
     public void onInit() {
         setupNavIcons();
         setupUserBlock();
-        setupDevContent();
+        showDashboard();
     }
 
     private void setupNavIcons() {
@@ -85,21 +90,15 @@ public class AppShellController extends BaseController {
             if (userInitialsLabel != null) {
                 userInitialsLabel.setText(currentUser.getInitials());
             }
-            if (greetingLabel != null) {
-                greetingLabel.setText(computeGreeting(currentUser.getFirstName()));
-            }
         } else if (AppConfig.isDevMode()) {
             if (userNameLabel != null) {
                 userNameLabel.setText("Ananya Kumar");
             }
             if (userEmailLabel != null) {
-                userEmailLabel.setText("ananya@university.edu");
+                userEmailLabel.setText("demo@example.com");
             }
             if (userInitialsLabel != null) {
                 userInitialsLabel.setText("AK");
-            }
-            if (greetingLabel != null) {
-                greetingLabel.setText(computeGreeting("Ananya"));
             }
         } else {
             if (userNameLabel != null) {
@@ -111,70 +110,37 @@ public class AppShellController extends BaseController {
             if (userInitialsLabel != null) {
                 userInitialsLabel.setText("--");
             }
-            if (greetingLabel != null) {
-                greetingLabel.setText(computeGreeting(""));
-            }
-        }
-    }
-
-    private String computeGreeting(String firstName) {
-        int hour = LocalTime.now().getHour();
-        String salutation;
-        if (hour < 12) {
-            salutation = "Good morning";
-        } else if (hour < 17) {
-            salutation = "Good afternoon";
-        } else {
-            salutation = "Good evening";
-        }
-
-        if (firstName != null && !firstName.trim().isEmpty()) {
-            return salutation + ", " + firstName.trim() + ".";
-        }
-        return salutation + ".";
-    }
-
-    private void setupDevContent() {
-        if (!AppConfig.isDevMode()) {
-            if (statsCardsContainer != null) {
-                statsCardsContainer.setVisible(false);
-                statsCardsContainer.setManaged(false);
-            }
-            if (devNoticeBox != null) {
-                devNoticeBox.setVisible(false);
-                devNoticeBox.setManaged(false);
-            }
         }
     }
 
     @FXML
-    private void onDashboardClick() {
-        setActiveNav(navDashboard);
+    public void onDashboardClick() {
+        showDashboard();
     }
 
     @FXML
-    private void onPracticeClick() {
-        setActiveNav(navPractice);
+    public void onPracticeClick() {
+        showPracticePlaceholder();
     }
 
     @FXML
-    private void onHistoryClick() {
-        setActiveNav(navHistory);
+    public void onHistoryClick() {
+        showHistoryPlaceholder();
     }
 
     @FXML
-    private void onAnalyticsClick() {
-        setActiveNav(navAnalytics);
+    public void onAnalyticsClick() {
+        showAnalyticsPlaceholder();
     }
 
     @FXML
-    private void onMockClick() {
-        setActiveNav(navMock);
+    public void onMockClick() {
+        showMockPlaceholder();
     }
 
     @FXML
-    private void onSettingsClick() {
-        setActiveNav(navSettings);
+    public void onSettingsClick() {
+        showSettingsPlaceholder();
     }
 
     @FXML
@@ -186,6 +152,155 @@ public class AppShellController extends BaseController {
         if (navigator != null) {
             navigator.showFullScreen(ScreenNavigator.Screen.SIGN_IN);
         }
+    }
+
+    public void showDashboard() {
+        if (currentDashboardController != null) {
+            currentDashboardController.deactivate();
+        }
+        setActiveNav(navDashboard);
+
+        try {
+            FXMLLoader loader = new FXMLLoader(getClass().getResource("/fxml/dashboard/dashboard.fxml"));
+            Parent root = loader.load();
+
+            DashboardController controller = loader.getController();
+            controller.setNavigator(navigator);
+            controller.setAppContext(appContext != null ? appContext : AppContext.getInstance());
+            controller.setAppShellController(this);
+            controller.onInit();
+
+            this.currentDashboardController = controller;
+            setContent(root);
+        } catch (IOException e) {
+            LOGGER.log(Level.SEVERE, "Failed to load dashboard.fxml", e);
+        }
+    }
+
+    public void showPracticePlaceholder() {
+        if (currentDashboardController != null) {
+            currentDashboardController.deactivate();
+        }
+        setActiveNav(navPractice);
+
+        AppContext context = appContext != null ? appContext : AppContext.getInstance();
+        QuizSetup setup = context.getNavigationState().getPendingQuizSetup();
+        String details = null;
+        if (setup != null) {
+            details = "Quiz setup pending: " + setup.categoryIds().size()
+                    + " subjects selected, " + setup.difficulty()
+                    + " difficulty, " + setup.questionCount() + " questions.";
+        }
+        Node node = createPlaceholderNode(
+                "Practice Session",
+                "Practice quiz execution engine will be activated in Phase 5.",
+                details
+        );
+        setContent(node);
+    }
+
+    public void showReviewPlaceholder(int attemptId) {
+        if (currentDashboardController != null) {
+            currentDashboardController.deactivate();
+        }
+        setActiveNav(null);
+
+        Node node = createPlaceholderNode(
+                "Answer Review",
+                "Detailed question-by-question review for Attempt #" + attemptId + " will be activated in Phase 5.",
+                "Review inspection view with question audit grid."
+        );
+        setContent(node);
+    }
+
+    public void showHistoryPlaceholder() {
+        if (currentDashboardController != null) {
+            currentDashboardController.deactivate();
+        }
+        setActiveNav(navHistory);
+
+        Node node = createPlaceholderNode(
+                "Past Attempts",
+                "Attempt history filter and audit desk will be activated in Phase 5.",
+                "Paginated attempt history with difficulty and score sorting."
+        );
+        setContent(node);
+    }
+
+    public void showAnalyticsPlaceholder() {
+        if (currentDashboardController != null) {
+            currentDashboardController.deactivate();
+        }
+        setActiveNav(navAnalytics);
+
+        Node node = createPlaceholderNode(
+                "Progress Analytics",
+                "Accuracy trends, time metrics, and category breakdown will be activated in Phase 6.",
+                "Category mastery analysis and multi-quiz comparison."
+        );
+        setContent(node);
+    }
+
+    public void showMockPlaceholder() {
+        if (currentDashboardController != null) {
+            currentDashboardController.deactivate();
+        }
+        setActiveNav(navMock);
+
+        Node node = createPlaceholderNode(
+                "Mock Interview",
+                "AI-powered mock interview module is planned for a future release.",
+                "Voice-enabled technical and HR interview simulation."
+        );
+        setContent(node);
+    }
+
+    public void showSettingsPlaceholder() {
+        if (currentDashboardController != null) {
+            currentDashboardController.deactivate();
+        }
+        setActiveNav(navSettings);
+
+        Node node = createPlaceholderNode(
+                "Settings",
+                "User preferences and configuration panel will be activated in Phase 7.",
+                "Theme switcher, profile details, and database diagnostic tools."
+        );
+        setContent(node);
+    }
+
+    private Node createPlaceholderNode(String title, String subtitle, String details) {
+        VBox box = new VBox(16.0);
+        box.setAlignment(Pos.CENTER);
+        box.setMaxWidth(600.0);
+        box.getStyleClass().add("card");
+        box.setPadding(new Insets(36.0));
+
+        Label titleLabel = new Label(title);
+        titleLabel.getStyleClass().add("headline-md");
+
+        Label subLabel = new Label(subtitle);
+        subLabel.getStyleClass().add("body-md");
+        subLabel.setWrapText(true);
+
+        box.getChildren().addAll(titleLabel, subLabel);
+
+        if (details != null && !details.isBlank()) {
+            Label detailsLabel = new Label(details);
+            detailsLabel.getStyleClass().addAll("body-sm", "text-muted");
+            detailsLabel.setWrapText(true);
+            box.getChildren().add(detailsLabel);
+        }
+
+        Button backBtn = new Button("← Back to Dashboard");
+        backBtn.getStyleClass().add("btn-secondary");
+        backBtn.setOnAction(e -> showDashboard());
+        box.getChildren().add(backBtn);
+
+        StackPane container = new StackPane(box);
+        container.setPadding(new Insets(48.0));
+        container.setAlignment(Pos.CENTER);
+        return container;
     }
 
     private void setActiveNav(Button activeButton) {
@@ -208,5 +323,9 @@ public class AppShellController extends BaseController {
 
     public StackPane getContentArea() {
         return contentArea;
+    }
+
+    public DashboardController getCurrentDashboardController() {
+        return currentDashboardController;
     }
 }

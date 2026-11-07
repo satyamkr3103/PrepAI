@@ -2,7 +2,10 @@ package com.prepai.util;
 
 import com.prepai.config.AppContext;
 import com.prepai.controller.BaseController;
+import com.prepai.controller.dashboard.DashboardController;
+import com.prepai.controller.shell.AppShellController;
 import com.prepai.database.DatabaseManager;
+import com.prepai.database.DemoDataSeeder;
 import com.prepai.model.User;
 import javafx.application.Platform;
 import javafx.fxml.FXMLLoader;
@@ -26,6 +29,9 @@ public final class DevSnapshot {
 
     private static final Logger LOGGER = Logger.getLogger(DevSnapshot.class.getName());
 
+    private record DashboardTarget(String prefix, User user) {
+    }
+
     private DevSnapshot() {
     }
 
@@ -43,7 +49,8 @@ public final class DevSnapshot {
             dbManager.initialize();
 
             AppContext context = new AppContext(dbManager);
-            User demoUser = context.getAuthService().register("Ananya Kumar", "demo@example.com", "Demo1234", "Demo1234");
+            DemoDataSeeder.seed(context);
+            User demoUser = context.getUserDao().findByEmail(DemoDataSeeder.DEMO_EMAIL).orElseThrow();
             User cleanUser = context.getAuthService().register("New Student", "new@example.com", "Demo1234", "Demo1234");
 
             int[][] dimensions = {
@@ -56,18 +63,33 @@ public final class DevSnapshot {
                     ThemeManager.Theme.DARK
             };
 
-            String[] screens = {
+            String[] authScreens = {
                     "sign-in",
                     "create-account"
             };
 
-            for (String screenName : screens) {
+            for (String screenName : authScreens) {
                 String fxmlPath = "/fxml/auth/" + screenName + ".fxml";
                 for (ThemeManager.Theme theme : themes) {
                     for (int[] dim : dimensions) {
                         int width = dim[0];
                         int height = dim[1];
                         captureAuthScreen(stage, context, fxmlPath, screenName, theme, width, height, outputDir);
+                    }
+                }
+            }
+
+            DashboardTarget[] dashboardTargets = {
+                    new DashboardTarget("dashboard", demoUser),
+                    new DashboardTarget("dashboard-newuser", cleanUser)
+            };
+
+            for (DashboardTarget target : dashboardTargets) {
+                for (ThemeManager.Theme theme : themes) {
+                    for (int[] dim : dimensions) {
+                        int width = dim[0];
+                        int height = dim[1];
+                        captureDashboardScreen(stage, context, target.prefix(), target.user(), theme, width, height, outputDir);
                     }
                 }
             }
@@ -124,6 +146,52 @@ public final class DevSnapshot {
             LOGGER.info("Captured snapshot: " + filename);
         } catch (Exception e) {
             LOGGER.log(Level.SEVERE, "Error capturing snapshot for " + screenName, e);
+        }
+    }
+
+    private static void captureDashboardScreen(Stage stage, AppContext context,
+                                               String prefix, User user, ThemeManager.Theme theme,
+                                               int width, int height, File outputDir) {
+        try {
+            context.getSessionManager().setCurrentUser(user);
+            FXMLLoader loader = new FXMLLoader(DevSnapshot.class.getResource("/fxml/shell/app-shell.fxml"));
+            Parent root = loader.load();
+
+            Scene scene = new Scene(root, width, height);
+            ScreenNavigator navigator = new ScreenNavigator(scene, context);
+
+            AppShellController shell = loader.getController();
+            shell.setNavigator(navigator);
+            shell.setAppContext(context);
+            navigator.setAppShellController(shell);
+            shell.onInit();
+
+            DashboardController dashController = shell.getCurrentDashboardController();
+            if (dashController != null) {
+                dashController.loadDashboardDataSync(user.getId());
+            }
+
+            ThemeManager.applyTheme(scene, theme);
+
+            stage.setScene(scene);
+            stage.setWidth(width);
+            stage.setHeight(height);
+            stage.show();
+
+            root.applyCss();
+            root.layout();
+
+            WritableImage fxImage = root.snapshot(new SnapshotParameters(), null);
+            BufferedImage bImage = toBufferedImage(fxImage);
+
+            String themeStr = theme == ThemeManager.Theme.LIGHT ? "light" : "dark";
+            String filename = String.format("%s-%s-%dx%d.png", prefix, themeStr, width, height);
+            File outputFile = new File(outputDir, filename);
+            ImageIO.write(bImage, "png", outputFile);
+
+            LOGGER.info("Captured snapshot: " + filename);
+        } catch (Exception e) {
+            LOGGER.log(Level.SEVERE, "Error capturing dashboard snapshot for " + prefix, e);
         }
     }
 
