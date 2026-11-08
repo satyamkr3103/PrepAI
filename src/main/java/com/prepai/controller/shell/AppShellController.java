@@ -1,6 +1,5 @@
 package com.prepai.controller.shell;
 
-import com.prepai.config.AppConfig;
 import com.prepai.config.AppContext;
 import com.prepai.controller.analytics.ProgressAnalyticsController;
 import com.prepai.controller.BaseController;

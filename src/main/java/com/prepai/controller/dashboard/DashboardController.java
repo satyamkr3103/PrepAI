@@ -1,6 +1,5 @@
 package com.prepai.controller.dashboard;
 
-import com.prepai.config.AppConfig;
 import com.prepai.config.AppContext;
 import com.prepai.controller.BaseController;
 import com.prepai.controller.shell.AppShellController;
@@ -14,8 +13,6 @@ import com.prepai.service.DashboardService;
 import com.prepai.util.AsyncLoader;
 import com.prepai.util.DisplayFormat;
 import com.prepai.util.Icons;
-import javafx.application.Platform;
-import javafx.concurrent.Task;
 import javafx.fxml.FXML;
 import javafx.geometry.Insets;
 import javafx.geometry.Pos;
@@ -37,7 +34,6 @@ import javafx.scene.layout.VBox;
 
 import java.time.LocalDate;
 import java.time.format.DateTimeFormatter;
-import java.util.ArrayList;
 import java.util.HashMap;
 import java.util.HashSet;
 import java.util.LinkedHashMap;

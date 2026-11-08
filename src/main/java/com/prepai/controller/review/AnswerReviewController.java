@@ -24,17 +24,14 @@ import javafx.scene.control.Label;
 import javafx.scene.input.KeyCode;
 import javafx.scene.layout.HBox;
 import javafx.scene.layout.Priority;
-import javafx.scene.layout.Region;
 import javafx.scene.layout.StackPane;
 import javafx.scene.layout.VBox;
 import javafx.scene.shape.SVGPath;
 
 import java.util.List;
-import java.util.logging.Logger;
 
 public class AnswerReviewController extends BaseController {
 
-    private static final Logger LOGGER = Logger.getLogger(AnswerReviewController.class.getName());
 
     @FXML
     private VBox reviewRootNode;

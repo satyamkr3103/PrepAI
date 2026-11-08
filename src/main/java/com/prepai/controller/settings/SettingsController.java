@@ -24,13 +24,9 @@ import javafx.scene.layout.HBox;
 import javafx.scene.layout.VBox;
 import javafx.scene.shape.SVGPath;
 
-import java.util.Objects;
-import java.util.logging.Level;
-import java.util.logging.Logger;
 
 public class SettingsController extends BaseController {
 
-    private static final Logger LOGGER = Logger.getLogger(SettingsController.class.getName());
 
     @FXML private Label titleLabel;
     @FXML private Label subtitleLabel;

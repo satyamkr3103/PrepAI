@@ -1,6 +1,5 @@
 package com.prepai.util;
 
-import com.prepai.config.AppConfig;
 import com.prepai.config.AppContext;
 import com.prepai.controller.BaseController;
 import com.prepai.controller.quiz.ActiveQuizController;

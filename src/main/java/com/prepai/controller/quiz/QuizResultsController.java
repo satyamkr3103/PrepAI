@@ -4,7 +4,6 @@ import com.prepai.config.AppContext;
 import com.prepai.controller.BaseController;
 import com.prepai.controller.shell.AppShellController;
 import com.prepai.exception.DatabaseException;
-import com.prepai.exception.QuizException;
 import com.prepai.model.Difficulty;
 import com.prepai.model.PositionResult;
 import com.prepai.model.QuestionResultStatus;

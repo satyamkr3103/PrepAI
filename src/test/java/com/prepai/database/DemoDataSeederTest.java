@@ -2,7 +2,6 @@ package com.prepai.database;
 
 import com.prepai.config.AppContext;
 import com.prepai.exception.DatabaseException;
-import com.prepai.model.AnswerOption;
 import com.prepai.model.AttemptSort;
 import com.prepai.model.AttemptSummary;
 import com.prepai.model.CategoryPerformance;
