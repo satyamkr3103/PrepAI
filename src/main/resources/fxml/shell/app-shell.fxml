@@ -15,7 +15,7 @@
                     <Insets top="24.0" right="20.0" bottom="24.0" left="20.0"/>
                 </padding>
                 <Label text="PrepAI" styleClass="sidebar-brand-title"/>
-                <Label text="INTERVIEW LAB" styleClass="sidebar-brand-sub"/>
+                <Label text="ASSESMENT LAB" styleClass="sidebar-brand-sub"/>
             </VBox>
 
             <VBox spacing="4.0" VBox.vgrow="ALWAYS">

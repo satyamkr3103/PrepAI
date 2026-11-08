@@ -56,7 +56,7 @@
 
                     <VBox spacing="6.0">
                         <Label text="Email" styleClass="input-label"/>
-                        <TextField fx:id="emailField" promptText="you@example.com" styleClass="text-field" prefHeight="42.0"/>
+                        <TextField fx:id="emailField" promptText="Enter Your Email Address" styleClass="text-field" prefHeight="42.0"/>
                         <Label fx:id="emailErrorLabel" styleClass="input-error-msg" visible="false" managed="false"/>
                     </VBox>
 
