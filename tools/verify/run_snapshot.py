@@ -37,3 +37,4 @@ if os.path.exists(log_file):
         print("\nLast 20 log lines:")
         for l in lines[-20:]:
             print(l.rstrip())
+

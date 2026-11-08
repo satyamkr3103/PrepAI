@@ -826,20 +826,29 @@ public final class DevSnapshot {
     private static void runLiveToggleParityCheck(Stage stage, AppContext context,
                                                 User demoUser, User fixtureUser,
                                                 int typicalAttemptId, int notAnsAttemptId) {
-        LOGGER.info("Starting Live-Toggle Parity Check on 6 screens...");
+        LOGGER.info("Starting Live-Toggle Parity Check on 8 screens plus controls...");
+        File parityDir = new File("build-snapshots/parity");
+        parityDir.mkdirs();
+
         String[] screens = {
                 "Dashboard",
                 "Practice",
                 "Analytics",
                 "Past Attempts",
                 "Review",
-                "Results"
+                "Results",
+                "Settings",
+                "Mock Interview"
         };
 
         for (String screenName : screens) {
             try {
-                BufferedImage darkFresh = renderScreenForParity(stage, context, demoUser, fixtureUser, typicalAttemptId, notAnsAttemptId, screenName, false);
-                BufferedImage darkToggled = renderScreenForParity(stage, context, demoUser, fixtureUser, typicalAttemptId, notAnsAttemptId, screenName, true);
+                BufferedImage darkFresh = renderScreenForParity(stage, context, demoUser, fixtureUser, typicalAttemptId, notAnsAttemptId, screenName, 0);
+                BufferedImage darkToggled = renderScreenForParity(stage, context, demoUser, fixtureUser, typicalAttemptId, notAnsAttemptId, screenName, 1);
+
+                String slug = screenName.toLowerCase().replace(" ", "-");
+                ImageIO.write(darkFresh, "png", new File(parityDir, slug + "-fresh-dark.png"));
+                ImageIO.write(darkToggled, "png", new File(parityDir, slug + "-toggled-dark.png"));
 
                 int diffCount = 0;
                 int w = darkFresh.getWidth();
@@ -851,18 +860,57 @@ public final class DevSnapshot {
                         }
                     }
                 }
-                LOGGER.info(String.format("PARITY_CHECK: %-15s -> differing pixels: %d / %d (%.2f%%)",
-                        screenName, diffCount, (w * h), (diffCount * 100.0) / (w * h)));
+                LOGGER.info(String.format("PARITY_CHECK: %-15s -> dimensions %dx%d, differing pixels: %d / %d (%.2f%%)",
+                        screenName, w, h, diffCount, (w * h), (diffCount * 100.0) / (w * h)));
             } catch (Exception e) {
                 LOGGER.log(Level.SEVERE, "Error in parity check for " + screenName, e);
             }
+        }
+
+        try {
+            BufferedImage darkFresh = renderScreenForParity(stage, context, demoUser, fixtureUser, typicalAttemptId, notAnsAttemptId, "Dashboard", 0);
+            BufferedImage lightFresh = renderScreenForParity(stage, context, demoUser, fixtureUser, typicalAttemptId, notAnsAttemptId, "Dashboard", 2);
+            BufferedImage darkTokenChanged = renderScreenForParity(stage, context, demoUser, fixtureUser, typicalAttemptId, notAnsAttemptId, "Dashboard", 3);
+
+            ImageIO.write(darkFresh, "png", new File(parityDir, "control-dashboard-fresh-dark.png"));
+            ImageIO.write(lightFresh, "png", new File(parityDir, "control-dashboard-fresh-light.png"));
+            ImageIO.write(darkTokenChanged, "png", new File(parityDir, "control-dashboard-token-changed.png"));
+
+            int diffLight = 0;
+            int diffToken = 0;
+            int diffSelf = 0;
+            int w = darkFresh.getWidth();
+            int h = darkFresh.getHeight();
+            for (int y = 0; y < h; y++) {
+                for (int x = 0; x < w; x++) {
+                    int darkRgb = darkFresh.getRGB(x, y);
+                    if (darkRgb != lightFresh.getRGB(x, y)) {
+                        diffLight++;
+                    }
+                    if (darkRgb != darkTokenChanged.getRGB(x, y)) {
+                        diffToken++;
+                    }
+                    if (darkRgb != darkFresh.getRGB(x, y)) {
+                        diffSelf++;
+                    }
+                }
+            }
+            int total = w * h;
+            LOGGER.info(String.format("PARITY_CONTROL_1 (fresh dark vs fresh dark): %d / %d (%.2f%%)",
+                    diffSelf, total, (diffSelf * 100.0) / total));
+            LOGGER.info(String.format("PARITY_CONTROL_2 (fresh light vs fresh dark): %d / %d (%.2f%%)",
+                    diffLight, total, (diffLight * 100.0) / total));
+            LOGGER.info(String.format("PARITY_CONTROL_3 (fresh dark vs token changed): %d / %d (%.2f%%)",
+                    diffToken, total, (diffToken * 100.0) / total));
+        } catch (Exception e) {
+            LOGGER.log(Level.SEVERE, "Error in parity controls check", e);
         }
     }
 
     private static BufferedImage renderScreenForParity(Stage stage, AppContext context,
                                                        User demoUser, User fixtureUser,
                                                        int typicalAttemptId, int notAnsAttemptId,
-                                                       String screenName, boolean liveToggle) throws Exception {
+                                                       String screenName, int mode) throws Exception {
         User user = "Review".equals(screenName) ? fixtureUser : demoUser;
         context.getSessionManager().setCurrentUser(user);
 
@@ -919,9 +967,19 @@ public final class DevSnapshot {
                     c.loadResultDataSync(demoUser.getId(), typicalAttemptId);
                 }
             }
+            case "Settings" -> {
+                shell.showSettings();
+                SettingsController c = shell.getCurrentSettingsController();
+                if (c != null) {
+                    c.loadSync(demoUser.getId());
+                }
+            }
+            case "Mock Interview" -> {
+                shell.showMockInterview();
+            }
         }
 
-        if (liveToggle) {
+        if (mode == 1) {
             ThemeManager.applyTheme(scene, Theme.LIGHT);
             stage.setScene(scene);
             stage.setWidth(1440);
@@ -931,6 +989,23 @@ public final class DevSnapshot {
             root.layout();
 
             ThemeManager.setTheme(scene, Theme.DARK);
+            root.applyCss();
+            root.layout();
+        } else if (mode == 2) {
+            ThemeManager.applyTheme(scene, Theme.LIGHT);
+            stage.setScene(scene);
+            stage.setWidth(1440);
+            stage.setHeight(900);
+            stage.show();
+            root.applyCss();
+            root.layout();
+        } else if (mode == 3) {
+            ThemeManager.applyTheme(scene, Theme.DARK);
+            root.setStyle("-color-vermilion: #00FF00;");
+            stage.setScene(scene);
+            stage.setWidth(1440);
+            stage.setHeight(900);
+            stage.show();
             root.applyCss();
             root.layout();
         } else {

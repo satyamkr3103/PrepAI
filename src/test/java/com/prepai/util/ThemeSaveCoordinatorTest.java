@@ -156,3 +156,4 @@ public class ThemeSaveCoordinatorTest {
         assertEquals(Theme.DARK, coordinator.getDesiredTheme());
     }
 }
+

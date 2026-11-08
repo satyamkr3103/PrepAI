@@ -155,3 +155,23 @@ if (questionCount == 0) {
 ```
 If `questionCount > 0`, the seed execution loop is skipped entirely to protect user data and maintain database idempotency. Consequently, an existing database file does NOT pick up modified seed questions or newly edited SQL seed files. To load modified seed questions, the existing database file must be removed or a fresh database path specified. In accordance with system architecture guidelines, no schema or data migration tooling is introduced.
 
+### Empirical Verification Output (`tools/verify/experiment_seed_update.py`)
+
+```
+=== INITIAL STATE (From pre-change seed at 4ba3d33) ===
+Row ID: 11
+Stored question_text:
+What is printed by the expression: System.out.println(10 + 20 + "PrepAI" + 10 + 20);?
+
+DatabaseManager check: countRows(conn, 'questions') = 240
+count > 0 -> runSeedScripts SKIPPED (DatabaseManager preserves existing DB)
+
+=== AFTER INITIALIZATION WITH NEW SEED ON EXISTING DB ===
+Row ID: 11
+Stored question_text:
+What is printed by the expression: System.out.println(10 + 20 + "PrepAI" + 10 + 20);?
+
+VERDICT: Existing database remains untouched. Stored text has NOT been updated to fenced markdown.
+```
+
+

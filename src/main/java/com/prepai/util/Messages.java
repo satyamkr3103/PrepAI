@@ -113,14 +113,13 @@ public final class Messages {
     public static final String SETTINGS_SAVE_ERROR = "Theme changed, but we couldn't save it.";
     public static final String SETTINGS_ABOUT_APP_NAME = "PrepAI";
     public static final String SETTINGS_ABOUT_TAGLINE = "Interview preparation for students and job seekers.";
-    public static final String SETTINGS_ABOUT_VERSION = "Version 1.0";
+    public static final String SETTINGS_ABOUT_VERSION = "Version %s";
     public static final String SETTINGS_ABOUT_TECH_STACK = "Built with Java, JavaFX and SQLite.";
     public static final String SETTINGS_ABOUT_STORAGE = "Your quizzes and results are stored only on this computer.";
     public static final String SETTINGS_ABOUT_AI_PLANNED = "AI features are planned for a future version.";
     public static final String SETTINGS_LOGOUT_BUTTON = "Log out";
     public static final String SETTINGS_LOGOUT_SUBTEXT = "You'll return to the sign-in screen.";
     public static final String SETTINGS_LOADING = "Loading your settings…";
-    public static final String SETTINGS_LOAD_ERROR = "Could not load settings";
 
     public static final String MOCK_TITLE = "Mock Interview";
     public static final String MOCK_BADGE = "PLANNED — NEXT PHASE";

@@ -95,3 +95,4 @@ public class SettingsServiceTest {
         assertThrows(DatabaseException.class, () -> settingsService.load(99999));
     }
 }
+

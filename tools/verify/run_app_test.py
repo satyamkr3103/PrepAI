@@ -24,3 +24,4 @@ if os.path.exists(log_file):
         lines = f.readlines()
         for i, line in enumerate(lines[:25]):
             print(f"{i+1:2d}: {line.rstrip()}")
+

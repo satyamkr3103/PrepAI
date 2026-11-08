@@ -41,7 +41,7 @@
                 </VBox>
 
                 <VBox fx:id="errorBox" spacing="12.0" alignment="CENTER" prefHeight="200.0" visible="false" managed="false">
-                    <Label fx:id="errorLabel" text="Could not load settings" styleClass="body-md, text-error"/>
+                    <Label fx:id="errorLabel" styleClass="body-md, text-error"/>
                     <Button fx:id="retryLoadBtn" text="Try again" styleClass="btn-secondary" onAction="#onRetryLoadClick"/>
                 </VBox>
 

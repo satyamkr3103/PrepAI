@@ -7,3 +7,4 @@ public record SettingsData(
         Theme theme
 ) {
 }
+

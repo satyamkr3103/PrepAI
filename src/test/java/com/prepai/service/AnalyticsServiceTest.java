@@ -228,6 +228,30 @@ class AnalyticsServiceTest {
         assertEquals(1, com.prepai.util.ScoreRange.ALL.apply(data.scorePoints()).size());
     }
 
+    @Test
+    void testAllTimeAverageVsSliceAverage() throws DatabaseException {
+        User user = userDao.insert("Slice User", "slice@university.edu", "hash", TimeUtil.nowUtc());
+        Instant baseTime = Instant.parse("2026-02-01T10:00:00Z");
+
+        for (int i = 1; i <= 20; i++) {
+            String ts = baseTime.plus(i * 12, ChronoUnit.HOURS).toString();
+            double score = (i <= 10) ? 40.0 : 80.0;
+            int correct = (i <= 10) ? 4 : 8;
+            saveAttempt(user.getId(), 10, score, Difficulty.MEDIUM, ts, Set.of(1), correct);
+        }
+
+        AnalyticsData data = analyticsService.loadAnalytics(user.getId());
+        assertEquals(20, data.overallStats().attemptsCount());
+        assertTrue(data.allTimeAverage().isPresent());
+        assertEquals(60.0, data.allTimeAverage().getAsDouble(), 0.001);
+
+        List<SequencedScorePoint> last10 = com.prepai.util.ScoreRange.LAST_10.apply(data.scorePoints());
+        assertEquals(10, last10.size());
+        double sliceAvg = last10.stream().mapToDouble(SequencedScorePoint::scorePercent).average().orElse(0.0);
+        assertEquals(80.0, sliceAvg, 0.001);
+        assertEquals(60.0, data.allTimeAverage().getAsDouble(), 0.001);
+    }
+
     private void saveAttempt(int userId, int questionCount, double scorePercent, Difficulty difficulty,
                              String submittedAt, Set<Integer> categoryIds, int correctCount) throws DatabaseException {
         int timeLimit = questionCount * 75;

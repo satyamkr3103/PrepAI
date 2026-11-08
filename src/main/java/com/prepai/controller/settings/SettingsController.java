@@ -142,7 +142,7 @@ public class SettingsController extends BaseController {
 
         aboutHeaderLabel.setText(Messages.SETTINGS_NAV_ABOUT);
         aboutAppNameLabel.setText(AppConfig.APP_NAME);
-        aboutVersionLabel.setText(AppConfig.APP_VERSION);
+        aboutVersionLabel.setText(String.format(Messages.SETTINGS_ABOUT_VERSION, AppConfig.VERSION));
         aboutTaglineLabel.setText(AppConfig.APP_SUBTITLE);
         aboutTechStackLabel.setText(Messages.SETTINGS_ABOUT_TECH_STACK);
         aboutStorageLabel.setText(Messages.SETTINGS_ABOUT_STORAGE);
@@ -153,7 +153,7 @@ public class SettingsController extends BaseController {
         logoutSubtextLabel.setText(Messages.SETTINGS_LOGOUT_SUBTEXT);
 
         loadingLabel.setText(Messages.SETTINGS_LOADING);
-        errorLabel.setText(Messages.SETTINGS_LOAD_ERROR);
+        errorLabel.setText(Messages.DATA_LOAD_ERROR);
         retryLoadBtn.setText(Messages.TRY_AGAIN);
     }
 
