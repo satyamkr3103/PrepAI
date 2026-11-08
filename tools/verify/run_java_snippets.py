@@ -26,3 +26,4 @@ for qid, code, expected, key in snippets:
         rp = subprocess.run(["java", "-cp", td, "Test"], capture_output=True, text=True)
         actual = rp.stdout.strip()
         print(f"{qid}: Output = '{actual}' | Key = Option {key} ('{expected}') | Matches: {actual == expected}")
+

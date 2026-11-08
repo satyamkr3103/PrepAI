@@ -22,3 +22,4 @@ public record SubjectRank(
         return answered >= 5;
     }
 }
+

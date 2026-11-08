@@ -140,7 +140,7 @@ class AnalyticsDaoTest {
     }
 
     @Test
-    void testQuestionsAnsweredSinceWithCutoff() throws DatabaseException {
+    void testQuestionsAnsweredSinceDate() throws DatabaseException {
         int countAll = analyticsDao.questionsAnsweredSince(testUser.getId(), "2026-10-31T00:00:00Z");
         assertEquals(11, countAll);
 

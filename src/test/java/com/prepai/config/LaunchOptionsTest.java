@@ -104,3 +104,4 @@ class LaunchOptionsTest {
         assertEquals("test_int.db", AppConfig.getDbPath());
     }
 }
+

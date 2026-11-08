@@ -96,6 +96,9 @@ public class ProgressAnalyticsController {
 
     private AnalyticsData cachedData;
     private ScoreRange currentRange = ScoreRange.LAST_30;
+    private int activeMinSeq = 0;
+    private int activeMaxSeq = 0;
+    private int activeStep = 1;
 
     public void setNavigator(ScreenNavigator navigator) {
         this.navigator = navigator;
@@ -133,7 +136,7 @@ public class ProgressAnalyticsController {
         btnAll.setText(Messages.ANALYTICS_RANGE_ALL);
 
         subjectPerformanceTitle.setText(Messages.ANALYTICS_SUBJECT_PERFORMANCE);
-        subjectPerformanceSub.setText(Messages.ANALYTICS_SUBJECT_PERFORMANCE_SUB);
+        subjectPerformanceSub.setText("");
 
         chartPlaceholderLabel.setText(Messages.ANALYTICS_SCORE_HISTORY_EMPTY);
         insufficientDataLabel.setText(Messages.ANALYTICS_INSUFFICIENT_DATA_CALLOUT);
@@ -145,6 +148,7 @@ public class ProgressAnalyticsController {
     }
 
     private void setupChartAxes() {
+        xAxis.setMinorTickVisible(false);
         xAxis.setTickLabelFormatter(new StringConverter<>() {
             @Override
             public String toString(Number object) {
@@ -152,10 +156,22 @@ public class ProgressAnalyticsController {
                     return "";
                 }
                 int val = object.intValue();
-                if (Math.abs(object.doubleValue() - val) < 0.001) {
+                if (Math.abs(object.doubleValue() - val) > 0.001) {
+                    return "";
+                }
+                if (val < activeMinSeq || val > activeMaxSeq) {
+                    return "";
+                }
+                if (val == activeMinSeq || val == activeMaxSeq) {
                     return "#" + val;
                 }
-                return "";
+                if (activeStep > 1) {
+                    if ((val - activeMinSeq) % activeStep == 0 && (activeMaxSeq - val) >= activeStep) {
+                        return "#" + val;
+                    }
+                    return "";
+                }
+                return "#" + val;
             }
 
             @Override
@@ -265,11 +281,11 @@ public class ProgressAnalyticsController {
             insufficientDataCard.setManaged(false);
 
             SubjectRank strongest = data.strongest().get();
-            strongestTitleLabel.setText(strongest.name() + " · " + DisplayFormat.percent(strongest.accuracyPercent()));
+            strongestTitleLabel.setText(String.format(Messages.ANALYTICS_STRONGEST_CALLOUT, strongest.name(), DisplayFormat.percent(strongest.accuracyPercent())));
             strongestDetailLabel.setText(String.format(Messages.ANALYTICS_CALLOUT_COUNT, strongest.correct(), strongest.answered()));
 
             SubjectRank weakest = data.weakest().get();
-            needsWorkTitleLabel.setText(weakest.name() + " · " + DisplayFormat.percent(weakest.accuracyPercent()));
+            needsWorkTitleLabel.setText(String.format(Messages.ANALYTICS_NEEDS_WORK_CALLOUT, weakest.name(), DisplayFormat.percent(weakest.accuracyPercent())));
             needsWorkDetailLabel.setText(String.format(Messages.ANALYTICS_CALLOUT_COUNT, weakest.correct(), weakest.answered()));
         } else {
             twoCalloutsBox.setVisible(false);
@@ -340,12 +356,21 @@ public class ProgressAnalyticsController {
 
         int minSeq = slice.get(0).sequenceNumber();
         int maxSeq = slice.get(slice.size() - 1).sequenceNumber();
+        this.activeMinSeq = minSeq;
+        this.activeMaxSeq = maxSeq;
+        int span = maxSeq - minSeq;
+        if (span <= 10) {
+            this.activeStep = 2;
+        } else if (span <= 30) {
+            this.activeStep = 5;
+        } else if (span <= 70) {
+            this.activeStep = 10;
+        } else {
+            this.activeStep = 20;
+        }
         xAxis.setLowerBound(minSeq);
         xAxis.setUpperBound(maxSeq);
-
-        int rangeSpan = maxSeq - minSeq;
-        int tickUnit = Math.max(1, (int) Math.ceil((double) rangeSpan / 8.0));
-        xAxis.setTickUnit(tickUnit);
+        xAxis.setTickUnit(1);
 
         Optional<SequencedScorePoint> bestOpt = ScoreRange.findBest(slice);
         if (bestOpt.isPresent()) {
@@ -407,6 +432,8 @@ public class ProgressAnalyticsController {
             return;
         }
         subjectListContainer.getChildren().clear();
+
+        subjectPerformanceSub.setText(String.format(Messages.ANALYTICS_SUBJECT_PERFORMANCE_SUB, ranked != null ? ranked.size() : 0));
 
         if (ranked == null) {
             return;

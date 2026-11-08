@@ -8,3 +8,4 @@ cursor.execute("SELECT name, type FROM sqlite_master WHERE type='table' ORDER BY
 for row in cursor.fetchall():
     print(row)
 conn.close()
+

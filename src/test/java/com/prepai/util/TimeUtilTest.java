@@ -23,14 +23,14 @@ class TimeUtilTest {
     }
 
     @Test
-    void testCutoffDaysAgo() {
-        String cutoff = TimeUtil.cutoffDaysAgo(7);
-        assertNotNull(cutoff);
-        assertTrue(cutoff.endsWith("Z"));
+    void testDaysAgoIso() {
+        String sinceDate = TimeUtil.daysAgoIso(7);
+        assertNotNull(sinceDate);
+        assertTrue(sinceDate.endsWith("Z"));
 
-        Instant cutoffInstant = TimeUtil.parse(cutoff);
+        Instant sinceInstant = TimeUtil.parse(sinceDate);
         Instant now = Instant.now();
-        long daysDiff = ChronoUnit.DAYS.between(cutoffInstant, now);
+        long daysDiff = ChronoUnit.DAYS.between(sinceInstant, now);
         assertEquals(7, daysDiff);
     }
 

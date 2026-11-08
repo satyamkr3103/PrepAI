@@ -21,7 +21,7 @@ public interface AnalyticsDao {
 
     List<CategoryPerformance> categoryPerformance(int userId) throws DatabaseException;
 
-    int questionsAnsweredSince(int userId, String cutoffIsoString) throws DatabaseException;
+    int questionsAnsweredSince(int userId, String sinceIsoUtc) throws DatabaseException;
 
     List<AttemptSummary> recentAttempts(int userId, int limit) throws DatabaseException;
 }

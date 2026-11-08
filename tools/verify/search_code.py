@@ -11,3 +11,4 @@ for f in files:
         if '```' in l or 'SELECT ' in l or 'CREATE ' in l or 'UPDATE ' in l or 'class ' in l or 'int ' in l or 'void ' in l:
             # Let's print line
             print(f"  Line {line_num}: {l.strip()[:100]}")
+

@@ -89,7 +89,7 @@ public final class Messages {
     public static final String ANALYTICS_RANGE_ALL = "All";
     public static final String ANALYTICS_TOOLTIP_FORMAT = "Quiz #%d · %s · %s";
     public static final String ANALYTICS_SUBJECT_PERFORMANCE = "Subject performance";
-    public static final String ANALYTICS_SUBJECT_PERFORMANCE_SUB = "8 SUBJECTS · RANKED BY MASTERY";
+    public static final String ANALYTICS_SUBJECT_PERFORMANCE_SUB = "%d SUBJECTS · RANKED BY ACCURACY";
     public static final String ANALYTICS_NOT_ATTEMPTED = "NOT ATTEMPTED";
     public static final String ANALYTICS_ANSWERED_SUMMARY = "%d of %d answered";
     public static final String ANALYTICS_STRONGEST_CALLOUT = "Strongest: %s %s";

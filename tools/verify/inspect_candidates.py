@@ -35,3 +35,4 @@ for row in cursor.fetchall():
     print(f"\n[Q{qid}] ({cat} - {diff}) Fenced: {is_fenced}")
     print(text)
 conn.close()
+

@@ -151,6 +151,32 @@ public class AttemptServiceTest {
     }
 
     @Test
+    void testPriorAverageDiscriminatingAgainstIdNotEqual(@TempDir Path tempDir) throws DatabaseException, QuizException {
+        String dbPath = tempDir.resolve("discrim_test.db").toString();
+        DatabaseManager dm = new DatabaseManager(dbPath);
+        dm.initialize();
+        UserDao ud = new SqliteUserDao(dm);
+        QuizAttemptDao qad = new SqliteQuizAttemptDao(dm);
+        AnalyticsDao ad = new SqliteAnalyticsDao(dm, qad);
+        CategoryDao cd = new SqliteCategoryDao(dm);
+        AttemptService service = new AttemptService(qad, ad, cd);
+
+        User u = ud.insert("Discrim User", "discrim@univ.edu", "hash", TimeUtil.nowUtc());
+        int id1 = qad.saveAttempt(new QuizAttempt(0, u.getId(), Difficulty.EASY, 10, 300, 100, 8, 2, 0, 80.0, false, "2026-11-01T10:00:00Z"), Set.of(1), List.of());
+        int id2 = qad.saveAttempt(new QuizAttempt(0, u.getId(), Difficulty.MEDIUM, 10, 300, 120, 6, 4, 0, 60.0, false, "2026-11-02T10:00:00Z"), Set.of(1), List.of());
+        int id3 = qad.saveAttempt(new QuizAttempt(0, u.getId(), Difficulty.HARD, 10, 300, 150, 10, 0, 0, 100.0, false, "2026-11-02T10:00:00Z"), Set.of(1), List.of());
+        int id4 = qad.saveAttempt(new QuizAttempt(0, u.getId(), Difficulty.EASY, 10, 300, 100, 2, 8, 0, 20.0, false, "2026-11-03T10:00:00Z"), Set.of(1), List.of());
+
+        ResultData res2 = service.loadResult(u.getId(), id2);
+        assertTrue(res2.priorAverage().isPresent());
+        assertEquals(80.0, res2.priorAverage().getAsDouble(), 0.001);
+
+        ResultData res3 = service.loadResult(u.getId(), id3);
+        assertTrue(res3.priorAverage().isPresent());
+        assertEquals(70.0, res3.priorAverage().getAsDouble(), 0.001);
+    }
+
+    @Test
     void testReviewCountsSatisfyCorrectPlusIncorrectEqualsTotal() throws DatabaseException, QuizException {
         ReviewData review = attemptService.loadReview(user1.getId(), attemptId2);
         assertEquals(2, review.correctCount());

@@ -12,3 +12,4 @@ for row in cursor.fetchall():
     qid, diff, text, opt = row
     print(f"Q{qid} ({diff}): {text}\n---")
 conn.close()
+

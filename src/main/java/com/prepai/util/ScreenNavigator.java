@@ -135,13 +135,8 @@ public class ScreenNavigator {
     }
 
     public boolean isAuthorized(Screen screen) {
-        if (!screen.isAuthRequired()) {
-            return true;
-        }
-        if (appContext != null && appContext.getSessionManager() != null && appContext.getSessionManager().isLoggedIn()) {
-            return true;
-        }
-        return AppConfig.isDevMode();
+        boolean loggedIn = appContext != null && appContext.getSessionManager() != null && appContext.getSessionManager().isLoggedIn();
+        return AccessPolicy.canOpen(screen, loggedIn, AppConfig.isDevMode());
     }
 
     public Scene getMainScene() {

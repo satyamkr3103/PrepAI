@@ -28,3 +28,4 @@ for r in sorted(reports):
 
 print("-" * 80)
 print(f"{'TOTAL':<45} | {total_tests:<6} | {total_failures:<8} | {total_errors:<6} | {total_skipped:<7}")
+

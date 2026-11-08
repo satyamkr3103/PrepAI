@@ -13,3 +13,4 @@ public record AnalyticsData(
         Optional<SubjectRank> weakest
 ) {
 }
+

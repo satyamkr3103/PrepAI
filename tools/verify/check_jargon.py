@@ -24,3 +24,4 @@ if hits:
         print(f"  '{term}' in {path}")
 else:
     print("ZERO forbidden terms found across all files in src/main!")
+

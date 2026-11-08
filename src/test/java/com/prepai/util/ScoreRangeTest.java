@@ -106,3 +106,4 @@ class ScoreRangeTest {
         return points;
     }
 }
+

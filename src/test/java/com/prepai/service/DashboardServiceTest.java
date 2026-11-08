@@ -80,7 +80,7 @@ public class DashboardServiceTest {
     }
 
     @Test
-    public void testFixtureUserStatsAnd7DayCutoff() throws DatabaseException {
+    public void testFixtureUserStatsAnd7DayWindow() throws DatabaseException {
         User user = userDao.insert("Fixture User", "fixture@example.com", "hash", TimeUtil.nowUtc());
 
         Instant now = Instant.now().truncatedTo(ChronoUnit.SECONDS);

@@ -316,11 +316,7 @@ An exhaustive audit of all 26 Stitch HTML screens (13 Light and 13 Dark) was con
     * Position statuses: `SELECT q.id, q.category_id, q.difficulty, q.question_text, q.option_a, q.option_b, q.option_c, q.option_d, q.correct_option, q.explanation, qaa.position, qaa.selected_option, qaa.is_correct FROM quiz_attempt_answers qaa JOIN questions q ON q.id = qaa.question_id WHERE qaa.attempt_id = ? ORDER BY qaa.position ASC`
     * Prior average:
       ```sql
-      SELECT AVG(qa.score_percent)
-      FROM quiz_attempts cur
-      JOIN quiz_attempts qa ON qa.user_id = cur.user_id
-        AND (qa.submitted_at < cur.submitted_at OR (qa.submitted_at = cur.submitted_at AND qa.id < cur.id))
-      WHERE cur.id = ? AND cur.user_id = ?
+      SELECT COUNT(qa.id), AVG(qa.score_percent) FROM quiz_attempts cur JOIN quiz_attempts qa ON qa.user_id = cur.user_id AND (qa.submitted_at < cur.submitted_at OR (qa.submitted_at = cur.submitted_at AND qa.id < cur.id)) WHERE cur.id = ? AND cur.user_id = ?
       ```
 
 ---
@@ -439,17 +435,7 @@ An exhaustive audit of all 26 Stitch HTML screens (13 Light and 13 Dark) was con
     ```
   * Subject Performance: `SqliteAnalyticsDao.categoryPerformance(userId)`:
     ```sql
-    SELECT c.id, c.name,
-           COUNT(CASE WHEN aa.selected_option IS NOT NULL THEN 1 END) AS answered,
-           COUNT(CASE WHEN aa.is_correct = 1 THEN 1 END) AS correct
-    FROM categories c
-    LEFT JOIN (
-        attempt_answers aa
-        JOIN quiz_attempts qa ON qa.id = aa.attempt_id AND qa.user_id = ?
-        JOIN questions q ON q.id = aa.question_id
-    ) ON c.id = q.category_id
-    GROUP BY c.id, c.name
-    ORDER BY c.sort_order ASC
+    SELECT c.id, c.name, COUNT(CASE WHEN aa.selected_option IS NOT NULL THEN 1 END) AS answered, COUNT(CASE WHEN aa.is_correct = 1 THEN 1 END) AS correct FROM categories c LEFT JOIN questions q ON q.category_id = c.id LEFT JOIN attempt_answers aa ON aa.question_id = q.id AND aa.attempt_id IN (SELECT id FROM quiz_attempts WHERE user_id = ?) GROUP BY c.id, c.name, c.sort_order ORDER BY c.sort_order ASC
     ```
   * In-Memory Slicing & Ranking:
     * `com.prepai.util.ScoreRange.apply(list)`: Pure slicing for `LAST_10`, `LAST_30`, and `ALL`.

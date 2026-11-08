@@ -49,3 +49,4 @@ FROM quiz_attempts WHERE user_id = 1
 cursor.execute(correct_sql)
 print("CORRECT:", cursor.fetchone())
 conn.close()
+

@@ -110,8 +110,8 @@ public class DemoDataSeederTest {
             sumCatAnswered += cp.answered();
         }
 
-        String cutoff7Days = TimeUtil.cutoffDaysAgo(7);
-        int answered7Days = context.getAnalyticsDao().questionsAnsweredSince(demoUser.getId(), cutoff7Days);
+        String since7Days = TimeUtil.daysAgoIso(7);
+        int answered7Days = context.getAnalyticsDao().questionsAnsweredSince(demoUser.getId(), since7Days);
 
         int sumQuestionCount = 0;
         int sumUnanswered = 0;

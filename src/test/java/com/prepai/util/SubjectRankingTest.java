@@ -140,3 +140,4 @@ class SubjectRankingTest {
         assertTrue(SubjectRanking.findWeakest(ranked).isEmpty());
     }
 }
+

@@ -175,14 +175,14 @@ public class SqliteAnalyticsDao implements AnalyticsDao {
     }
 
     @Override
-    public int questionsAnsweredSince(int userId, String cutoffIsoString) throws DatabaseException {
+    public int questionsAnsweredSince(int userId, String sinceIsoUtc) throws DatabaseException {
         String sql = "SELECT COUNT(*) FROM attempt_answers aa "
                 + "JOIN quiz_attempts qa ON qa.id = aa.attempt_id "
                 + "WHERE qa.user_id = ? AND qa.submitted_at >= ? AND aa.selected_option IS NOT NULL";
         try (Connection conn = databaseManager.getConnection();
              PreparedStatement ps = conn.prepareStatement(sql)) {
             ps.setInt(1, userId);
-            ps.setString(2, cutoffIsoString);
+            ps.setString(2, sinceIsoUtc);
             try (ResultSet rs = ps.executeQuery()) {
                 if (rs.next()) {
                     return rs.getInt(1);
@@ -190,8 +190,8 @@ public class SqliteAnalyticsDao implements AnalyticsDao {
             }
             return 0;
         } catch (SQLException e) {
-            LOGGER.log(Level.SEVERE, "Error querying questions answered since cutoff", e);
-            throw new DatabaseException("Failed to count questions answered since cutoff", e);
+            LOGGER.log(Level.SEVERE, "Error querying questions answered since date", e);
+            throw new DatabaseException("Failed to count questions answered since date", e);
         }
     }
 

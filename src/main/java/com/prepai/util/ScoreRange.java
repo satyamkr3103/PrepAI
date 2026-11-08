@@ -56,3 +56,4 @@ public enum ScoreRange {
         return Optional.ofNullable(best);
     }
 }
+

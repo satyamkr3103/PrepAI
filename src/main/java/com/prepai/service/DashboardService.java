@@ -57,7 +57,7 @@ public class DashboardService {
 
     public DashboardData loadDashboard(int userId) throws DatabaseException {
         OverallStats overallStats = analyticsDao.overallStats(userId);
-        int questions7Days = analyticsDao.questionsAnsweredSince(userId, TimeUtil.cutoffDaysAgo(7));
+        int questions7Days = analyticsDao.questionsAnsweredSince(userId, TimeUtil.daysAgoIso(7));
 
         List<ScorePoint> rawScores = analyticsDao.recentScores(userId, 10);
         int startSeq = overallStats.attemptsCount() - rawScores.size() + 1;

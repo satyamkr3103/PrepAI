@@ -6,3 +6,4 @@ if os.path.exists(db_file):
     os.remove(db_file)
 
 # We can run DemoDataSeeder through Java or execute seed and attempts
+

@@ -53,7 +53,7 @@ public final class TimeUtil {
         return MEDIUM_DATE_FORMATTER.format(instant.atZone(ZoneId.systemDefault()));
     }
 
-    public static String cutoffDaysAgo(int days) {
+    public static String daysAgoIso(int days) {
         return UTC_FORMATTER.format(
                 Instant.now().minus(days, ChronoUnit.DAYS).truncatedTo(ChronoUnit.SECONDS));
     }

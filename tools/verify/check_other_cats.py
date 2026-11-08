@@ -24,3 +24,4 @@ for qid, cat, diff, text in cursor.fetchall():
     if has_code_syntax:
         print(f"[Q{qid}] ({cat} {diff}): {text}")
 conn.close()
+

@@ -55,3 +55,4 @@ for cat_id, cat_name in categories.items():
     print(f"{cat_name:<25} | {len(rows):<8} | {fenced_count:<12} | {inline_count:<14} | {len(candidate_list):<10}")
 
 conn.close()
+

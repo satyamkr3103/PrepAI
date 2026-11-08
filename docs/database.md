@@ -141,3 +141,17 @@ JOIN quiz_attempt_categories qac ON c.id = qac.category_id
 WHERE qac.attempt_id = ?
 ORDER BY c.sort_order ASC
 ```
+
+## 7. Seed Changes and Existing Databases
+
+When `DatabaseManager.initialize()` executes on application startup or test setup, it checks whether the `questions` table already contains records:
+```java
+int questionCount = countRows(conn, "questions");
+if (questionCount == 0) {
+    for (String seedFile : SEED_FILES) {
+        executeScript(conn, seedFile);
+    }
+}
+```
+If `questionCount > 0`, the seed execution loop is skipped entirely to protect user data and maintain database idempotency. Consequently, an existing database file does NOT pick up modified seed questions or newly edited SQL seed files. To load modified seed questions, the existing database file must be removed or a fresh database path specified. In accordance with system architecture guidelines, no schema or data migration tooling is introduced.
+
