@@ -21,6 +21,7 @@ import javafx.scene.Node;
 import javafx.scene.Parent;
 import javafx.scene.control.Button;
 import javafx.scene.control.Label;
+import javafx.scene.input.KeyCode;
 import javafx.scene.layout.StackPane;
 import javafx.scene.layout.VBox;
 import javafx.scene.shape.SVGPath;
@@ -71,9 +72,28 @@ public class AppShellController extends BaseController {
         setIcon(navMock, Icons.IconType.MOCK_INTERVIEW);
         setIcon(navSettings, Icons.IconType.SETTINGS);
 
+        setupSidebarItemKeyboard(navDashboard);
+        setupSidebarItemKeyboard(navPractice);
+        setupSidebarItemKeyboard(navHistory);
+        setupSidebarItemKeyboard(navAnalytics);
+        setupSidebarItemKeyboard(navMock);
+        setupSidebarItemKeyboard(navSettings);
+        setupSidebarItemKeyboard(logoutButton);
+
         if (logoutButton != null) {
             SVGPath logoutIcon = Icons.create(Icons.IconType.LOGOUT, 16, "-color-sidebar-muted");
             logoutButton.setGraphic(logoutIcon);
+        }
+    }
+
+    private void setupSidebarItemKeyboard(Button button) {
+        if (button != null) {
+            button.setOnKeyPressed(event -> {
+                if (event.getCode() == KeyCode.ENTER || event.getCode() == KeyCode.SPACE) {
+                    button.fire();
+                    event.consume();
+                }
+            });
         }
     }
 
@@ -99,16 +119,6 @@ public class AppShellController extends BaseController {
             }
             if (userInitialsLabel != null) {
                 userInitialsLabel.setText(currentUser.getInitials());
-            }
-        } else if (AppConfig.isDevMode()) {
-            if (userNameLabel != null) {
-                userNameLabel.setText("Demo User");
-            }
-            if (userEmailLabel != null) {
-                userEmailLabel.setText("demo@example.com");
-            }
-            if (userInitialsLabel != null) {
-                userInitialsLabel.setText("DU");
             }
         }
     }

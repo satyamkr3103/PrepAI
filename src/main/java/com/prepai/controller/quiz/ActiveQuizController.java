@@ -155,11 +155,21 @@ public class ActiveQuizController extends BaseController {
         }
     }
 
-    private void startQuizTimer(int seconds) {
+    private void cancelQuizTimer() {
         if (timer != null) {
             timer.cancel();
+            if (appContext != null) {
+                appContext.unregisterActiveQuizTimer(timer);
+            }
         }
+    }
+
+    private void startQuizTimer(int seconds) {
+        cancelQuizTimer();
         timer = new QuizTimer(seconds, this::onTimerTick, this::onTimerExpired);
+        if (appContext != null) {
+            appContext.registerActiveQuizTimer(timer);
+        }
         timer.start();
         updateTimerDisplay(seconds);
     }
@@ -269,6 +279,13 @@ public class ActiveQuizController extends BaseController {
                 card.getChildren().add(selTag);
             }
 
+            card.setFocusTraversable(true);
+            card.setOnKeyPressed(e -> {
+                if (e.getCode() == KeyCode.ENTER || e.getCode() == KeyCode.SPACE) {
+                    selectOption(opt);
+                    e.consume();
+                }
+            });
             card.setOnMouseClicked(e -> selectOption(opt));
             optionsContainer.getChildren().add(card);
         }
@@ -465,9 +482,7 @@ public class ActiveQuizController extends BaseController {
     }
 
     private void cleanupAndLeave(boolean isWindowClose) {
-        if (timer != null) {
-            timer.cancel();
-        }
+        cancelQuizTimer();
         removeKeyboardShortcuts();
         removeWindowCloseHandler();
 
@@ -720,9 +735,7 @@ public class ActiveQuizController extends BaseController {
             return;
         }
 
-        if (timer != null) {
-            timer.cancel();
-        }
+        cancelQuizTimer();
         removeKeyboardShortcuts();
 
         AppContext context = appContext != null ? appContext : AppContext.getInstance();
@@ -774,38 +787,28 @@ public class ActiveQuizController extends BaseController {
     }
 
     public void setSnapshotState(int remainingSeconds) {
-        if (timer != null) {
-            timer.cancel();
-        }
+        cancelQuizTimer();
         updateTimerDisplay(remainingSeconds);
     }
 
     public void showSubmitDialogForSnapshot() {
-        if (timer != null) {
-            timer.cancel();
-        }
+        cancelQuizTimer();
         showSubmitDialog();
     }
 
     public void showExitConfirmationForSnapshot() {
-        if (timer != null) {
-            timer.cancel();
-        }
+        cancelQuizTimer();
         showExitConfirmationDialog(false);
     }
 
     public void showTimesUpCalculatingForSnapshot() {
-        if (timer != null) {
-            timer.cancel();
-        }
+        cancelQuizTimer();
         VBox card = createTimesUpSnapshotCard(true);
         modalOverlay.showModal(card, () -> {});
     }
 
     public void showTimesUpFinishedForSnapshot() {
-        if (timer != null) {
-            timer.cancel();
-        }
+        cancelQuizTimer();
         VBox card = createTimesUpSnapshotCard(false);
         modalOverlay.showModal(card, () -> {});
     }

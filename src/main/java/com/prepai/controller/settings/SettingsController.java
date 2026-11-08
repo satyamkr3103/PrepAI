@@ -215,10 +215,6 @@ public class SettingsController extends BaseController {
         User currentUser = context.getSessionManager() != null ? context.getSessionManager().getCurrentUser() : null;
 
         if (currentUser == null) {
-            if (AppConfig.isDevMode()) {
-                currentUserId = 1;
-                populateFromData(new SettingsData("Demo User", "demo@example.com", "2026-10-01T10:00:00Z", Theme.LIGHT));
-            }
             return;
         }
 

@@ -1505,3 +1505,25 @@
     -fx-fill: -color-vermilion;
 }
 
+.button:focused,
+.btn-primary:focused,
+.btn-secondary:focused,
+.btn-link:focused,
+.btn-link-subtle:focused,
+.btn-ghost:focused,
+.btn-outline:focused,
+.stepper-btn:focused,
+.topic-chip:focused,
+.segmented-btn:focused,
+.practice-tile:focused,
+.difficulty-card:focused,
+.navigator-btn:focused,
+.review-nav-item:focused,
+.results-square:focused,
+.answer-option-row:focused,
+.sidebar-nav-item:focused,
+.theme-card-option:focused {
+    -fx-border-color: -color-focus-ring;
+    -fx-border-width: 2px;
+}
+

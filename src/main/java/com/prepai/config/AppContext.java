@@ -157,7 +157,27 @@ public class AppContext {
         return navigationState;
     }
 
-    public void shutdown() {
+    private volatile com.prepai.service.QuizTimer activeQuizTimer;
+
+    public void registerActiveQuizTimer(com.prepai.service.QuizTimer timer) {
+        this.activeQuizTimer = timer;
+    }
+
+    public void unregisterActiveQuizTimer(com.prepai.service.QuizTimer timer) {
+        if (this.activeQuizTimer == timer) {
+            this.activeQuizTimer = null;
+        }
+    }
+
+    public com.prepai.service.QuizTimer getActiveQuizTimer() {
+        return activeQuizTimer;
+    }
+
+    public synchronized void shutdown() {
+        if (activeQuizTimer != null) {
+            activeQuizTimer.cancel();
+            activeQuizTimer = null;
+        }
         if (appExecutor != null) {
             appExecutor.shutdown();
         }

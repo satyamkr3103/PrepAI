@@ -10,6 +10,7 @@ public final class Messages {
     public static final String LOGIN_FAILED = "Incorrect email or password.";
     public static final String PASSWORD_BLANK = "Enter your password";
     public static final String GENERIC_ERROR = "Something went wrong. Please try again.";
+    public static final String STARTUP_DB_ERROR = "PrepAI could not start because the database could not be initialized.\n\nFolder: %s\n\nPlease check folder permissions and try again.";
     public static final String DASHBOARD_LOAD_ERROR = "Something went wrong while reading your data. Please try again.";
 
     public static final String NOT_FOUND = "We couldn't find that quiz.";
@@ -123,7 +124,7 @@ public final class Messages {
 
     public static final String MOCK_TITLE = "Mock Interview";
     public static final String MOCK_BADGE = "PLANNED — NEXT PHASE";
-    public static final String MOCK_PARAGRAPH = "A future module for rehearsing a full interview, with follow-up questions based on your answers.";
+    public static final String MOCK_PARAGRAPH = "A future feature for rehearsing a full interview, with follow-up questions based on your answers.";
     public static final String MOCK_CARD_TAG = "PLANNED";
     public static final String MOCK_CAP_1 = "AI-generated technical and aptitude questions";
     public static final String MOCK_CAP_2 = "AI evaluation of descriptive answers";

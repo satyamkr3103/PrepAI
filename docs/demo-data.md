@@ -17,11 +17,6 @@ Seeds 23 chronological attempts into the local SQLite database if not already pr
 .\mvnw.cmd javafx:run "-Djavafx.args=--seed-demo"
 ```
 
-### Combined with Developer Verification Controls
-Enables demo seeding alongside developer shortcuts (Ctrl+Shift+D for theme switching, Ctrl+Shift+S for view toggling):
-```powershell
-.\mvnw.cmd javafx:run "-Djavafx.args='--dev --seed-demo'"
-```
 
 ## Dataset Characteristics
 - **Total Quizzes**: 23 completed attempts spanning the past 75 days in strict chronological order.

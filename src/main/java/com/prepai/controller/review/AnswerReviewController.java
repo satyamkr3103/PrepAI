@@ -291,6 +291,14 @@ public class AnswerReviewController extends BaseController {
             row.getChildren().addAll(icon, label);
 
             final int pos = item.position();
+            row.setFocusTraversable(true);
+            row.setOnKeyPressed(e -> {
+                if (e.getCode() == KeyCode.ENTER || e.getCode() == KeyCode.SPACE) {
+                    navigator.selectPosition(pos);
+                    renderView();
+                    e.consume();
+                }
+            });
             row.setOnMouseClicked(e -> {
                 navigator.selectPosition(pos);
                 renderView();

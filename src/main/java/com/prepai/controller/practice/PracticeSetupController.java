@@ -21,6 +21,7 @@ import javafx.geometry.Pos;
 import javafx.scene.control.Button;
 import javafx.scene.control.Label;
 import javafx.scene.control.ProgressBar;
+import javafx.scene.input.KeyCode;
 import javafx.scene.layout.GridPane;
 import javafx.scene.layout.HBox;
 import javafx.scene.layout.Priority;
@@ -110,6 +111,34 @@ public class PracticeSetupController extends BaseController {
         updateDifficultyUi();
         updateCountUi();
         updateReceipt();
+        setupKeyboardNavigation();
+    }
+
+    private void setupKeyboardNavigation() {
+        if (difficultyEasyCard != null) {
+            difficultyEasyCard.setOnKeyPressed(e -> {
+                if (e.getCode() == KeyCode.ENTER || e.getCode() == KeyCode.SPACE) {
+                    onSelectEasy();
+                    e.consume();
+                }
+            });
+        }
+        if (difficultyMediumCard != null) {
+            difficultyMediumCard.setOnKeyPressed(e -> {
+                if (e.getCode() == KeyCode.ENTER || e.getCode() == KeyCode.SPACE) {
+                    onSelectMedium();
+                    e.consume();
+                }
+            });
+        }
+        if (difficultyHardCard != null) {
+            difficultyHardCard.setOnKeyPressed(e -> {
+                if (e.getCode() == KeyCode.ENTER || e.getCode() == KeyCode.SPACE) {
+                    onSelectHard();
+                    e.consume();
+                }
+            });
+        }
     }
 
     private void buildSubjectGrid() {
@@ -196,6 +225,13 @@ public class PracticeSetupController extends BaseController {
 
         tile.getChildren().addAll(topRow, countLabel, statsBox);
 
+        tile.setFocusTraversable(true);
+        tile.setOnKeyPressed(e -> {
+            if (e.getCode() == KeyCode.ENTER || e.getCode() == KeyCode.SPACE) {
+                toggleCategory(item.id());
+                e.consume();
+            }
+        });
         tile.setOnMouseClicked(e -> toggleCategory(item.id()));
 
         updateTileSelection(item.id(), tile, checkContainer);

@@ -7,16 +7,13 @@ public final class AccessPolicy {
     private AccessPolicy() {
     }
 
-    public static boolean canOpen(Screen screen, boolean loggedIn, boolean devMode) {
+    public static boolean canOpen(Screen screen, boolean loggedIn) {
         if (screen == null) {
             return false;
         }
         if (!screen.isAuthRequired()) {
             return true;
         }
-        if (loggedIn) {
-            return true;
-        }
-        return devMode;
+        return loggedIn;
     }
 }

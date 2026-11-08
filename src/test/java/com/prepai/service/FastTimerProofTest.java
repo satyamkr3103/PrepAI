@@ -30,7 +30,7 @@ class FastTimerProofTest {
     @Test
     void testFastTimerOptionEndToEnd(@TempDir Path tempDir) throws Exception {
         String dbPath = tempDir.resolve("fast_timer.db").toString();
-        LaunchOptions opt = LaunchOptions.parse("--dev", "--seconds-per-question=2", "--db=" + dbPath);
+        LaunchOptions opt = LaunchOptions.parse("--seconds-per-question=2", "--db=" + dbPath);
         AppConfig.init(opt);
 
         DatabaseManager dbManager = new DatabaseManager(dbPath);

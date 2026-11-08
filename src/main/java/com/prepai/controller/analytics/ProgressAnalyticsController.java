@@ -216,15 +216,8 @@ public class ProgressAnalyticsController {
         int userId;
         if (currentUser != null) {
             userId = currentUser.getId();
-        } else if (AppConfig.isDevMode()) {
-            try {
-                User demo = context.getUserDao().findByEmail("demo@example.com").orElse(null);
-                userId = demo != null ? demo.getId() : 1;
-            } catch (Exception e) {
-                userId = 1;
-            }
         } else {
-            userId = 1;
+            return;
         }
 
         final int effectiveUserId = userId;

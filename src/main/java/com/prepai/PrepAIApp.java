@@ -3,8 +3,8 @@ package com.prepai;
 import com.prepai.config.AppConfig;
 import com.prepai.config.AppContext;
 import com.prepai.config.LaunchOptions;
-import com.prepai.database.DatabaseManager;
 import com.prepai.exception.DatabaseException;
+import com.prepai.database.DatabaseManager;
 import com.prepai.model.Theme;
 import com.prepai.util.FontLoader;
 import com.prepai.util.ScreenNavigator;
@@ -13,9 +13,6 @@ import javafx.application.Application;
 import javafx.application.Platform;
 import javafx.scene.Scene;
 import javafx.scene.control.Alert;
-import javafx.scene.input.KeyCode;
-import javafx.scene.input.KeyCodeCombination;
-import javafx.scene.input.KeyCombination;
 import javafx.scene.layout.StackPane;
 import javafx.stage.Stage;
 
@@ -26,14 +23,26 @@ public class PrepAIApp extends Application {
 
     private static final Logger LOGGER = Logger.getLogger(PrepAIApp.class.getName());
 
-    private boolean isDevMode = false;
-    private boolean isSnapshotMode = false;
     private ScreenNavigator navigator;
-    private boolean showingAppShellInDev = false;
     private String databaseInitErrorMessage = null;
+    private String databaseFolder = null;
 
     @Override
     public void init() {
+        Thread.setDefaultUncaughtExceptionHandler((thread, throwable) -> {
+            LOGGER.log(Level.SEVERE, "Uncaught exception on thread: " + thread.getName(), throwable);
+            try {
+                Platform.runLater(() -> {
+                    Alert alert = new Alert(Alert.AlertType.ERROR);
+                    alert.setTitle("PrepAI");
+                    alert.setHeaderText(null);
+                    alert.setContentText(com.prepai.util.ErrorMessages.forThrowable(throwable));
+                    alert.showAndWait();
+                });
+            } catch (IllegalStateException ignored) {
+            }
+        });
+
         java.util.List<String> tokens = new java.util.ArrayList<>();
         for (String r : getParameters().getRaw()) {
             for (String part : r.split("\\s+")) {
@@ -55,16 +64,13 @@ public class PrepAIApp extends Application {
         LaunchOptions options = LaunchOptions.parse(tokens.toArray(new String[0]));
         AppConfig.init(options);
 
-        isSnapshotMode = options.isSnapshotMode();
-        isDevMode = options.isDevMode();
-
-        if (isDevMode) {
-            LOGGER.info("=== PrepAI running in DEVELOPER MODE (--dev) ===");
-            LOGGER.info("Shortcut: Ctrl+Shift+D -> Toggle Theme (Light / Dark)");
-            LOGGER.info("Shortcut: Ctrl+Shift+S -> Toggle View (Sign In / AppShell)");
-        }
+        com.prepai.util.LoggingConfig.configureFileLogging(options.dbPath());
 
         FontLoader.loadFonts();
+
+        String rawDbPath = options.dbPath() != null && !options.dbPath().isBlank() ? options.dbPath() : DatabaseManager.getDefaultDbPath();
+        java.io.File dbFile = new java.io.File(rawDbPath).getAbsoluteFile();
+        databaseFolder = dbFile.getParentFile() != null ? dbFile.getParentFile().getAbsolutePath() : dbFile.getAbsolutePath();
 
         try {
             if (options.dbPath() != null && !options.dbPath().isBlank()) {
@@ -87,71 +93,49 @@ public class PrepAIApp extends Application {
 
     @Override
     public void start(Stage primaryStage) {
-        if (isSnapshotMode) {
-            com.prepai.util.DevSnapshot.run(primaryStage);
-            return;
-        }
-
         if (databaseInitErrorMessage != null) {
             Alert alert = new Alert(Alert.AlertType.ERROR);
-            alert.setTitle("PrepAI Database Error");
-            alert.setHeaderText("Database Initialization Failed");
-            alert.setContentText("PrepAI could not start because the local database failed to initialize.\n\n"
-                    + databaseInitErrorMessage);
+            alert.setTitle("PrepAI Startup Error");
+            alert.setHeaderText(null);
+            alert.setContentText(String.format(com.prepai.util.Messages.STARTUP_DB_ERROR, databaseFolder));
             alert.showAndWait();
             Platform.exit();
             return;
         }
 
+        javafx.geometry.Rectangle2D visualBounds = javafx.stage.Screen.getPrimary().getVisualBounds();
+        com.prepai.util.WindowSizing.Dimensions initialSize = com.prepai.util.WindowSizing.calculateInitialSize(visualBounds.getWidth(), visualBounds.getHeight());
+        com.prepai.util.WindowSizing.Dimensions minSize = com.prepai.util.WindowSizing.calculateMinimumSize(visualBounds.getWidth(), visualBounds.getHeight());
+        com.prepai.util.WindowSizing.WindowBounds centered = com.prepai.util.WindowSizing.calculateCenteredPosition(
+                visualBounds.getMinX(), visualBounds.getMinY(),
+                visualBounds.getWidth(), visualBounds.getHeight(),
+                initialSize.width(), initialSize.height()
+        );
+
         primaryStage.setTitle(AppConfig.APP_NAME + " — " + AppConfig.APP_SUBTITLE);
-        primaryStage.setMinWidth(AppConfig.MIN_WINDOW_WIDTH);
-        primaryStage.setMinHeight(AppConfig.MIN_WINDOW_HEIGHT);
-        primaryStage.setWidth(AppConfig.DEFAULT_WINDOW_WIDTH);
-        primaryStage.setHeight(AppConfig.DEFAULT_WINDOW_HEIGHT);
+        primaryStage.setMinWidth(minSize.width());
+        primaryStage.setMinHeight(minSize.height());
+        primaryStage.setWidth(initialSize.width());
+        primaryStage.setHeight(initialSize.height());
+        primaryStage.setX(centered.x());
+        primaryStage.setY(centered.y());
 
         StackPane root = new StackPane();
-        Scene scene = new Scene(root, AppConfig.DEFAULT_WINDOW_WIDTH, AppConfig.DEFAULT_WINDOW_HEIGHT);
+        Scene scene = new Scene(root, initialSize.width(), initialSize.height());
 
         ThemeManager.applyTheme(scene, Theme.LIGHT);
 
         navigator = new ScreenNavigator(scene);
         navigator.showFullScreen(ScreenNavigator.Screen.SIGN_IN);
 
-        if (isDevMode) {
-            setupDevShortcuts(scene);
-        }
-
         primaryStage.setScene(scene);
         primaryStage.show();
-    }
-
-    private void setupDevShortcuts(Scene scene) {
-        KeyCombination toggleThemeCombo = new KeyCodeCombination(
-                KeyCode.D, KeyCombination.CONTROL_DOWN, KeyCombination.SHIFT_DOWN);
-        KeyCombination toggleViewCombo = new KeyCodeCombination(
-                KeyCode.S, KeyCombination.CONTROL_DOWN, KeyCombination.SHIFT_DOWN);
-
-        scene.setOnKeyPressed(event -> {
-            if (toggleThemeCombo.match(event)) {
-                ThemeManager.toggleTheme(scene);
-                LOGGER.info("Dev shortcut triggered: Theme toggled to " + ThemeManager.getCurrentTheme());
-                event.consume();
-            } else if (toggleViewCombo.match(event)) {
-                showingAppShellInDev = !showingAppShellInDev;
-                if (showingAppShellInDev) {
-                    navigator.showAppShell();
-                } else {
-                    navigator.showFullScreen(ScreenNavigator.Screen.SIGN_IN);
-                }
-                LOGGER.info("Dev shortcut triggered: View toggled (Showing shell: " + showingAppShellInDev + ")");
-                event.consume();
-            }
-        });
     }
 
     @Override
     public void stop() {
         AppContext.getInstance().shutdown();
+        com.prepai.util.LoggingConfig.closeFileLogging();
     }
 
     public static void main(String[] args) {

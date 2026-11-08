@@ -64,6 +64,10 @@ public class DatabaseManager {
         defaultInstance = instance;
     }
 
+    public static String getDefaultDbPath() {
+        return DEFAULT_DB_PATH;
+    }
+
     private static String resolveDbPath() {
         String prop = System.getProperty("prepai.db");
         if (prop != null && !prop.isBlank()) {

@@ -136,7 +136,7 @@ public class ScreenNavigator {
 
     public boolean isAuthorized(Screen screen) {
         boolean loggedIn = appContext != null && appContext.getSessionManager() != null && appContext.getSessionManager().isLoggedIn();
-        return AccessPolicy.canOpen(screen, loggedIn, AppConfig.isDevMode());
+        return AccessPolicy.canOpen(screen, loggedIn);
     }
 
     public Scene getMainScene() {

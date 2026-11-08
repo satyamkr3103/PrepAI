@@ -64,7 +64,7 @@
                                                 <Label text="Difficulty" styleClass="headline-sm"/>
                                                 <HBox spacing="12.0">
                                                     <children>
-                                                        <VBox fx:id="difficultyEasyCard" spacing="4.0" styleClass="difficulty-card" HBox.hgrow="ALWAYS" onMouseClicked="#onSelectEasy">
+                                                        <VBox fx:id="difficultyEasyCard" spacing="4.0" styleClass="difficulty-card" HBox.hgrow="ALWAYS" focusTraversable="true" onMouseClicked="#onSelectEasy">
                                                             <padding>
                                                                 <Insets top="14.0" right="16.0" bottom="14.0" left="16.0"/>
                                                             </padding>
@@ -74,7 +74,7 @@
                                                             </children>
                                                         </VBox>
 
-                                                        <VBox fx:id="difficultyMediumCard" spacing="4.0" styleClass="difficulty-card, difficulty-card-selected" HBox.hgrow="ALWAYS" onMouseClicked="#onSelectMedium">
+                                                        <VBox fx:id="difficultyMediumCard" spacing="4.0" styleClass="difficulty-card, difficulty-card-selected" HBox.hgrow="ALWAYS" focusTraversable="true" onMouseClicked="#onSelectMedium">
                                                             <padding>
                                                                 <Insets top="14.0" right="16.0" bottom="14.0" left="16.0"/>
                                                             </padding>
@@ -84,7 +84,7 @@
                                                             </children>
                                                         </VBox>
 
-                                                        <VBox fx:id="difficultyHardCard" spacing="4.0" styleClass="difficulty-card" HBox.hgrow="ALWAYS" onMouseClicked="#onSelectHard">
+                                                        <VBox fx:id="difficultyHardCard" spacing="4.0" styleClass="difficulty-card" HBox.hgrow="ALWAYS" focusTraversable="true" onMouseClicked="#onSelectHard">
                                                             <padding>
                                                                 <Insets top="14.0" right="16.0" bottom="14.0" left="16.0"/>
                                                             </padding>

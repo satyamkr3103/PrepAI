@@ -21,6 +21,7 @@ import javafx.fxml.FXML;
 import javafx.scene.control.Button;
 import javafx.scene.control.Label;
 import javafx.scene.control.Tooltip;
+import javafx.scene.input.KeyCode;
 import javafx.scene.layout.FlowPane;
 import javafx.scene.layout.StackPane;
 import javafx.scene.layout.VBox;
@@ -254,6 +255,15 @@ public class QuizResultsController extends BaseController {
             String tooltipText = String.format(Messages.QUESTION_TOOLTIP, pos.position(), statusWord);
             Tooltip.install(square, new Tooltip(tooltipText));
 
+            square.setFocusTraversable(true);
+            square.setOnKeyPressed(e -> {
+                if (e.getCode() == KeyCode.ENTER || e.getCode() == KeyCode.SPACE) {
+                    if (appShellController != null) {
+                        appShellController.showReview(attemptId, pos.position(), ReviewFilter.ALL);
+                    }
+                    e.consume();
+                }
+            });
             square.setOnMouseClicked(e -> {
                 if (appShellController != null) {
                     appShellController.showReview(attemptId, pos.position(), ReviewFilter.ALL);

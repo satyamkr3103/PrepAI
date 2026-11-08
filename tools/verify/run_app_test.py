@@ -8,7 +8,7 @@ os.makedirs("target", exist_ok=True)
 cmd = [
     r".\mvnw.cmd",
     "javafx:run",
-    '-Djavafx.args=--dev --db=target/manual_test.db --seed-demo'
+    '-Djavafx.args=--db=target/manual_test.db --seed-demo'
 ]
 
 print("Launching app...")

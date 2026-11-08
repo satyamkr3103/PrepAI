@@ -8,8 +8,8 @@ public final class AppConfig {
 
     public static final double DEFAULT_WINDOW_WIDTH = 1440.0;
     public static final double DEFAULT_WINDOW_HEIGHT = 900.0;
-    public static final double MIN_WINDOW_WIDTH = 1280.0;
-    public static final double MIN_WINDOW_HEIGHT = 800.0;
+    public static final double MIN_WINDOW_WIDTH = 1100.0;
+    public static final double MIN_WINDOW_HEIGHT = 680.0;
 
     public static final int SECONDS_PER_QUESTION = 75;
     public static final int MIN_QUESTIONS = 5;
@@ -21,10 +21,6 @@ public final class AppConfig {
 
     public static void init(LaunchOptions launchOptions) {
         options = (launchOptions != null) ? launchOptions : LaunchOptions.defaults();
-    }
-
-    public static boolean isDevMode() {
-        return options.isDevMode();
     }
 
     public static int secondsPerQuestion() {

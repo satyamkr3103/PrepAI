@@ -159,7 +159,7 @@ An exhaustive audit of all 26 Stitch HTML screens (13 Light and 13 Dark) was con
   * Nav Items: `Dashboard`, `Practice`, `Past Attempts`, `Analytics`, `Mock Interview` (with "SOON" pill), `Settings`.
   * User Footer: Real full name from `SessionManager`, Logout icon button.
   * Content Area: Center of `BorderPane`, dynamic view injected by `ScreenNavigator`.
-* **Measurements:** Sidebar `240px`, Content area min `1040px` (total min window `1280×800`, default `1440×900`).
+* **Measurements:** Sidebar `240px`, Content area min `860px` (total min window `1100×680`, default `1440×900`). Screens narrower than 1100px are unsupported.
 
 ---
 
@@ -529,7 +529,7 @@ An exhaustive audit of all 26 Stitch HTML screens (13 Light and 13 Dark) was con
 
 ## 6. Layout Measurements Reference
 
-* **Target Window Resolution:** Default `1440 × 900` px; Minimum `1280 × 800` px (resizable).
+* **Target Window Resolution:** Default `1440 × 900` px; Minimum `1100 × 680` px (resizable). Initial size is calculated via `WindowSizing` as `min(1440x900, 90% of screen visual bounds)` and centered on screen. Screens narrower than 1100px are not supported.
 * **Sidebar Dimensions:** Width fixed `240px`, height `100%`.
 * **Content View Padding:** `32px` horizontal, `28px` vertical.
 * **Standard Card Padding:** `20px` to `24px`.

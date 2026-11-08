@@ -325,15 +325,8 @@ public class DashboardController extends BaseController {
         int userId;
         if (currentUser != null) {
             userId = currentUser.getId();
-        } else if (AppConfig.isDevMode()) {
-            try {
-                User demo = context.getUserDao().findByEmail("demo@example.com").orElse(null);
-                userId = demo != null ? demo.getId() : 1;
-            } catch (Exception e) {
-                userId = 1;
-            }
         } else {
-            userId = 1;
+            return;
         }
 
         final int effectiveUserId = userId;
@@ -362,8 +355,6 @@ public class DashboardController extends BaseController {
         String firstName = "";
         if (user != null && user.getFirstName() != null) {
             firstName = user.getFirstName();
-        } else if (AppConfig.isDevMode()) {
-            firstName = "Ananya";
         }
 
         if (greetingLabel != null) {

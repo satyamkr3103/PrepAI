@@ -16,7 +16,7 @@ if os.path.exists(log_path):
 cmd = [
     r".\mvnw.cmd",
     "javafx:run",
-    f"-Djavafx.args=--dev --db={db_path}"
+    f"-Djavafx.args=--db={db_path}"
 ]
 
 print("Launching PrepAI with Start-Process equivalent...")

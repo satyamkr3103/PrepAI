@@ -41,10 +41,17 @@ public class AppExecutor {
         return executorService.submit(task);
     }
 
-    public void shutdown() {
+    public boolean isShutdown() {
+        return executorService.isShutdown();
+    }
+
+    public synchronized void shutdown() {
+        if (executorService.isShutdown()) {
+            return;
+        }
         executorService.shutdown();
         try {
-            if (!executorService.awaitTermination(2, TimeUnit.SECONDS)) {
+            if (!executorService.awaitTermination(3, TimeUnit.SECONDS)) {
                 executorService.shutdownNow();
             }
         } catch (InterruptedException e) {

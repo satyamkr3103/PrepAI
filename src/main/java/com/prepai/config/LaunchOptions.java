@@ -8,23 +8,18 @@ public final class LaunchOptions {
 
     private static final Logger LOGGER = Logger.getLogger(LaunchOptions.class.getName());
 
-    private final boolean devMode;
-    private final boolean snapshotMode;
     private final boolean seedDemo;
     private final int secondsPerQuestion;
     private final String dbPath;
 
-    public LaunchOptions(boolean devMode, boolean snapshotMode, boolean seedDemo,
-                         int secondsPerQuestion, String dbPath) {
-        this.devMode = devMode;
-        this.snapshotMode = snapshotMode;
+    public LaunchOptions(boolean seedDemo, int secondsPerQuestion, String dbPath) {
         this.seedDemo = seedDemo;
         this.secondsPerQuestion = secondsPerQuestion;
         this.dbPath = dbPath;
     }
 
     public static LaunchOptions defaults() {
-        return new LaunchOptions(false, false, false, AppConfig.SECONDS_PER_QUESTION, null);
+        return new LaunchOptions(false, AppConfig.SECONDS_PER_QUESTION, null);
     }
 
     public static LaunchOptions parse(String... args) {
@@ -43,9 +38,10 @@ public final class LaunchOptions {
             }
         }
 
-        boolean snapshot = tokens.contains("--snapshot");
-        boolean dev = snapshot || tokens.contains("--dev");
         boolean seedDemo = tokens.contains("--seed-demo");
+        if (seedDemo) {
+            LOGGER.info("Active option: --seed-demo");
+        }
 
         int seconds = AppConfig.SECONDS_PER_QUESTION;
         String rawSeconds = null;
@@ -56,20 +52,16 @@ public final class LaunchOptions {
         }
 
         if (rawSeconds != null) {
-            if (!dev) {
-                LOGGER.info("Ignoring --seconds-per-question without --dev");
-            } else {
-                try {
-                    int parsed = Integer.parseInt(rawSeconds);
-                    if (parsed >= 1 && parsed <= 75) {
-                        seconds = parsed;
-                        LOGGER.info("DEV: seconds per question = " + seconds);
-                    } else {
-                        LOGGER.warning("Invalid seconds-per-question value: " + rawSeconds + " (must be 1..75)");
-                    }
-                } catch (NumberFormatException e) {
+            try {
+                int parsed = Integer.parseInt(rawSeconds);
+                if (parsed >= 1 && parsed <= 75) {
+                    seconds = parsed;
+                    LOGGER.info("Active option: --seconds-per-question=" + seconds);
+                } else {
                     LOGGER.warning("Invalid seconds-per-question value: " + rawSeconds + " (must be 1..75)");
                 }
+            } catch (NumberFormatException e) {
+                LOGGER.warning("Invalid seconds-per-question value: " + rawSeconds + " (must be 1..75)");
             }
         }
 
@@ -81,24 +73,12 @@ public final class LaunchOptions {
             }
         }
 
-        if (rawDb != null) {
-            if (!dev) {
-                LOGGER.info("Ignoring --db without --dev");
-            } else if (!rawDb.isEmpty()) {
-                db = rawDb;
-                LOGGER.info("DEV: database = " + db);
-            }
+        if (rawDb != null && !rawDb.isEmpty()) {
+            db = rawDb;
+            LOGGER.info("Active option: --db=" + db);
         }
 
-        return new LaunchOptions(dev, snapshot, seedDemo, seconds, db);
-    }
-
-    public boolean isDevMode() {
-        return devMode;
-    }
-
-    public boolean isSnapshotMode() {
-        return snapshotMode;
+        return new LaunchOptions(seedDemo, seconds, db);
     }
 
     public boolean isSeedDemo() {
@@ -113,4 +93,3 @@ public final class LaunchOptions {
         return dbPath;
     }
 }
-

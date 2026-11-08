@@ -45,7 +45,7 @@ public class MockInterviewContentTest {
         assertEquals("PLANNED", Messages.MOCK_CARD_TAG);
         assertEquals("Start interview", Messages.MOCK_START_BUTTON);
         assertEquals("Not available yet", Messages.MOCK_BUTTON_TOOLTIP);
-        assertEquals("A future module for rehearsing a full interview, with follow-up questions based on your answers.", Messages.MOCK_PARAGRAPH);
+        assertEquals("A future feature for rehearsing a full interview, with follow-up questions based on your answers.", Messages.MOCK_PARAGRAPH);
     }
 
     @Test
