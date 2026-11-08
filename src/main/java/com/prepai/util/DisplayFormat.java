@@ -77,9 +77,7 @@ public class DisplayFormat {
         return FULL_DATE_FORMAT.format(zdt);
     }
 
-    public static String formatFullDate(String isoUtc) {
-        return DEFAULT_INSTANCE.fullDate(isoUtc);
-    }
+
 
     public static String duration(int seconds) {
         if (seconds < 0) {

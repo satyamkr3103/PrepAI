@@ -28,9 +28,7 @@ public final class Icons {
         private Icons() {
         }
 
-        public static SVGPath create(IconType type, double size) {
-                return create(type, size, "-color-text-secondary");
-        }
+
 
         public static SVGPath create(IconType type, double size, String colorToken) {
                 SVGPath path = new SVGPath();

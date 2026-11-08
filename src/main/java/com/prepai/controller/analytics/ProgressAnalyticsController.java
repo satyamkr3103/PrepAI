@@ -32,12 +32,9 @@ import javafx.util.StringConverter;
 
 import java.util.List;
 import java.util.Optional;
-import java.util.logging.Level;
-import java.util.logging.Logger;
 
 public class ProgressAnalyticsController {
 
-    private static final Logger LOGGER = Logger.getLogger(ProgressAnalyticsController.class.getName());
 
     @FXML private ScrollPane scrollPane;
     @FXML private VBox loadingPane;
@@ -226,17 +223,7 @@ public class ProgressAnalyticsController {
         asyncLoader.load(() -> context.getAnalyticsService().loadAnalytics(effectiveUserId), this::populateData);
     }
 
-    public void loadAnalyticsSync(int userId) {
-        try {
-            AppContext context = appContext != null ? appContext : AppContext.getInstance();
-            if (this.asyncLoader == null) {
-                this.asyncLoader = new AsyncLoader(context.getAppExecutor(), loadingPane, errorPane, contentPane, () -> active);
-            }
-            asyncLoader.loadSync(() -> context.getAnalyticsService().loadAnalytics(userId), this::populateData);
-        } catch (Exception e) {
-            LOGGER.log(Level.SEVERE, "Failed sync load for progress analytics", e);
-        }
-    }
+
 
     @FXML
     private void onRetryClick() {

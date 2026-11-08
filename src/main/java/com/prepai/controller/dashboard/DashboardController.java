@@ -124,9 +124,7 @@ public class DashboardController extends BaseController {
         this.appShellController = appShellController;
     }
 
-    public void setDisplayFormat(DisplayFormat displayFormat) {
-        this.displayFormat = displayFormat;
-    }
+
 
     public void deactivate() {
         this.active = false;
@@ -333,19 +331,7 @@ public class DashboardController extends BaseController {
                 data -> populateData(data, currentUser));
     }
 
-    public void loadDashboardDataSync(int userId) {
-        try {
-            AppContext context = appContext != null ? appContext : AppContext.getInstance();
-            if (this.asyncLoader == null) {
-                this.asyncLoader = new AsyncLoader(context.getAppExecutor(), loadingPane, errorPane, dashboardContent, () -> active);
-            }
-            User user = context.getUserDao().findById(userId).orElse(null);
-            asyncLoader.loadSync(() -> context.getDashboardService().loadDashboard(userId),
-                    data -> populateData(data, user));
-        } catch (Exception e) {
-            LOGGER.log(Level.SEVERE, "Failed sync load for dashboard", e);
-        }
-    }
+
 
     private void populateData(DashboardService.DashboardData data, User user) {
         String firstName = "";

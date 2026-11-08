@@ -356,10 +356,5 @@ public class SettingsController extends BaseController {
         }
     }
 
-    public void showSaveErrorForSnapshot() {
-        if (saveErrorBox != null) {
-            saveErrorBox.setVisible(true);
-            saveErrorBox.setManaged(true);
-        }
-    }
+
 }

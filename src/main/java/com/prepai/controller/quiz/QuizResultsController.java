@@ -147,14 +147,7 @@ public class QuizResultsController extends BaseController {
         asyncLoader.load(() -> context.getAttemptService().loadResult(userId, attemptId), this::populateData);
     }
 
-    public void loadResultDataSync(int userId, int attemptId) {
-        AppContext context = appContext != null ? appContext : AppContext.getInstance();
-        if (this.asyncLoader == null) {
-            this.asyncLoader = new AsyncLoader(context.getAppExecutor(), loadingPane, errorPane, contentPane, () -> active);
-        }
-        this.attemptId = attemptId;
-        asyncLoader.loadSync(() -> context.getAttemptService().loadResult(userId, attemptId), this::populateData);
-    }
+
 
     private void populateData(ResultData data) {
         this.currentData = data;

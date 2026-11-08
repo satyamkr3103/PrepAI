@@ -242,40 +242,7 @@ public class PastAttemptsController extends BaseController {
         asyncLoader.load(() -> context.getAttemptService().loadHistory(userId, query), this::populateData);
     }
 
-    public void loadHistoryDataSync(int userId, HistoryQuery query) {
-        AppContext context = appContext != null ? appContext : AppContext.getInstance();
-        if (this.asyncLoader == null) {
-            this.asyncLoader = new AsyncLoader(context.getAppExecutor(), loadingPane, errorPane, contentPane, () -> active);
-        }
-        if (categories.isEmpty()) {
-            setupFilters();
-        }
-        this.selectedCategoryId = query.categoryId();
-        this.selectedDifficulty = query.difficulty();
-        this.currentSort = query.sort();
-        this.currentDirection = query.direction();
-        this.currentPage = query.page();
 
-        suppressFilterEvents = true;
-        if (selectedCategoryId != null && subjectFilterCombo != null) {
-            for (Category cat : categories) {
-                if (cat.getId() == selectedCategoryId) {
-                    subjectFilterCombo.setValue(cat.getName());
-                    break;
-                }
-            }
-        } else if (subjectFilterCombo != null) {
-            subjectFilterCombo.setValue(Messages.ALL_SUBJECTS);
-        }
-        if (selectedDifficulty != null && difficultyFilterCombo != null) {
-            difficultyFilterCombo.setValue(selectedDifficulty.getDisplayName());
-        } else if (difficultyFilterCombo != null) {
-            difficultyFilterCombo.setValue(Messages.ALL_DIFFICULTIES);
-        }
-        suppressFilterEvents = false;
-
-        asyncLoader.loadSync(() -> context.getAttemptService().loadHistory(userId, query), this::populateData);
-    }
 
     private void populateData(HistoryPage page) {
         if (page == null) {

@@ -108,11 +108,7 @@ public class ReviewNavigator {
         }
     }
 
-    public void selectIndex(int index) {
-        if (index >= 0 && index < filteredItems.size()) {
-            currentIndex = index;
-        }
-    }
+
 
     public void setFilter(ReviewFilter filter) {
         if (this.currentFilter == filter) {

@@ -142,9 +142,7 @@ public class ScreenNavigator {
         return mainScene;
     }
 
-    public AppContext getAppContext() {
-        return appContext;
-    }
+
 
     public AppShellController getAppShellController() {
         return appShellController;

@@ -48,8 +48,6 @@ public class ErrorReporter {
         }
     }
 
-    public long getLastReportTimeMillis() {
-        return lastReportTimeMillis.get();
-    }
+
 }
 

@@ -85,9 +85,7 @@ public class AppContext {
         instance = context;
     }
 
-    public DatabaseManager getDatabaseManager() {
-        return databaseManager;
-    }
+
 
     public UserDao getUserDao() {
         return userDao;
@@ -109,13 +107,9 @@ public class AppContext {
         return analyticsDao;
     }
 
-    public UserPreferenceDao getUserPreferenceDao() {
-        return userPreferenceDao;
-    }
 
-    public PasswordHasher getPasswordHasher() {
-        return passwordHasher;
-    }
+
+
 
     public AuthService getAuthService() {
         return authService;
@@ -169,9 +163,7 @@ public class AppContext {
         }
     }
 
-    public com.prepai.service.QuizTimer getActiveQuizTimer() {
-        return activeQuizTimer;
-    }
+
 
     public synchronized void shutdown() {
         if (activeQuizTimer != null) {

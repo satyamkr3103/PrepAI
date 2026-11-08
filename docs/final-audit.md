@@ -8,17 +8,15 @@
 | **Hex Colours / Effects outside theme files** | 0 | 0 | PASS |
 | **System.out / System.err / printStackTrace** | 0 | 0 | PASS |
 | **TODO / FIXME / XXX Markers** | 0 | 0 | PASS |
-| **Total Messages Constants** | — | 128 | INFO |
-| **Unused Messages Constants** | 0 | 3 | INFO |
-| **Total Test Classes** | — | 44 | INFO |
+| **Total Messages Constants** | — | 125 | INFO |
+| **Unused Messages Constants** | 0 | 0 | PASS |
+| **Total Test Classes** | — | 45 | INFO |
 | **Total Automated Tests** | — | 195 | PASS |
 
 ## Details
 
-### 1. Unused Messages Constants (3)
-- DASHBOARD_LOAD_ERROR
-- SETTINGS_ABOUT_APP_NAME
-- SETTINGS_ABOUT_TAGLINE
+### 1. Unused Messages Constants (0)
+None (all constants utilized)
 
 ### 2. Comments Audit
 0 comment lines found across `src/`.

@@ -172,18 +172,7 @@ public class AnswerReviewController extends BaseController {
         asyncLoader.load(() -> context.getAttemptService().loadReview(userId, attemptId), this::populateData);
     }
 
-    public void loadReviewDataSync(int userId, int attemptId, int startPosition, ReviewFilter filter) {
-        this.attemptId = attemptId;
-        this.initialPosition = Math.max(1, startPosition);
-        this.initialFilter = (filter != null) ? filter : ReviewFilter.ALL;
 
-        AppContext context = appContext != null ? appContext : AppContext.getInstance();
-        if (this.asyncLoader == null) {
-            this.asyncLoader = new AsyncLoader(context.getAppExecutor(), loadingPane, errorPane, contentPane,
-                    () -> active);
-        }
-        asyncLoader.loadSync(() -> context.getAttemptService().loadReview(userId, attemptId), this::populateData);
-    }
 
     private void populateData(ReviewData data) {
         this.currentData = data;

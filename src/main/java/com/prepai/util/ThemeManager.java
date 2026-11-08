@@ -52,9 +52,7 @@ public final class ThemeManager {
         LOGGER.info("Theme switched to: " + currentTheme);
     }
 
-    public static void toggleTheme(Scene scene) {
-        setTheme(scene, currentTheme == Theme.LIGHT ? Theme.DARK : Theme.LIGHT);
-    }
+
 
     public static Theme getCurrentTheme() {
         return currentTheme;

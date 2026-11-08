@@ -99,9 +99,7 @@ public class ThemeSaveCoordinator {
         return saving;
     }
 
-    public int getInFlightCount() {
-        return inFlightCount.get();
-    }
+
 
     public synchronized Theme getDesiredTheme() {
         return desiredTheme;

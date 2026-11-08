@@ -334,9 +334,7 @@ public class AppShellController extends BaseController {
         }
     }
 
-    public ProgressAnalyticsController getCurrentAnalyticsController() {
-        return currentAnalyticsController;
-    }
+
 
     public void showMockInterview() {
         deactivateCurrentViews();
@@ -380,13 +378,9 @@ public class AppShellController extends BaseController {
         }
     }
 
-    public SettingsController getCurrentSettingsController() {
-        return currentSettingsController;
-    }
 
-    public MockInterviewController getCurrentMockInterviewController() {
-        return currentMockInterviewController;
-    }
+
+
 
     private void setActiveNav(Button activeButton) {
         Button[] navButtons = {navDashboard, navPractice, navHistory, navAnalytics, navMock, navSettings};
@@ -414,19 +408,11 @@ public class AppShellController extends BaseController {
         }
     }
 
-    public DashboardController getCurrentDashboardController() {
-        return currentDashboardController;
-    }
 
-    public QuizResultsController getCurrentResultsController() {
-        return currentResultsController;
-    }
 
-    public AnswerReviewController getCurrentReviewController() {
-        return currentReviewController;
-    }
 
-    public PastAttemptsController getCurrentPastAttemptsController() {
-        return currentPastAttemptsController;
-    }
+
+
+
+
 }
