@@ -187,12 +187,14 @@ PrepAI/
       prepai-1.log
       prepai-2.log
   docs/
+    code-walkthrough.md
     database.md
     demo-data.md
     project-facts.md
     proofreading-sample.md
     question-bank.md
     seed-verification.md
+    simplify-report.md
     sql-reference.md
     ui-spec.md
     viva-notes.md
@@ -299,6 +301,7 @@ PrepAI/
               AsyncLoader.java
               DisplayFormat.java
               ErrorMessages.java
+              ErrorReporter.java
               FontLoader.java
               HistorySortHelper.java
               Icons.java
