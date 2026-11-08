@@ -14,6 +14,7 @@ import com.prepai.dao.sqlite.SqliteUserDao;
 import com.prepai.dao.sqlite.SqliteUserPreferenceDao;
 import com.prepai.database.DatabaseManager;
 import com.prepai.model.NavigationState;
+import com.prepai.service.AnalyticsService;
 import com.prepai.service.AttemptService;
 import com.prepai.service.AuthService;
 import com.prepai.service.DashboardService;
@@ -40,6 +41,7 @@ public class AppContext {
     private final QuizService quizService;
     private final PracticeService practiceService;
     private final AttemptService attemptService;
+    private final AnalyticsService analyticsService;
     private final SessionManager sessionManager;
     private final AppExecutor appExecutor;
     private final NavigationState navigationState;
@@ -63,6 +65,7 @@ public class AppContext {
         this.quizService = new QuizService(this.questionDao, this.quizAttemptDao);
         this.practiceService = new PracticeService(this.categoryDao, this.analyticsDao);
         this.attemptService = new AttemptService(this.quizAttemptDao, this.analyticsDao, this.categoryDao);
+        this.analyticsService = new AnalyticsService(this.analyticsDao, this.categoryDao);
         this.sessionManager = new SessionManager();
         this.appExecutor = new AppExecutor();
         this.navigationState = new NavigationState();
@@ -129,6 +132,10 @@ public class AppContext {
 
     public AttemptService getAttemptService() {
         return attemptService;
+    }
+
+    public AnalyticsService getAnalyticsService() {
+        return analyticsService;
     }
 
     public SessionManager getSessionManager() {

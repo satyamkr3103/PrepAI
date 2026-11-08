@@ -69,8 +69,33 @@ public final class Messages {
     public static final String LOADING_RESULTS = "Loading your results…";
     public static final String LOADING_ANSWERS = "Loading your answers…";
     public static final String LOADING_QUIZZES = "Loading your quizzes…";
+    public static final String LOADING_PROGRESS = "Loading your progress…";
     public static final String DATA_LOAD_ERROR = "Something went wrong while reading your data. Please try again.";
     public static final String TRY_AGAIN = "Try again";
+
+    public static final String ANALYTICS_TITLE = "Your progress";
+    public static final String ANALYTICS_SUBTITLE = "Based on the quizzes you've completed.";
+    public static final String ANALYTICS_SUBTITLE_EMPTY = "Complete a quiz to see your progress here.";
+    public static final String ANALYTICS_QUIZZES_COMPLETED = "QUIZZES COMPLETED";
+    public static final String ANALYTICS_QUESTIONS_ATTEMPTED = "QUESTIONS ATTEMPTED";
+    public static final String ANALYTICS_AVERAGE_SCORE = "AVERAGE SCORE";
+    public static final String ANALYTICS_BEST_SCORE = "BEST SCORE";
+    public static final String ANALYTICS_SCORE_HISTORY = "Score history";
+    public static final String ANALYTICS_SCORE_HISTORY_EMPTY = "Your score history appears here after your second quiz.";
+    public static final String ANALYTICS_AVERAGE_GUIDELINE = "Your average %s";
+    public static final String ANALYTICS_BEST_IN_SLICE = "Best · %s";
+    public static final String ANALYTICS_RANGE_LAST_10 = "Last 10";
+    public static final String ANALYTICS_RANGE_LAST_30 = "Last 30";
+    public static final String ANALYTICS_RANGE_ALL = "All";
+    public static final String ANALYTICS_TOOLTIP_FORMAT = "Quiz #%d · %s · %s";
+    public static final String ANALYTICS_SUBJECT_PERFORMANCE = "Subject performance";
+    public static final String ANALYTICS_SUBJECT_PERFORMANCE_SUB = "8 SUBJECTS · RANKED BY MASTERY";
+    public static final String ANALYTICS_NOT_ATTEMPTED = "NOT ATTEMPTED";
+    public static final String ANALYTICS_ANSWERED_SUMMARY = "%d of %d answered";
+    public static final String ANALYTICS_STRONGEST_CALLOUT = "Strongest: %s %s";
+    public static final String ANALYTICS_NEEDS_WORK_CALLOUT = "Needs work: %s %s";
+    public static final String ANALYTICS_CALLOUT_COUNT = "(%d of %d answered)";
+    public static final String ANALYTICS_INSUFFICIENT_DATA_CALLOUT = "Answer at least 5 questions in two subjects to see your strongest and weakest subjects.";
 
     private Messages() {
     }

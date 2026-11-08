@@ -2,6 +2,7 @@ package com.prepai.controller.shell;
 
 import com.prepai.config.AppConfig;
 import com.prepai.config.AppContext;
+import com.prepai.controller.analytics.ProgressAnalyticsController;
 import com.prepai.controller.BaseController;
 import com.prepai.controller.attempts.PastAttemptsController;
 import com.prepai.controller.dashboard.DashboardController;
@@ -52,6 +53,7 @@ public class AppShellController extends BaseController {
     private QuizResultsController currentResultsController;
     private AnswerReviewController currentReviewController;
     private PastAttemptsController currentPastAttemptsController;
+    private ProgressAnalyticsController currentAnalyticsController;
 
     @Override
     public void onInit() {
@@ -126,6 +128,10 @@ public class AppShellController extends BaseController {
         if (currentPastAttemptsController != null) {
             currentPastAttemptsController.deactivate();
             currentPastAttemptsController = null;
+        }
+        if (currentAnalyticsController != null) {
+            currentAnalyticsController.onDeactivate();
+            currentAnalyticsController = null;
         }
     }
 
@@ -235,7 +241,7 @@ public class AppShellController extends BaseController {
 
     @FXML
     public void onAnalyticsClick() {
-        showAnalyticsPlaceholder();
+        showAnalytics();
     }
 
     @FXML
@@ -280,16 +286,29 @@ public class AppShellController extends BaseController {
         }
     }
 
-    public void showAnalyticsPlaceholder() {
+    public void showAnalytics() {
         deactivateCurrentViews();
         setActiveNav(navAnalytics);
 
-        Node node = createPlaceholderNode(
-                "Progress Analytics",
-                "Accuracy trends, time metrics, and category breakdown will be activated in Phase 6.",
-                "Category mastery analysis and multi-quiz comparison."
-        );
-        setContent(node);
+        try {
+            FXMLLoader loader = new FXMLLoader(getClass().getResource("/fxml/analytics/analytics.fxml"));
+            Parent root = loader.load();
+
+            ProgressAnalyticsController controller = loader.getController();
+            controller.setNavigator(navigator);
+            controller.setAppShellController(this);
+            controller.setAppContext(appContext != null ? appContext : AppContext.getInstance());
+            this.currentAnalyticsController = controller;
+            controller.onInit();
+
+            setContent(root);
+        } catch (IOException e) {
+            LOGGER.log(Level.SEVERE, "Failed to load analytics.fxml", e);
+        }
+    }
+
+    public ProgressAnalyticsController getCurrentAnalyticsController() {
+        return currentAnalyticsController;
     }
 
     public void showMockPlaceholder() {

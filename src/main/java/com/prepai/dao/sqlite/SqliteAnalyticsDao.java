@@ -116,6 +116,32 @@ public class SqliteAnalyticsDao implements AnalyticsDao {
     }
 
     @Override
+    public List<ScorePoint> allScores(int userId) throws DatabaseException {
+        String sql = "SELECT id, submitted_at, score_percent FROM quiz_attempts "
+                + "WHERE user_id = ? "
+                + "ORDER BY submitted_at ASC, id ASC";
+
+        List<ScorePoint> points = new ArrayList<>();
+        try (Connection conn = databaseManager.getConnection();
+             PreparedStatement ps = conn.prepareStatement(sql)) {
+            ps.setInt(1, userId);
+            try (ResultSet rs = ps.executeQuery()) {
+                while (rs.next()) {
+                    points.add(new ScorePoint(
+                            rs.getInt("id"),
+                            rs.getString("submitted_at"),
+                            rs.getDouble("score_percent")
+                    ));
+                }
+            }
+            return points;
+        } catch (SQLException e) {
+            LOGGER.log(Level.SEVERE, "Error retrieving all scores for user " + userId, e);
+            throw new DatabaseException("Failed to retrieve all scores", e);
+        }
+    }
+
+    @Override
     public List<CategoryPerformance> categoryPerformance(int userId) throws DatabaseException {
         String sql = "SELECT c.id, c.name, "
                 + "COUNT(CASE WHEN aa.selected_option IS NOT NULL THEN 1 END) AS answered, "

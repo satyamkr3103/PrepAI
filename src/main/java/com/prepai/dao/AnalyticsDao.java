@@ -17,6 +17,8 @@ public interface AnalyticsDao {
 
     List<ScorePoint> recentScores(int userId, int limit) throws DatabaseException;
 
+    List<ScorePoint> allScores(int userId) throws DatabaseException;
+
     List<CategoryPerformance> categoryPerformance(int userId) throws DatabaseException;
 
     int questionsAnsweredSince(int userId, String cutoffIsoString) throws DatabaseException;

@@ -1199,3 +1199,88 @@
     -fx-background-radius: 2px;
 }
 
+.metric-serif-hero {
+    -fx-font-family: -font-serif;
+    -fx-font-style: italic;
+    -fx-font-size: 44px;
+    -fx-text-fill: -color-text-primary;
+}
+
+.metric-strip-card {
+    -fx-background-color: -color-card-bg;
+    -fx-border-color: -color-card-border;
+    -fx-border-width: 1px;
+    -fx-border-radius: 8px;
+    -fx-background-radius: 8px;
+}
+
+.hairline-vertical {
+    -fx-background-color: -color-card-border;
+    -fx-min-width: 1px;
+    -fx-pref-width: 1px;
+    -fx-max-width: 1px;
+}
+
+.callout-card {
+    -fx-background-color: -color-card-bg;
+    -fx-border-color: -color-card-border;
+    -fx-border-width: 1px;
+    -fx-border-radius: 8px;
+    -fx-background-radius: 8px;
+    -fx-padding: 20px 24px;
+}
+
+.callout-indicator-lime {
+    -fx-background-color: -color-lime;
+    -fx-min-width: 4px;
+    -fx-pref-width: 4px;
+    -fx-max-width: 4px;
+    -fx-background-radius: 2px;
+}
+
+.callout-indicator-vermilion {
+    -fx-background-color: -color-vermilion;
+    -fx-min-width: 4px;
+    -fx-pref-width: 4px;
+    -fx-max-width: 4px;
+    -fx-background-radius: 2px;
+}
+
+.chart-point-best {
+    -fx-background-color: -color-vermilion, -color-card-bg;
+    -fx-background-insets: 0, 2;
+    -fx-background-radius: 6px;
+    -fx-padding: 6px;
+}
+
+.chart-average-line {
+    -fx-stroke: -color-text-muted;
+    -fx-stroke-width: 1.5px;
+    -fx-stroke-dash-array: 4 4;
+}
+
+.chart-average-symbol {
+    -fx-background-color: transparent;
+    -fx-padding: 0;
+}
+
+.analytics-subject-bar-track {
+    -fx-background-color: -color-hairline;
+    -fx-background-radius: 2px;
+}
+
+.analytics-subject-bar-lime {
+    -fx-background-color: -color-lime;
+    -fx-background-radius: 2px;
+}
+
+.analytics-subject-bar-vermilion {
+    -fx-background-color: -color-vermilion;
+    -fx-background-radius: 2px;
+}
+
+.analytics-subject-bar-ink {
+    -fx-background-color: -color-sidebar-bg;
+    -fx-background-radius: 2px;
+}
+

@@ -1,0 +1,210 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<?import javafx.geometry.Insets?>
+<?import javafx.scene.chart.LineChart?>
+<?import javafx.scene.chart.NumberAxis?>
+<?import javafx.scene.control.Button?>
+<?import javafx.scene.control.Label?>
+<?import javafx.scene.control.ProgressIndicator?>
+<?import javafx.scene.control.ScrollPane?>
+<?import javafx.scene.layout.HBox?>
+<?import javafx.scene.layout.Priority?>
+<?import javafx.scene.layout.Region?>
+<?import javafx.scene.layout.StackPane?>
+<?import javafx.scene.layout.VBox?>
+
+<ScrollPane fx:id="scrollPane" fitToWidth="true" hbarPolicy="NEVER" vbarPolicy="AS_NEEDED"
+            styleClass="dashboard-scroll-pane" xmlns="http://javafx.com/javafx/21" xmlns:fx="http://javafx.com/fxml/1"
+            fx:controller="com.prepai.controller.analytics.ProgressAnalyticsController">
+    <content>
+        <StackPane alignment="TOP_CENTER" style="-fx-background-color: transparent;">
+            <children>
+                <VBox fx:id="loadingPane" alignment="CENTER" spacing="16.0" minHeight="500.0">
+                    <children>
+                        <ProgressIndicator maxWidth="40.0" maxHeight="40.0"/>
+                        <Label fx:id="loadingTextLabel" styleClass="body-md, text-muted"/>
+                    </children>
+                </VBox>
+
+                <VBox fx:id="errorPane" alignment="CENTER" spacing="16.0" minHeight="500.0" visible="false" managed="false">
+                    <children>
+                        <Label fx:id="errorTitleLabel" styleClass="headline-sm"/>
+                        <Label fx:id="errorSubtitleLabel" styleClass="body-sm, text-muted"/>
+                        <Button fx:id="retryButton" onAction="#onRetryClick" styleClass="btn-secondary"/>
+                    </children>
+                </VBox>
+
+                <VBox fx:id="contentPane" maxWidth="1100.0" spacing="28.0" alignment="TOP_CENTER">
+                    <padding>
+                        <Insets top="32.0" right="36.0" bottom="36.0" left="36.0"/>
+                    </padding>
+                    <children>
+                        <HBox alignment="BOTTOM_LEFT" spacing="16.0">
+                            <children>
+                                <VBox spacing="4.0" HBox.hgrow="ALWAYS">
+                                    <children>
+                                        <Label fx:id="titleLabel" styleClass="headline-lg"/>
+                                        <Label fx:id="subtitleLabel" styleClass="body-md, text-muted"/>
+                                    </children>
+                                </VBox>
+                            </children>
+                        </HBox>
+
+                        <HBox styleClass="metric-strip-card" alignment="CENTER_LEFT">
+                            <children>
+                                <VBox spacing="8.0" HBox.hgrow="ALWAYS">
+                                    <padding>
+                                        <Insets top="20.0" right="24.0" bottom="20.0" left="24.0"/>
+                                    </padding>
+                                    <children>
+                                        <Label fx:id="quizzesCompletedTitle" styleClass="label-mono-sm, text-muted"/>
+                                        <Label fx:id="quizzesCompletedValue" styleClass="metric-serif-hero"/>
+                                    </children>
+                                </VBox>
+                                <Region styleClass="hairline-vertical"/>
+                                <VBox spacing="8.0" HBox.hgrow="ALWAYS">
+                                    <padding>
+                                        <Insets top="20.0" right="24.0" bottom="20.0" left="24.0"/>
+                                    </padding>
+                                    <children>
+                                        <Label fx:id="questionsAttemptedTitle" styleClass="label-mono-sm, text-muted"/>
+                                        <Label fx:id="questionsAttemptedValue" styleClass="metric-serif-hero"/>
+                                    </children>
+                                </VBox>
+                                <Region styleClass="hairline-vertical"/>
+                                <VBox spacing="8.0" HBox.hgrow="ALWAYS">
+                                    <padding>
+                                        <Insets top="20.0" right="24.0" bottom="20.0" left="24.0"/>
+                                    </padding>
+                                    <children>
+                                        <Label fx:id="averageScoreTitle" styleClass="label-mono-sm, text-muted"/>
+                                        <Label fx:id="averageScoreValue" styleClass="metric-serif-hero"/>
+                                    </children>
+                                </VBox>
+                                <Region styleClass="hairline-vertical"/>
+                                <VBox spacing="8.0" HBox.hgrow="ALWAYS">
+                                    <padding>
+                                        <Insets top="20.0" right="24.0" bottom="20.0" left="24.0"/>
+                                    </padding>
+                                    <children>
+                                        <Label fx:id="bestScoreTitle" styleClass="label-mono-sm, text-muted"/>
+                                        <Label fx:id="bestScoreValue" styleClass="metric-serif-hero, text-vermilion"/>
+                                    </children>
+                                </VBox>
+                            </children>
+                        </HBox>
+
+                        <HBox spacing="24.0" alignment="TOP_LEFT">
+                            <children>
+                                <VBox styleClass="card" spacing="16.0" HBox.hgrow="ALWAYS" minWidth="540.0">
+                                    <children>
+                                        <HBox alignment="CENTER_LEFT" spacing="16.0">
+                                            <children>
+                                                <VBox spacing="2.0">
+                                                    <children>
+                                                        <Label fx:id="scoreHistoryTitle" styleClass="headline-md"/>
+                                                        <HBox spacing="12.0" alignment="CENTER_LEFT">
+                                                            <children>
+                                                                <Label fx:id="averageGuidelineLabel" styleClass="label-mono-sm, text-muted"/>
+                                                                <Label fx:id="bestInSliceLabel" styleClass="label-mono-sm, text-vermilion"/>
+                                                            </children>
+                                                        </HBox>
+                                                    </children>
+                                                </VBox>
+                                                <Region HBox.hgrow="ALWAYS"/>
+                                                <HBox styleClass="segmented-group">
+                                                    <children>
+                                                        <Button fx:id="btnLast10" onAction="#onLast10Click" styleClass="segmented-btn"/>
+                                                        <Button fx:id="btnLast30" onAction="#onLast30Click" styleClass="segmented-btn, segmented-btn-selected"/>
+                                                        <Button fx:id="btnAll" onAction="#onAllClick" styleClass="segmented-btn"/>
+                                                    </children>
+                                                </HBox>
+                                            </children>
+                                        </HBox>
+
+                                        <StackPane minHeight="280.0">
+                                            <children>
+                                                <VBox fx:id="chartPlaceholderBox" alignment="CENTER" spacing="12.0" minHeight="280.0">
+                                                    <children>
+                                                        <Label fx:id="chartPlaceholderLabel" styleClass="body-md, text-muted"/>
+                                                    </children>
+                                                </VBox>
+                                                <LineChart fx:id="scoreLineChart" legendVisible="false" animated="false" minHeight="280.0" prefHeight="300.0">
+                                                    <xAxis>
+                                                        <NumberAxis fx:id="xAxis" animated="false" autoRanging="false" side="BOTTOM"/>
+                                                    </xAxis>
+                                                    <yAxis>
+                                                        <NumberAxis fx:id="yAxis" animated="false" autoRanging="false" lowerBound="0.0" upperBound="100.0" tickUnit="25.0" side="LEFT"/>
+                                                    </yAxis>
+                                                </LineChart>
+                                            </children>
+                                        </StackPane>
+                                    </children>
+                                </VBox>
+
+                                <VBox styleClass="card" spacing="16.0" minWidth="380.0" prefWidth="440.0" HBox.hgrow="NEVER">
+                                    <children>
+                                        <VBox spacing="2.0">
+                                            <children>
+                                                <Label fx:id="subjectPerformanceTitle" styleClass="headline-md"/>
+                                                <Label fx:id="subjectPerformanceSub" styleClass="label-mono-sm, text-muted"/>
+                                            </children>
+                                        </VBox>
+                                        <VBox fx:id="subjectListContainer" spacing="14.0"/>
+                                    </children>
+                                </VBox>
+                            </children>
+                        </HBox>
+
+                        <VBox fx:id="calloutsContainer" spacing="16.0">
+                            <children>
+                                <HBox fx:id="twoCalloutsBox" spacing="24.0">
+                                    <children>
+                                        <VBox styleClass="callout-card" spacing="6.0" HBox.hgrow="ALWAYS">
+                                            <children>
+                                                <HBox spacing="12.0" alignment="CENTER_LEFT">
+                                                    <children>
+                                                        <Region styleClass="callout-indicator-lime" minHeight="40.0"/>
+                                                        <VBox spacing="4.0">
+                                                            <children>
+                                                                <Label text="STRONGEST" styleClass="label-mono-sm, tag-strongest"/>
+                                                                <Label fx:id="strongestTitleLabel" styleClass="headline-sm"/>
+                                                                <Label fx:id="strongestDetailLabel" styleClass="label-mono-sm, text-muted"/>
+                                                            </children>
+                                                        </VBox>
+                                                    </children>
+                                                </HBox>
+                                            </children>
+                                        </VBox>
+                                        <VBox styleClass="callout-card" spacing="6.0" HBox.hgrow="ALWAYS">
+                                            <children>
+                                                <HBox spacing="12.0" alignment="CENTER_LEFT">
+                                                    <children>
+                                                        <Region styleClass="callout-indicator-vermilion" minHeight="40.0"/>
+                                                        <VBox spacing="4.0">
+                                                            <children>
+                                                                <Label text="NEEDS WORK" styleClass="label-mono-sm, tag-needs-work"/>
+                                                                <Label fx:id="needsWorkTitleLabel" styleClass="headline-sm"/>
+                                                                <Label fx:id="needsWorkDetailLabel" styleClass="label-mono-sm, text-muted"/>
+                                                            </children>
+                                                        </VBox>
+                                                    </children>
+                                                </HBox>
+                                            </children>
+                                        </VBox>
+                                    </children>
+                                </HBox>
+
+                                <VBox fx:id="insufficientDataCard" styleClass="callout-card" visible="false" managed="false">
+                                    <children>
+                                        <Label fx:id="insufficientDataLabel" styleClass="body-md, text-muted"/>
+                                    </children>
+                                </VBox>
+                            </children>
+                        </VBox>
+                    </children>
+                </VBox>
+            </children>
+        </StackPane>
+    </content>
+</ScrollPane>

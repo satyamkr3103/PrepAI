@@ -395,20 +395,65 @@ An exhaustive audit of all 26 Stitch HTML screens (13 Light and 13 Dark) was con
 ---
 
 ### Screen 12: Progress Analytics (`analytics.fxml`)
-* **Controller:** `com.prepai.controller.analytics.AnalyticsController`
+* **Controller:** `com.prepai.controller.analytics.ProgressAnalyticsController`
 * **Layout & Sizing:**
-  * Metric Cards: Total Questions Attempted, Quizzes Completed, Average Score, Best Score.
-  * Score History Section:
-    * Range Selector: `Last 10` | `Last 30` | `All`.
-    * JavaFX `LineChart`: X-axis = Attempt number or Date, Y-axis = Score (0–100%). Style: Thin ink stroke, dot data markers, dotted grid lines.
-  * Category Performance Section:
-    * JavaFX `BarChart` (Horizontal): Categories sorted from highest accuracy to lowest accuracy.
-    * Color styling: Highest accuracy bar = Lime green (`#CFE86A`), lowest accuracy = Vermilion (`#E4572E`), intermediate = Ink green.
-  * Summary Cards: Strongest Category (`{Category} · {Accuracy}%`), Needs Attention Category (`{Category} · {Accuracy}%`).
+  * Header: Title `Your progress` (`headline-lg`), Subtitle: `Based on the quizzes you've completed.` (When 0 attempts: `Complete a quiz to see your progress here.`).
+  * Top Metrics Strip: Four 44px italic serif numerals divided strictly by 1px vertical hairlines (`metric-strip-card`):
+    1. Quizzes completed: `quizzesCompletedValue` (`metric-serif-hero`)
+    2. Questions attempted: `questionsAttemptedValue` (`metric-serif-hero`)
+    3. Average score: `averageScoreValue` (`metric-serif-hero`, formatted as unweighted mean or `—`)
+    4. Best score: `bestScoreValue` (`metric-serif-hero, text-vermilion`, formatted as max score or `—`)
+  * Score History Section (Left column, ~60% width):
+    * Header with segmented range toggle: `Last 10` | `Last 30` (default) | `All` (`segmented-group`, `segmented-btn`).
+    * Meta labels: `Your average %s` (all-time average dashed guideline) and `Best · %s` (highest score in slice with ties to most recent).
+    * JavaFX `LineChart<Number, Number>`:
+      * X-axis (`NumberAxis`): Formatted with `#` prefix (`#1`, `#16`, etc.) with dynamic tick units ensuring at most ~10 tick labels without overlap.
+      * Y-axis (`NumberAxis`): 0 to 100 with tick unit 25, formatted with `%` suffix.
+      * Styling: Thin ink line (`-color-text-primary`), small dot markers, dotted gridlines (`-fx-stroke-dash-array: 2 4`), tooltips on hover (`Quiz #N · d MMM · X%`).
+      * Vermilion marker dot on the highest point in slice (`chart-point-best`).
+      * Empty state placeholder: `"Your score history appears here after your second quiz."` when `< 2` attempts.
+  * Subject Performance Section (Right column, ~40% width):
+    * Header: `"Subject performance"`, Subtitle: `"8 SUBJECTS · RANKED BY MASTERY"`.
+    * 8 ranked subject rows in `SubjectRanking` order:
+      * Two-digit index (`01`..`08`), Subject name (`nameLabel`), optional tag (`STRONGEST` lime pill, `NEEDS WORK` vermilion pill), right-aligned mono stats (`88%   58 of 66 answered` or `NOT ATTEMPTED`).
+      * Horizontal progress bars (6px height): lime for strongest, vermilion for weakest, ink for standard, empty hairline track for unattempted.
+  * Quiet Callouts Section (Bottom):
+    * Two quiet callout cards with 4px accent indicator:
+      * Left: `STRONGEST` lime indicator, title `{Subject} · {Accuracy}%`, subtext `({Correct} of {Answered} answered)`.
+      * Right: `NEEDS WORK` vermilion indicator, title `{Subject} · {Accuracy}%`, subtext `({Correct} of {Answered} answered)`.
+    * When `< 2` eligible subjects: single quiet callout banner: `"Answer at least 5 questions in two subjects to see your strongest and weakest subjects."`.
 * **Data Sources & Logic:**
-  * History series: `SELECT score_percent, submitted_at FROM quiz_attempts WHERE user_id = ? ORDER BY submitted_at ASC LIMIT ?`
-  * Category accuracy: Grouped query joining `attempt_answers`, `questions`, and `categories`.
-  * Empty State: When no attempts exist, line chart and bar chart show clear placeholder banner ("Complete your first quiz to generate analytics data").
+  * Top Strip: `SqliteAnalyticsDao.overallStats(userId)`:
+    ```sql
+    SELECT COUNT(*) AS total_attempts,
+           (SELECT COUNT(*) FROM attempt_answers aa JOIN quiz_attempts qa ON qa.id = aa.attempt_id WHERE qa.user_id = ? AND aa.selected_option IS NOT NULL) AS total_answered,
+           COALESCE(AVG(score_percent), 0.0) AS avg_score,
+           COALESCE(MAX(score_percent), 0.0) AS max_score
+    FROM quiz_attempts WHERE user_id = ?
+    ```
+  * Score History series: `SqliteAnalyticsDao.allScores(userId)`:
+    ```sql
+    SELECT id, submitted_at, score_percent FROM quiz_attempts
+    WHERE user_id = ?
+    ORDER BY submitted_at ASC, id ASC
+    ```
+  * Subject Performance: `SqliteAnalyticsDao.categoryPerformance(userId)`:
+    ```sql
+    SELECT c.id, c.name,
+           COUNT(CASE WHEN aa.selected_option IS NOT NULL THEN 1 END) AS answered,
+           COUNT(CASE WHEN aa.is_correct = 1 THEN 1 END) AS correct
+    FROM categories c
+    LEFT JOIN (
+        attempt_answers aa
+        JOIN quiz_attempts qa ON qa.id = aa.attempt_id AND qa.user_id = ?
+        JOIN questions q ON q.id = aa.question_id
+    ) ON c.id = q.category_id
+    GROUP BY c.id, c.name
+    ORDER BY c.sort_order ASC
+    ```
+  * In-Memory Slicing & Ranking:
+    * `com.prepai.util.ScoreRange.apply(list)`: Pure slicing for `LAST_10`, `LAST_30`, and `ALL`.
+    * `com.prepai.util.SubjectRanking.rank(allCategories, queriedPerf)`: Pure ranking sorting attempted by accuracy descending, ties broken by answered descending, then `sort_order` ascending; unattempted subjects last by `sort_order` ascending. Tag eligibility requires `>= 5` answered questions in at least 2 subjects.
 
 ---
 

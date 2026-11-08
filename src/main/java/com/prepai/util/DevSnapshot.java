@@ -2,6 +2,7 @@ package com.prepai.util;
 
 import com.prepai.config.AppContext;
 import com.prepai.controller.BaseController;
+import com.prepai.controller.analytics.ProgressAnalyticsController;
 import com.prepai.controller.attempts.PastAttemptsController;
 import com.prepai.controller.dashboard.DashboardController;
 import com.prepai.controller.practice.PracticeSetupController;
@@ -39,6 +40,8 @@ import java.io.File;
 import java.io.IOException;
 import java.nio.file.Files;
 import java.nio.file.Path;
+import java.time.Instant;
+import java.time.temporal.ChronoUnit;
 import java.util.ArrayList;
 import java.util.List;
 import java.util.Set;
@@ -74,6 +77,16 @@ public final class DevSnapshot {
             User demoUser = context.getUserDao().findByEmail(DemoDataSeeder.DEMO_EMAIL).orElseThrow();
             User cleanUser = context.getAuthService().register("New Student", "new@example.com", "Demo1234", "Demo1234");
             User firstUser = context.getAuthService().register("Single Attempt", "single@example.com", "Demo1234", "Demo1234");
+            User heavyUser = context.getAuthService().register("Heavy User", "heavy@example.com", "Demo1234", "Demo1234");
+            Instant heavyBase = Instant.parse("2026-06-01T10:00:00Z");
+            for (int i = 1; i <= 120; i++) {
+                String ts = heavyBase.plus(i * 12, ChronoUnit.HOURS).toString();
+                QuizAttempt att = new QuizAttempt(
+                        0, heavyUser.getId(), Difficulty.MEDIUM, 10, 750, 400,
+                        (i % 10), 10 - (i % 10), 0, (i % 10) * 10.0, false, ts
+                );
+                context.getQuizAttemptDao().saveAttempt(att, Set.of((i % 8) + 1), List.of());
+            }
 
             List<AttemptSummary> demoAttempts = context.getQuizAttemptDao().findPage(demoUser.getId(), null, null, AttemptSort.DATE, SortDirection.DESC, 1, 1);
             int typicalAttemptId = demoAttempts.get(0).id();
@@ -224,6 +237,14 @@ public final class DevSnapshot {
                         new HistoryQuery(8, Difficulty.EASY, AttemptSort.DATE, SortDirection.DESC, 1, 12), theme, 1440, 900, outputDir);
                 capturePastAttemptsScreen(stage, context, "past-attempts-newuser", cleanUser,
                         new HistoryQuery(null, null, AttemptSort.DATE, SortDirection.DESC, 1, 12), theme, 1440, 900, outputDir);
+
+                captureAnalyticsScreen(stage, context, "analytics-typical-last30", demoUser, ScoreRange.LAST_30, theme, 1440, 900, outputDir);
+                captureAnalyticsScreen(stage, context, "analytics-typical-last10", demoUser, ScoreRange.LAST_10, theme, 1440, 900, outputDir);
+                captureAnalyticsScreen(stage, context, "analytics-typical-all", demoUser, ScoreRange.ALL, theme, 1440, 900, outputDir);
+                captureAnalyticsScreen(stage, context, "analytics-newuser", cleanUser, ScoreRange.LAST_30, theme, 1440, 900, outputDir);
+                captureAnalyticsScreen(stage, context, "analytics-oneattempt", firstUser, ScoreRange.LAST_30, theme, 1440, 900, outputDir);
+                captureAnalyticsScreen(stage, context, "analytics-heavy120-all", heavyUser, ScoreRange.ALL, theme, 1440, 900, outputDir);
+                captureAnalyticsScreen(stage, context, "analytics-typical", demoUser, ScoreRange.LAST_30, theme, 1280, 800, outputDir);
             }
 
             LOGGER.info("DevSnapshot completed successfully. Snapshots saved to build-snapshots/");
@@ -630,6 +651,61 @@ public final class DevSnapshot {
             LOGGER.info("Captured snapshot: " + filename);
         } catch (Exception e) {
             LOGGER.log(Level.SEVERE, "Error capturing past attempts snapshot: " + scenario, e);
+        }
+    }
+
+    private static void captureAnalyticsScreen(Stage stage, AppContext context,
+                                               String scenario, User user, ScoreRange range,
+                                               ThemeManager.Theme theme, int width, int height,
+                                               File outputDir) {
+        try {
+            context.getSessionManager().setCurrentUser(user);
+            FXMLLoader loader = new FXMLLoader(DevSnapshot.class.getResource("/fxml/shell/app-shell.fxml"));
+            Parent root = loader.load();
+
+            Scene scene = new Scene(root, width, height);
+            ScreenNavigator navigator = new ScreenNavigator(scene, context);
+
+            AppShellController shell = loader.getController();
+            shell.setNavigator(navigator);
+            shell.setAppContext(context);
+            navigator.setAppShellController(shell);
+            shell.onInit();
+
+            shell.showAnalytics();
+            ProgressAnalyticsController analyticsController = shell.getCurrentAnalyticsController();
+            if (analyticsController != null) {
+                analyticsController.loadAnalyticsSync(user.getId());
+                if (range == ScoreRange.LAST_10) {
+                    analyticsController.onLast10Click();
+                } else if (range == ScoreRange.LAST_30) {
+                    analyticsController.onLast30Click();
+                } else if (range == ScoreRange.ALL) {
+                    analyticsController.onAllClick();
+                }
+            }
+
+            ThemeManager.applyTheme(scene, theme);
+
+            stage.setScene(scene);
+            stage.setWidth(width);
+            stage.setHeight(height);
+            stage.show();
+
+            root.applyCss();
+            root.layout();
+
+            WritableImage fxImage = root.snapshot(new SnapshotParameters(), null);
+            BufferedImage bImage = toBufferedImage(fxImage);
+
+            String themeStr = theme == ThemeManager.Theme.LIGHT ? "light" : "dark";
+            String filename = String.format("%s-%s-%dx%d.png", scenario, themeStr, width, height);
+            File outputFile = new File(outputDir, filename);
+            ImageIO.write(bImage, "png", outputFile);
+
+            LOGGER.info("Captured snapshot: " + filename);
+        } catch (Exception e) {
+            LOGGER.log(Level.SEVERE, "Error capturing analytics snapshot: " + scenario, e);
         }
     }
 

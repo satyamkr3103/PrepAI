@@ -11,13 +11,12 @@ import com.prepai.model.CategoryPerformance;
 import com.prepai.model.OverallStats;
 import com.prepai.model.ScorePoint;
 import com.prepai.model.SortDirection;
+import com.prepai.model.SubjectRank;
+import com.prepai.util.SubjectRanking;
 import com.prepai.util.TimeUtil;
 
 import java.util.ArrayList;
-import java.util.Collections;
-import java.util.HashMap;
 import java.util.List;
-import java.util.Map;
 import java.util.Objects;
 
 public class DashboardService {
@@ -96,70 +95,12 @@ public class DashboardService {
     private List<SubjectMapRow> buildSubjectMap(int userId) throws DatabaseException {
         List<Category> allCategories = categoryDao.findAll();
         List<CategoryPerformance> queriedPerf = analyticsDao.categoryPerformance(userId);
+        List<SubjectRank> ranked = SubjectRanking.rank(allCategories, queriedPerf);
 
-        Map<Integer, CategoryPerformance> perfByCatId = new HashMap<>();
-        for (CategoryPerformance cp : queriedPerf) {
-            perfByCatId.put(cp.categoryId(), cp);
+        List<SubjectMapRow> rows = new ArrayList<>(ranked.size());
+        for (SubjectRank r : ranked) {
+            rows.add(new SubjectMapRow(r.toCategoryPerformance(), r.tag()));
         }
-
-        List<CategoryPerformance> attemptedList = new ArrayList<>();
-        List<CategoryPerformance> unattemptedList = new ArrayList<>();
-
-        for (Category cat : allCategories) {
-            CategoryPerformance cp = perfByCatId.get(cat.getId());
-            if (cp == null) {
-                cp = new CategoryPerformance(cat.getId(), cat.getName(), 0, 0);
-            }
-            if (cp.answered() > 0) {
-                attemptedList.add(cp);
-            } else {
-                unattemptedList.add(cp);
-            }
-        }
-
-        attemptedList.sort((a, b) -> {
-            double accA = a.getAccuracyPercent();
-            double accB = b.getAccuracyPercent();
-            int cmp = Double.compare(accB, accA);
-            if (cmp != 0) {
-                return cmp;
-            }
-            int ansCmp = Integer.compare(b.answered(), a.answered());
-            if (ansCmp != 0) {
-                return ansCmp;
-            }
-            return a.name().compareToIgnoreCase(b.name());
-        });
-
-        List<CategoryPerformance> combined = new ArrayList<>(attemptedList.size() + unattemptedList.size());
-        combined.addAll(attemptedList);
-        combined.addAll(unattemptedList);
-
-        List<CategoryPerformance> eligible = new ArrayList<>();
-        for (CategoryPerformance cp : combined) {
-            if (cp.answered() >= 5) {
-                eligible.add(cp);
-            }
-        }
-
-        CategoryPerformance strongest = null;
-        CategoryPerformance needsWork = null;
-        if (eligible.size() >= 2) {
-            strongest = eligible.get(0);
-            needsWork = eligible.get(eligible.size() - 1);
-        }
-
-        List<SubjectMapRow> rows = new ArrayList<>(combined.size());
-        for (CategoryPerformance cp : combined) {
-            String tag = null;
-            if (cp.equals(strongest)) {
-                tag = "STRONGEST";
-            } else if (cp.equals(needsWork)) {
-                tag = "NEEDS WORK";
-            }
-            rows.add(new SubjectMapRow(cp, tag));
-        }
-
         return rows;
     }
 }

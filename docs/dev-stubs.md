@@ -8,7 +8,7 @@ This document registers temporary developer preview stubs and tooling. As featur
 | `Review Placeholder Panel & NavigationState Hand-off` | Temporary placeholder card in AppShell displaying pending target attempt ID. Replaced with full Answer Review screen in Phase 5B. | REMOVED in Phase 5B |
 | `Past Attempts Placeholder Panel` | Temporary placeholder card in AppShell for attempt history. Replaced with full Past Attempts screen in Phase 5B. | REMOVED in Phase 5B |
 | `Practice Placeholder Panel & NavigationState Hand-off` | Replaced with full Practice Setup screen in Phase 5A | REMOVED in Phase 5A |
-| `Progress Analytics Placeholder Panel` | Temporary placeholder card in AppShell for analytics trends. | Scheduled for Phase 6 (Progress Analytics) |
+| `Progress Analytics Placeholder Panel` | Temporary placeholder card in AppShell for analytics trends. Replaced with full Progress Analytics screen in Phase 6. | REMOVED in Phase 6 |
 | `Settings Placeholder Panel` | Temporary placeholder card in AppShell for preferences. | Scheduled for Phase 7 (Settings & Profile) |
 | `Mock Interview Placeholder Panel` | Sidebar item with "SOON" badge pointing to placeholder view. | Future phase |
 | `com.prepai.util.DevSnapshot` | Visual snapshot capture tool (`--snapshot`). Generates multi-resolution (1440x900, 1280x800) light and dark PNG renders for visual comparison. | Dev tool; scheduled for removal in Phase 8 |

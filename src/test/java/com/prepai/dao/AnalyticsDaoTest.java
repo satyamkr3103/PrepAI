@@ -248,4 +248,13 @@ class AnalyticsDaoTest {
         int pastAttemptsQuizzes = quizAttemptDao.countFiltered(testUser.getId(), null, null);
         assertEquals(pastAttemptsQuizzes, stats.quizzesTaken());
     }
+
+    @Test
+    void testAllScoresReturnsAllInChronologicalOrder() throws DatabaseException {
+        List<ScorePoint> all = analyticsDao.allScores(testUser.getId());
+        assertEquals(3, all.size());
+        for (int i = 0; i < all.size() - 1; i++) {
+            assertTrue(all.get(i).submittedAt().compareTo(all.get(i + 1).submittedAt()) <= 0);
+        }
+    }
 }
