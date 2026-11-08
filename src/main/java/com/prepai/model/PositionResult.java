@@ -5,3 +5,4 @@ public record PositionResult(
         QuestionResultStatus status
 ) {
 }
+

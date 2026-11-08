@@ -31,7 +31,7 @@ Enables demo seeding alongside developer shortcuts (Ctrl+Shift+D for theme switc
   - Questions attempted (answered with non-null `selected_option`): `428` (out of 440 question slots across 23 attempts, 12 were unanswered)
   - Questions answered in last 7 days: `49` (from attempts 21, 22, and 23)
   - Quizzes completed: `23`
-  - Overall average score: `74.42%` (displays formatted as `74%`)
+  - Overall average score: `74.42%` (displays formatted as `74%`; previous attempt-answer weighted average was `74.72%`)
   - Best attempt: `100.0%`, `HARD`, `DBMS`, submitted `2026-09-08T07:08:27Z`
   - Score history points (10 recent): `#14` (80.0%), `#15` (75.0%), `#16` (70.0%), `#17` (85.0%), `#18` (80.0%), `#19` (65.0%), `#20` (86.7%), `#21` (95.0%), `#22` (70.0%), `#23` (95.0%)
   - Subject map performance rows:

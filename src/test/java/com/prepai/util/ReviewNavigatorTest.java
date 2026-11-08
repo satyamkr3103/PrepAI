@@ -119,3 +119,4 @@ public class ReviewNavigatorTest {
         assertEquals(2, navigator.getCurrentItem().position());
     }
 }
+

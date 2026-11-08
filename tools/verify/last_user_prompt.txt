@@ -1,0 +1,44 @@
+<USER_REQUEST>
+Phase 5B is approved with fixes. Do Part A, then Phase 6 (Part B), then stop and report (Part C). Do not start Phase 7. Do not run git push; I will push myself. One commit for Part A, one for Phase 6.
+
+Phase 6 = Progress Analytics. Phase 7 (later) = Settings, theme toggle with persistence, Mock Interview placeholder.
+
+Standing rules stay in force: no source comments (keep your zero-comment check); user-facing strings only through util/Messages; no hex colours or shadows outside the two theme files; plain student wording; UTC ISO timestamps through TimeUtil; java.util.logging only; every number on screen comes from the database. Part C needs one line per Part A item with printed evidence. Do not write "verified", "matches" or "all opened" for anything you did not run or open. Several such claims in the last report did not hold up (A2-A5).
+
+=====================================
+PART A - FIXES
+=====================================
+A1. Average-score bug (do this first; it changes Dashboard numbers)
+Your printed overallStats SQL LEFT JOINs quiz_attempts to answered rows and then takes AVG(qa.score_percent) and MAX over the joined rows. That counts each attempt once per answered question, so the average is weighted by answered count (a 30-question quiz counts 30 times, a 10-question quiz 10 times). COUNT(DISTINCT qaa.attempt_id) also skips an attempt with zero answered questions. Phase 4's original query was correct.
+(a) Print the VERBATIM text of overallStats and questionsAnsweredSince from the source file with a command, not retyped. Your SQL uses quiz_attempt_answers, but the schema table is attempt_answers. Print the table list from sqlite_master of a real app database and say which name is real. If the schema was renamed, fix docs/database.md. If not, your mapping table was written from memory; say so and correct it.
+(b) Fix it by aggregating per attempt first. quizzes = number of attempts (including all-unanswered ones); average = mean of score_percent with each attempt counted once; best = max; qu
+<truncated 9719 bytes>
+cked and any concrete difference.
+
+B5. Wiring and docs
+The sidebar "Analytics" opens this screen; delete the Analytics placeholder. Update docs/dev-stubs.md (open after this phase: the Settings and Mock Interview placeholders, DevSnapshot, the --dev shortcuts). Update docs/ui-spec.md (measurements and data sources using the REAL method names and SQL copied verbatim by a command) and docs/database.md if anything changed.
+
+=====================================
+PART C - REPORT (then STOP and wait for "continue")
+=====================================
+- The raw tail of .\mvnw.cmd clean test and per-class counts taken from the surefire XML, with a total that equals their sum; say how many tests Part A added and how many Phase 6 added.
+- One line per item A1-A7 with the printed evidence asked for.
+- The exact user-facing strings for the Analytics screen.
+- A table: every number or list on the Analytics screen -> the real method and SQL (copied verbatim).
+- The per-PNG list for Part A3 and for Phase 6, saying which files you opened.
+- The corrected manual test script (real strings, run with --db against a temporary database), covering: the demo login; the Analytics numbers equal the Dashboard's; the range toggle; a brand-new user.
+- The file list and commit hashes.
+</USER_REQUEST>
+<ADDITIONAL_METADATA>
+The current local time is: 2026-11-08T11:58:15+05:30.
+
+The user's current state is as follows:
+Active Document: c:\Users\hello\Documents\PrepAI\PrepAI\docs\ui-spec.md (LANGUAGE_UNSPECIFIED)
+Cursor is on line: 1
+Other open documents:
+- c:\Users\hello\Documents\PrepAI\PrepAI\src\main\resources\fxml\auth\sign-in.fxml (LANGUAGE_UNSPECIFIED)
+- c:\Users\hello\Documents\PrepAI\PrepAI\src\main\resources\fxml\shell\app-shell.fxml (LANGUAGE_UNSPECIFIED)
+- c:\Users\hello\Documents\PrepAI\PrepAI\src\test\java\com\prepai\dao\AnalyticsDaoTest.java (LANGUAGE_UNSPECIFIED)
+- c:\Users\hello\Documents\PrepAI\PrepAI\.gitignore (LANGUAGE_UNSPECIFIED)
+- c:\Users\hello\Documents\PrepAI\PrepAI\pom.xml (LANGUAGE_UNSPECIFIED)
+</ADDITIONAL_METADATA>

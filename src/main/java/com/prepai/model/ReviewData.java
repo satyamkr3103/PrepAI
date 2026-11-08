@@ -10,3 +10,4 @@ public record ReviewData(
         int notAnsweredCount
 ) {
 }
+

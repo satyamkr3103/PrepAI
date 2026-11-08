@@ -54,3 +54,4 @@ public class ScoreComparisonTest {
         assertTrue(resNull.isEmpty());
     }
 }
+

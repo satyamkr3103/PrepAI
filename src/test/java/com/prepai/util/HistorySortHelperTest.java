@@ -26,3 +26,4 @@ public class HistorySortHelperTest {
         assertEquals(SortDirection.DESC, dirDiff);
     }
 }
+

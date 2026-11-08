@@ -5,3 +5,4 @@ public enum QuestionResultStatus {
     INCORRECT,
     NOT_ANSWERED
 }
+

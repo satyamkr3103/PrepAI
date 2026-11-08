@@ -49,7 +49,7 @@ public final class Messages {
 
     public static final String PAST_ATTEMPTS_TITLE = "Past attempts";
     public static final String SUMMARY_STRIP = "%d QUIZZES · AVERAGE %s · BEST %s";
-    public static final String SUMMARY_STRIP_EMPTY = "— QUIZZES · AVERAGE — · BEST —";
+    public static final String SUMMARY_STRIP_EMPTY = "0 QUIZZES · AVERAGE — · BEST —";
     public static final String ALL_SUBJECTS = "All subjects";
     public static final String ALL_DIFFICULTIES = "All difficulties";
     public static final String COL_DATE = "DATE";

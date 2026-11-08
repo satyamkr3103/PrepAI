@@ -22,6 +22,7 @@ import org.junit.jupiter.api.Test;
 import org.junit.jupiter.api.io.TempDir;
 
 import java.nio.file.Path;
+import java.util.ArrayList;
 import java.util.List;
 import java.util.OptionalDouble;
 import java.util.Set;
@@ -197,5 +198,54 @@ class AnalyticsDaoTest {
 
         assertEquals(tieId, top.get(0).id());
         assertEquals(attemptId3, top.get(1).id());
+    }
+
+    @Test
+    void testA1OverallStatsRegressionFixture() throws DatabaseException {
+        User u = userDao.insert("A1 Student", "a1@university.edu", "hash", TimeUtil.nowUtc());
+
+        QuizAttempt attemptA = new QuizAttempt(
+                0, u.getId(), Difficulty.EASY, 10, 600, 300,
+                10, 0, 0, 100.0, false, "2026-11-08T01:00:00Z"
+        );
+        List<AttemptAnswer> answersA = new ArrayList<>();
+        for (int i = 1; i <= 10; i++) {
+            answersA.add(new AttemptAnswer(0, 0, 1, i, AnswerOption.A, true));
+        }
+        quizAttemptDao.saveAttempt(attemptA, Set.of(1), answersA);
+
+        QuizAttempt attemptB = new QuizAttempt(
+                0, u.getId(), Difficulty.MEDIUM, 30, 1800, 900,
+                0, 30, 0, 0.0, false, "2026-11-08T02:00:00Z"
+        );
+        List<AttemptAnswer> answersB = new ArrayList<>();
+        for (int i = 1; i <= 30; i++) {
+            answersB.add(new AttemptAnswer(0, 0, 1, i, AnswerOption.B, false));
+        }
+        quizAttemptDao.saveAttempt(attemptB, Set.of(1), answersB);
+
+        QuizAttempt attemptC = new QuizAttempt(
+                0, u.getId(), Difficulty.HARD, 20, 1200, 1200,
+                0, 0, 20, 0.0, true, "2026-11-08T03:00:00Z"
+        );
+        List<AttemptAnswer> answersC = new ArrayList<>();
+        for (int i = 1; i <= 20; i++) {
+            answersC.add(new AttemptAnswer(0, 0, 1, i, null, false));
+        }
+        quizAttemptDao.saveAttempt(attemptC, Set.of(1), answersC);
+
+        OverallStats stats = analyticsDao.overallStats(u.getId());
+        assertEquals(3, stats.quizzesTaken());
+        assertEquals(3, stats.attemptsCount());
+        assertEquals(40, stats.questionsAnswered());
+        assertEquals((100.0 + 0.0 + 0.0) / 3.0, stats.averageScore(), 0.01);
+        assertEquals(100.0, stats.bestScore(), 0.001);
+    }
+
+    @Test
+    void testDashboardAndPastAttemptsSummaryStripConsistency() throws DatabaseException {
+        OverallStats stats = analyticsDao.overallStats(testUser.getId());
+        int pastAttemptsQuizzes = quizAttemptDao.countFiltered(testUser.getId(), null, null);
+        assertEquals(pastAttemptsQuizzes, stats.quizzesTaken());
     }
 }

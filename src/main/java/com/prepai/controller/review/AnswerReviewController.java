@@ -36,36 +36,60 @@ public class AnswerReviewController extends BaseController {
 
     private static final Logger LOGGER = Logger.getLogger(AnswerReviewController.class.getName());
 
-    @FXML private VBox reviewRootNode;
-    @FXML private VBox loadingPane;
-    @FXML private Label loadingTextLabel;
-    @FXML private VBox errorPane;
-    @FXML private Label errorTextLabel;
-    @FXML private Button retryButton;
-    @FXML private VBox contentPane;
+    @FXML
+    private VBox reviewRootNode;
+    @FXML
+    private VBox loadingPane;
+    @FXML
+    private Label loadingTextLabel;
+    @FXML
+    private VBox errorPane;
+    @FXML
+    private Label errorTextLabel;
+    @FXML
+    private Button retryButton;
+    @FXML
+    private VBox contentPane;
 
-    @FXML private Button backToResultsBtn;
-    @FXML private Label sessionTitleLabel;
+    @FXML
+    private Button backToResultsBtn;
+    @FXML
+    private Label sessionTitleLabel;
 
-    @FXML private Button filterAllBtn;
-    @FXML private Button filterIncorrectBtn;
-    @FXML private Button filterCorrectBtn;
+    @FXML
+    private Button filterAllBtn;
+    @FXML
+    private Button filterIncorrectBtn;
+    @FXML
+    private Button filterCorrectBtn;
 
-    @FXML private VBox navListContainer;
+    @FXML
+    private VBox navListContainer;
 
-    @FXML private Label noQuestionsLabel;
-    @FXML private VBox questionDetailsBox;
-    @FXML private Label questionPosLabel;
-    @FXML private Label notAnsweredBanner;
-    @FXML private VBox questionTextContainer;
-    @FXML private VBox optionsContainer;
+    @FXML
+    private Label noQuestionsLabel;
+    @FXML
+    private VBox questionDetailsBox;
+    @FXML
+    private Label questionPosLabel;
+    @FXML
+    private Label notAnsweredBanner;
+    @FXML
+    private VBox questionTextContainer;
+    @FXML
+    private VBox optionsContainer;
 
-    @FXML private VBox explanationCard;
-    @FXML private Label explanationTitleLabel;
-    @FXML private Label explanationBodyLabel;
+    @FXML
+    private VBox explanationCard;
+    @FXML
+    private Label explanationTitleLabel;
+    @FXML
+    private Label explanationBodyLabel;
 
-    @FXML private Button prevBtn;
-    @FXML private Button nextBtn;
+    @FXML
+    private Button prevBtn;
+    @FXML
+    private Button nextBtn;
 
     private AppShellController appShellController;
     private AsyncLoader asyncLoader;
@@ -158,7 +182,8 @@ public class AnswerReviewController extends BaseController {
 
         AppContext context = appContext != null ? appContext : AppContext.getInstance();
         if (this.asyncLoader == null) {
-            this.asyncLoader = new AsyncLoader(context.getAppExecutor(), loadingPane, errorPane, contentPane, () -> active);
+            this.asyncLoader = new AsyncLoader(context.getAppExecutor(), loadingPane, errorPane, contentPane,
+                    () -> active);
         }
         asyncLoader.loadSync(() -> context.getAttemptService().loadReview(userId, attemptId), this::populateData);
     }
@@ -170,7 +195,8 @@ public class AnswerReviewController extends BaseController {
         }
 
         if (sessionTitleLabel != null) {
-            sessionTitleLabel.setText(formatTitleLine(data.summary().categoryNames(), data.summary().difficulty(), data.summary().submittedAt()));
+            sessionTitleLabel.setText(formatTitleLine(data.summary().categoryNames(), data.summary().difficulty(),
+                    data.summary().submittedAt()));
         }
 
         this.navigator = new ReviewNavigator(data.items());
@@ -407,7 +433,9 @@ public class AnswerReviewController extends BaseController {
             cats = categoryNames.get(0) + ", " + categoryNames.get(1) + " (+" + (categoryNames.size() - 2) + ")";
         }
 
-        String diff = (difficulty != null) ? (difficulty.name().charAt(0) + difficulty.name().substring(1).toLowerCase()) : "";
+        String diff = (difficulty != null)
+                ? (difficulty.name().charAt(0) + difficulty.name().substring(1).toLowerCase())
+                : "";
         String dateStr = TimeUtil.formatDateMedium(submittedAt);
         return cats + " · " + diff + " · " + dateStr;
     }

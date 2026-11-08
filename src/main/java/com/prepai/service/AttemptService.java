@@ -114,3 +114,4 @@ public class AttemptService {
         return new HistoryPage(rows, totalFiltered, page, pageCount, overallStats);
     }
 }
+

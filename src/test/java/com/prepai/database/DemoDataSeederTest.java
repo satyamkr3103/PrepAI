@@ -94,7 +94,7 @@ public class DemoDataSeederTest {
     }
 
     @Test
-    public void testDemoDataConsistency(@TempDir Path tempDir) throws DatabaseException {
+    public void testDemoDataConsistency(@TempDir Path tempDir) throws Exception {
         String dbPath = tempDir.resolve("demo_consistency.db").toString();
         DatabaseManager dbManager = new DatabaseManager(dbPath);
         dbManager.initialize();
@@ -128,6 +128,24 @@ public class DemoDataSeederTest {
         System.out.println("unanswered = " + sumUnanswered);
         System.out.println("answered in the last 7 days = " + answered7Days);
         System.out.println("sum(categoryPerformance.answered) = " + sumCatAnswered);
+
+        try (java.sql.Connection conn = dbManager.getConnection();
+             java.sql.PreparedStatement ps = conn.prepareStatement(
+                     "SELECT COUNT(DISTINCT qaa.attempt_id), COUNT(qaa.id), "
+                     + "COALESCE(AVG(qa.score_percent), 0.0), COALESCE(MAX(qa.score_percent), 0.0) "
+                     + "FROM quiz_attempts qa "
+                     + "LEFT JOIN attempt_answers qaa ON qa.id = qaa.attempt_id AND qaa.selected_option IS NOT NULL "
+                     + "WHERE qa.user_id = ?")) {
+            ps.setInt(1, demoUser.getId());
+            try (java.sql.ResultSet rs = ps.executeQuery()) {
+                if (rs.next()) {
+                    System.out.println("OLD (buggy): quizzes=" + rs.getInt(1) + ", answered=" + rs.getInt(2)
+                            + ", avg=" + rs.getDouble(3) + ", best=" + rs.getDouble(4));
+                }
+            }
+        }
+        System.out.println("NEW (correct): quizzes=" + stats.quizzesTaken() + ", answered=" + stats.questionsAnswered()
+                + ", avg=" + stats.averageScore() + ", best=" + stats.bestScore());
 
         assertEquals(stats.questionsAnswered(), sumCatAnswered);
         assertEquals(sumQuestionCount, stats.questionsAnswered() + sumUnanswered);

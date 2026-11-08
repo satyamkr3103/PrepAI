@@ -1,5 +1,6 @@
 package com.prepai.dao;
 
+import com.prepai.dao.sqlite.SqliteCategoryDao;
 import com.prepai.dao.sqlite.SqliteQuizAttemptDao;
 import com.prepai.dao.sqlite.SqliteUserDao;
 import com.prepai.dao.sqlite.SqliteUserPreferenceDao;
@@ -7,8 +8,12 @@ import com.prepai.database.DatabaseManager;
 import com.prepai.exception.DatabaseException;
 import com.prepai.model.AnswerOption;
 import com.prepai.model.AttemptAnswer;
+import com.prepai.model.AttemptSort;
+import com.prepai.model.AttemptSummary;
+import com.prepai.model.Category;
 import com.prepai.model.Difficulty;
 import com.prepai.model.QuizAttempt;
+import com.prepai.model.SortDirection;
 import com.prepai.model.User;
 import com.prepai.util.TimeUtil;
 import org.junit.jupiter.api.BeforeEach;
@@ -96,6 +101,40 @@ class DaoIntegrityTest {
         Optional<String> theme2 = userPreferenceDao.getTheme(user.getId());
         assertTrue(theme2.isPresent());
         assertEquals("LIGHT", theme2.get());
+    }
+
+    @Test
+    void testCategorySortOrder() throws DatabaseException {
+        CategoryDao categoryDao = new SqliteCategoryDao(dbManager);
+        List<Category> categories = categoryDao.findAll();
+        assertEquals(8, categories.size());
+        for (int i = 0; i < categories.size(); i++) {
+            assertEquals(i + 1, categories.get(i).getSortOrder());
+            assertEquals(i + 1, categories.get(i).getId());
+        }
+    }
+
+    @Test
+    void testBestAttemptTieBreak() throws DatabaseException {
+        User user = userDao.insert("Tie User", "tie@university.edu", "hash", TimeUtil.nowUtc());
+        QuizAttempt earlier = new QuizAttempt(
+                0, user.getId(), Difficulty.MEDIUM, 10, 750, 300,
+                10, 0, 0, 100.0, false, "2026-11-01T10:00:00Z"
+        );
+        int id1 = quizAttemptDao.saveAttempt(earlier, Set.of(1), List.of());
+
+        QuizAttempt later = new QuizAttempt(
+                0, user.getId(), Difficulty.HARD, 10, 750, 250,
+                10, 0, 0, 100.0, false, "2026-11-05T10:00:00Z"
+        );
+        int id2 = quizAttemptDao.saveAttempt(later, Set.of(2), List.of());
+
+        List<AttemptSummary> summaries = quizAttemptDao.findPage(
+                user.getId(), null, null, AttemptSort.SCORE, SortDirection.DESC, 1, 10
+        );
+        assertEquals(2, summaries.size());
+        assertEquals(id2, summaries.get(0).id());
+        assertEquals(id1, summaries.get(1).id());
     }
 }
 

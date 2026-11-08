@@ -17,26 +17,26 @@ public final class AppConfig {
     public static final int TIMER_WARNING_SECONDS = 120;
     public static final int PBKDF2_ITERATIONS = 600000;
 
-    private static boolean devMode = false;
-    private static Integer devSecondsPerQuestion = null;
+    private static LaunchOptions options = LaunchOptions.defaults();
+
+    public static void init(LaunchOptions launchOptions) {
+        options = (launchOptions != null) ? launchOptions : LaunchOptions.defaults();
+    }
 
     public static boolean isDevMode() {
-        return devMode;
+        return options.isDevMode();
     }
 
-    public static void setDevMode(boolean dev) {
-        devMode = dev;
-    }
-
-    public static void setDevSecondsPerQuestion(Integer seconds) {
-        devSecondsPerQuestion = seconds;
+    public static int secondsPerQuestion() {
+        return options.secondsPerQuestion();
     }
 
     public static int getSecondsPerQuestion() {
-        if (devMode && devSecondsPerQuestion != null && devSecondsPerQuestion > 0) {
-            return devSecondsPerQuestion;
-        }
-        return SECONDS_PER_QUESTION;
+        return options.secondsPerQuestion();
+    }
+
+    public static String getDbPath() {
+        return options.dbPath();
     }
 
     private AppConfig() {

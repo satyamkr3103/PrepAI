@@ -181,3 +181,4 @@ public class AttemptServiceTest {
         assertEquals(3, page.overallStats().attemptsCount());
     }
 }
+

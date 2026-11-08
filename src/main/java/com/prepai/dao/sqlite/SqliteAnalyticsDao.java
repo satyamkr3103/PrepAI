@@ -36,7 +36,7 @@ public class SqliteAnalyticsDao implements AnalyticsDao {
     @Override
     public OverallStats overallStats(int userId) throws DatabaseException {
         String sql = "SELECT COUNT(*) AS total_attempts, "
-                + "COALESCE(SUM(correct_count + wrong_count), 0) AS total_answered, "
+                + "(SELECT COUNT(*) FROM attempt_answers aa JOIN quiz_attempts qa ON qa.id = aa.attempt_id WHERE qa.user_id = ? AND aa.selected_option IS NOT NULL) AS total_answered, "
                 + "COALESCE(AVG(score_percent), 0.0) AS avg_score, "
                 + "COALESCE(MAX(score_percent), 0.0) AS max_score "
                 + "FROM quiz_attempts WHERE user_id = ?";
@@ -44,6 +44,7 @@ public class SqliteAnalyticsDao implements AnalyticsDao {
         try (Connection conn = databaseManager.getConnection();
              PreparedStatement ps = conn.prepareStatement(sql)) {
             ps.setInt(1, userId);
+            ps.setInt(2, userId);
             try (ResultSet rs = ps.executeQuery()) {
                 if (rs.next()) {
                     return new OverallStats(
@@ -149,8 +150,9 @@ public class SqliteAnalyticsDao implements AnalyticsDao {
 
     @Override
     public int questionsAnsweredSince(int userId, String cutoffIsoString) throws DatabaseException {
-        String sql = "SELECT COALESCE(SUM(correct_count + wrong_count), 0) FROM quiz_attempts "
-                + "WHERE user_id = ? AND submitted_at >= ?";
+        String sql = "SELECT COUNT(*) FROM attempt_answers aa "
+                + "JOIN quiz_attempts qa ON qa.id = aa.attempt_id "
+                + "WHERE qa.user_id = ? AND qa.submitted_at >= ? AND aa.selected_option IS NOT NULL";
         try (Connection conn = databaseManager.getConnection();
              PreparedStatement ps = conn.prepareStatement(sql)) {
             ps.setInt(1, userId);

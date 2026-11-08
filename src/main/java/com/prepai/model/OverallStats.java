@@ -6,5 +6,8 @@ public record OverallStats(
         double averageScore,
         double bestScore
 ) {
+    public int quizzesTaken() {
+        return attemptsCount;
+    }
 }
 

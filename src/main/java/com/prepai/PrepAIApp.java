@@ -2,6 +2,7 @@ package com.prepai;
 
 import com.prepai.config.AppConfig;
 import com.prepai.config.AppContext;
+import com.prepai.config.LaunchOptions;
 import com.prepai.database.DatabaseManager;
 import com.prepai.exception.DatabaseException;
 import com.prepai.util.FontLoader;
@@ -50,39 +51,31 @@ public class PrepAIApp extends Application {
             }
         }
 
-        isSnapshotMode = tokens.contains("--snapshot");
-        isDevMode = isSnapshotMode || tokens.contains("--dev");
-        AppConfig.setDevMode(isDevMode);
+        LaunchOptions options = LaunchOptions.parse(tokens.toArray(new String[0]));
+        AppConfig.init(options);
+
+        isSnapshotMode = options.isSnapshotMode();
+        isDevMode = options.isDevMode();
+
         if (isDevMode) {
             LOGGER.info("=== PrepAI running in DEVELOPER MODE (--dev) ===");
             LOGGER.info("Shortcut: Ctrl+Shift+D -> Toggle Theme (Light / Dark)");
             LOGGER.info("Shortcut: Ctrl+Shift+S -> Toggle View (Sign In / AppShell)");
-
-            for (String token : tokens) {
-                if (token.startsWith("--seconds-per-question=")) {
-                    try {
-                        int sec = Integer.parseInt(token.substring("--seconds-per-question=".length()).trim());
-                        if (sec > 0) {
-                            AppConfig.setDevSecondsPerQuestion(sec);
-                            LOGGER.info("DEV: seconds per question = " + sec);
-                        }
-                    } catch (NumberFormatException ignored) {
-                    }
-                }
-            }
         }
 
         FontLoader.loadFonts();
 
         try {
+            if (options.dbPath() != null && !options.dbPath().isBlank()) {
+                DatabaseManager.setInstance(new DatabaseManager(options.dbPath()));
+            }
             DatabaseManager dbManager = DatabaseManager.getInstance();
             dbManager.initialize();
             int qCount = dbManager.getQuestionCount();
             int cCount = dbManager.getCategoryCount();
             LOGGER.info("Database ready: " + qCount + " questions in " + cCount + " categories");
 
-            boolean isSeedDemo = tokens.contains("--seed-demo");
-            if (isSeedDemo) {
+            if (options.isSeedDemo()) {
                 com.prepai.database.DemoDataSeeder.seed(AppContext.getInstance());
             }
         } catch (DatabaseException e) {
