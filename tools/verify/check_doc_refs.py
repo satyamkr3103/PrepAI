@@ -74,3 +74,4 @@ if __name__ == '__main__':
             print(f"  {doc} -> {m}")
     else:
         print("All Class#method references exist!")
+

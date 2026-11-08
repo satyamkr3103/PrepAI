@@ -70,3 +70,4 @@ for sf in sql_files:
 
     reason_str = ", ".join(sorted(reasons)) if reasons else "None"
     print(f"{sf:<18} | {len(qs):<5} | {len(candidates):<10} | {len(fenced):<6} | {len(inline):<6} | {reason_str}")
+

@@ -107,3 +107,4 @@ class ErrorReporterTest {
         assertEquals(Messages.GENERIC_ERROR, messages.get(0));
     }
 }
+

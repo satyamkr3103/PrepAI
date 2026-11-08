@@ -19,3 +19,4 @@ jpackage --type app-image `
     --name "PrepAI"
 
 Write-Output "jpackage packaging successful: dist\PrepAI\PrepAI.exe"
+

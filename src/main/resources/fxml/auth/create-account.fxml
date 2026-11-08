@@ -50,7 +50,7 @@
 
                     <VBox spacing="6.0">
                         <Label text="Full name" styleClass="input-label"/>
-                        <TextField fx:id="fullNameField" promptText="Ananya Kumar" styleClass="text-field" prefHeight="42.0"/>
+                        <TextField fx:id="fullNameField" promptText="Enter Your Name" styleClass="text-field" prefHeight="42.0"/>
                         <Label fx:id="nameErrorLabel" styleClass="input-error-msg" visible="false" managed="false"/>
                     </VBox>
 

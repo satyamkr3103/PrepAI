@@ -73,3 +73,4 @@ for cat_name in fenced_by_cat:
     for q_id, diff, q_text in fenced_by_cat[cat_name]:
         first_line = q_text.split('\n')[0][:60]
         print(f"[{cat_name}] Q{q_id} ({diff}): {first_line}")
+
