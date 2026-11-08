@@ -11,7 +11,6 @@ public final class Messages {
     public static final String PASSWORD_BLANK = "Enter your password";
     public static final String GENERIC_ERROR = "Something went wrong. Please try again.";
     public static final String STARTUP_DB_ERROR = "PrepAI could not start because the database could not be initialized.\n\nFolder: %s\n\nPlease check folder permissions and try again.";
-    public static final String DASHBOARD_LOAD_ERROR = "Something went wrong while reading your data. Please try again.";
 
     public static final String NOT_FOUND = "We couldn't find that quiz.";
     public static final String YOUR_SCORE = "YOUR SCORE";
@@ -112,8 +111,6 @@ public final class Messages {
     public static final String SETTINGS_THEME_DARK = "Dark";
     public static final String SETTINGS_THEME_HELPER = "Applies immediately and is saved to your account.";
     public static final String SETTINGS_SAVE_ERROR = "Theme changed, but we couldn't save it.";
-    public static final String SETTINGS_ABOUT_APP_NAME = "PrepAI";
-    public static final String SETTINGS_ABOUT_TAGLINE = "Interview preparation for students and job seekers.";
     public static final String SETTINGS_ABOUT_VERSION = "Version %s";
     public static final String SETTINGS_ABOUT_TECH_STACK = "Built with Java, JavaFX and SQLite.";
     public static final String SETTINGS_ABOUT_STORAGE = "Your quizzes and results are stored only on this computer.";
