@@ -15,24 +15,30 @@ public final class LoggingConfig {
     private LoggingConfig() {
     }
 
-    public static synchronized void configureFileLogging(String dbPath) {
+    public static synchronized void configureFileLogging() {
         if (activeFileHandler != null) {
             return;
         }
 
         try {
-            File dbFile = new File(dbPath != null && !dbPath.isBlank() ? dbPath : "data/prepai.db").getAbsoluteFile();
-            File dir = dbFile.getParentFile();
-            if (dir != null && !dir.exists()) {
-                dir.mkdirs();
+            String userHome = System.getProperty("user.home");
+            File prepaiDir = new File(userHome != null ? userHome : ".", ".prepai");
+            File logDir = new File(prepaiDir, "logs");
+
+            if (!logDir.exists()) {
+                boolean created = logDir.mkdirs();
+                if (!created && !logDir.exists()) {
+                    LOGGER.warning("Could not create log directory: " + logDir.getAbsolutePath() + ". Console logging only.");
+                    return;
+                }
             }
 
-            if (dir == null || (!dir.canWrite() && dir.exists())) {
-                LOGGER.warning("Log directory is not writable: " + (dir != null ? dir.getAbsolutePath() : "null") + ". Console logging only.");
+            if (!logDir.canWrite()) {
+                LOGGER.warning("Log directory is not writable: " + logDir.getAbsolutePath() + ". Console logging only.");
                 return;
             }
 
-            String pattern = new File(dir, "prepai.%g.log").getAbsolutePath();
+            String pattern = new File(logDir, "prepai.%g.log").getAbsolutePath();
             FileHandler fileHandler = new FileHandler(pattern, 1_000_000, 2, true);
             System.setProperty("java.util.logging.SimpleFormatter.format", "%1$tY-%1$tm-%1$td %1$tH:%1$tM:%1$tS %4$s %2$s - %5$s%6$s%n");
             fileHandler.setFormatter(new SimpleFormatter());
@@ -44,6 +50,10 @@ public final class LoggingConfig {
         } catch (IOException | SecurityException e) {
             LOGGER.log(Level.WARNING, "Failed to initialize file logging; continuing with console only", e);
         }
+    }
+
+    public static synchronized void configureFileLogging(String ignoredDbPath) {
+        configureFileLogging();
     }
 
     public static synchronized void closeFileLogging() {
@@ -58,4 +68,3 @@ public final class LoggingConfig {
         }
     }
 }
-

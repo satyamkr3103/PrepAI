@@ -201,4 +201,22 @@ All verification details and corrections are documented in `docs/seed-verificati
 **Answer:** Current limitations include:
 1. Single-user local desktop application (one active user per instance).
 2. Local database storage without cloud synchronization.
+3. Sign In and Create Account always open in light mode (theme preference is loaded upon login).
+4. One subject allows at most 10 questions per difficulty.
+5. Single machine, no password reset, no profile editing.
 Future improvements include integrating local or cloud LLM APIs for automated conversational mock interviews, dynamic adaptive difficulty adjustment, and PDF/CSV performance report generation.
+
+### Q21: How does PrepAI throttle error alerts to prevent dialog flooding?
+**Answer:** In `ErrorReporter.java:23` ([ErrorReporter.java](../src/main/java/com/prepai/util/ErrorReporter.java#L23)), the application enforces a 10-second minimum interval between user-facing dialogs using an `AtomicLong` timestamp and a `Clock`. Rapid consecutive exceptions or looped failures are throttled and logged without opening multiple alert windows.
+
+### Q22: How does `AsyncLoader` prevent stale background task results from overwriting fresh UI state?
+**Answer:** In `AsyncLoader.java:22` ([AsyncLoader.java](../src/main/java/com/prepai/util/AsyncLoader.java#L22)), an `AtomicLong requestCounter` tracks the active request ID. When an asynchronous task finishes, it checks `if (requestId != requestCounter.get() || !isActive()) return;`. If a newer request was dispatched while the previous task was running, the stale result is safely ignored.
+
+### Q23: How does the application handle graceful shutdown when the window is closed?
+**Answer:** In `PrepAIApp.java:163` ([PrepAIApp.java](../src/main/java/com/prepai/PrepAIApp.java#L163)), `primaryStage.setOnCloseRequest(e -> Platform.exit())` invokes the JavaFX lifecycle method `stop()`. In `stop()`, `AppContext.getInstance().shutdown()` calls `AppExecutor.shutdown()` to await background thread termination within 3 seconds, releasing SQLite connection locks before closing log handlers.
+
+### Q24: How does the application log diagnostics without leaking student passwords or sensitive data?
+**Answer:** In `SignInController.java:190` ([SignInController.java](../src/main/java/com/prepai/controller/auth/SignInController.java#L190)), exceptions during authentication are logged with generic error descriptions (`"Unexpected error during login"`). Passwords and email addresses are never concatenated into log formatters, and user alerts show standard messages from `Messages.java`.
+
+### Q25: How does the application package into a standalone desktop distribution without requiring a pre-installed JDK?
+**Answer:** Using `jpackage` via `tools/package.ps1` ([package.ps1](../tools/package.ps1)), PrepAI is packaged into an `app-image` under `dist/PrepAI` containing `PrepAI.exe` and a bundled Java 21 runtime (`runtime/`), allowing the app to launch on workstations that do not have JDK on `PATH`.

@@ -6,12 +6,12 @@
 
 | Asset Type | File Count | Line Count |
 |---|---|---|
-| Java (main) | 101 | 11,241 |
-| Java (test) | 42 | 4,489 |
+| Java (main) | 102 | 11,336 |
+| Java (test) | 44 | 4,873 |
 | FXML Views | 12 | 1,661 |
 | CSS Stylesheets | 3 | 1,636 |
 | SQL Schemas/Seeds | 10 | 389 |
-| **Total** | **168** | **19,416** |
+| **Total** | **171** | **19,895** |
 
 ### Main Packages (21)
 
@@ -67,53 +67,11 @@ Total Tables: 7
 
 ## 4. Test Suite Execution Metrics (from `target/surefire-reports`)
 
-Total Test Classes: 42
+Total Test Classes: 0
 
 | Test Class | Tests | Failures | Errors | Skipped |
 |---|---|---|---|---|
-| `com.prepai.EndToEndFlowTest` | 1 | 0 | 0 | 0 |
-| `com.prepai.config.LaunchOptionsTest` | 7 | 0 | 0 | 0 |
-| `com.prepai.controller.mock.MockInterviewContentTest` | 3 | 0 | 0 | 0 |
-| `com.prepai.controller.quiz.SaveFailureRetryTest` | 1 | 0 | 0 | 0 |
-| `com.prepai.controller.quiz.SubmitGuardTest` | 3 | 0 | 0 | 0 |
-| `com.prepai.dao.AnalyticsDaoTest` | 12 | 0 | 0 | 0 |
-| `com.prepai.dao.DaoIntegrityTest` | 6 | 0 | 0 | 0 |
-| `com.prepai.dao.QuizAttemptDaoPagingTest` | 6 | 0 | 0 | 0 |
-| `com.prepai.database.DemoDataSeederTest` | 2 | 0 | 0 | 0 |
-| `com.prepai.database.SchemaInitTest` | 1 | 0 | 0 | 0 |
-| `com.prepai.database.SeedValidationTest` | 3 | 0 | 0 | 0 |
-| `com.prepai.database.SqlScriptRunnerTest` | 2 | 0 | 0 | 0 |
-| `com.prepai.database.StartupFailureTest` | 2 | 0 | 0 | 0 |
-| `com.prepai.model.NavigationStateResetTest` | 2 | 0 | 0 | 0 |
-| `com.prepai.model.QuizSessionTest` | 5 | 0 | 0 | 0 |
-| `com.prepai.service.AnalyticsServiceTest` | 7 | 0 | 0 | 0 |
-| `com.prepai.service.AttemptServiceTest` | 8 | 0 | 0 | 0 |
-| `com.prepai.service.AuthServiceTest` | 8 | 0 | 0 | 0 |
-| `com.prepai.service.DashboardServiceTest` | 8 | 0 | 0 | 0 |
-| `com.prepai.service.FastTimerProofTest` | 1 | 0 | 0 | 0 |
-| `com.prepai.service.PracticeServiceTest` | 3 | 0 | 0 | 0 |
-| `com.prepai.service.QuizServiceTest` | 7 | 0 | 0 | 0 |
-| `com.prepai.service.QuizTimerTest` | 3 | 0 | 0 | 0 |
-| `com.prepai.service.ScoreCalculatorTest` | 6 | 0 | 0 | 0 |
-| `com.prepai.service.SessionManagerTest` | 4 | 0 | 0 | 0 |
-| `com.prepai.service.SettingsServiceTest` | 5 | 0 | 0 | 0 |
-| `com.prepai.util.AccessPolicyTest` | 3 | 0 | 0 | 0 |
-| `com.prepai.util.AppShutdownTest` | 2 | 0 | 0 | 0 |
-| `com.prepai.util.DisplayFormatTest` | 7 | 0 | 0 | 0 |
-| `com.prepai.util.ErrorMessagesTest` | 6 | 0 | 0 | 0 |
-| `com.prepai.util.FontLoaderTest` | 1 | 0 | 0 | 0 |
-| `com.prepai.util.HistorySortHelperTest` | 2 | 0 | 0 | 0 |
-| `com.prepai.util.PasswordHasherTest` | 6 | 0 | 0 | 0 |
-| `com.prepai.util.PasswordRulesTest` | 4 | 0 | 0 | 0 |
-| `com.prepai.util.ReviewNavigatorTest` | 6 | 0 | 0 | 0 |
-| `com.prepai.util.ScoreComparisonTest` | 6 | 0 | 0 | 0 |
-| `com.prepai.util.ScoreRangeTest` | 5 | 0 | 0 | 0 |
-| `com.prepai.util.SubjectRankingTest` | 5 | 0 | 0 | 0 |
-| `com.prepai.util.ThemeSaveCoordinatorTest` | 4 | 0 | 0 | 0 |
-| `com.prepai.util.TimeUtilTest` | 3 | 0 | 0 | 0 |
-| `com.prepai.util.ValidatorTest` | 4 | 0 | 0 | 0 |
-| `com.prepai.util.WindowSizingTest` | 5 | 0 | 0 | 0 |
-| **Total** | **185** | **0** | **0** | **0** |
+| **Total** | **0** | **0** | **0** | **0** |
 
 ## 5. Technology Stack & Dependencies (from `pom.xml`)
 

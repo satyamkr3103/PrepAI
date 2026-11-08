@@ -212,3 +212,4 @@ def generate_facts():
 
 if __name__ == "__main__":
     generate_facts()
+

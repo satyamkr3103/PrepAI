@@ -5,7 +5,7 @@ PrepAI is an offline JavaFX 21 desktop application designed for students and eng
 All user data, quiz history, and question banks are stored locally in an embedded SQLite database (`data/prepai.db`), requiring no external server connection or cloud subscription.
 
 > [!NOTE]
-> **Honest Architecture Note:** PrepAI is a standalone local desktop application built with JavaFX and SQLite. It does **not** run an onboard machine learning model or require external generative AI APIs. The "Mock Interview" module in the sidebar is an architectural roadmap placeholder that outlines how conversational interview simulations will be integrated in future phases.
+> **Honest Architecture Note:** PrepAI is a standalone local desktop application built with JavaFX and SQLite. It does **not** run artificial intelligence, machine learning or large language models. The "Mock Interview" module in the sidebar is an architectural roadmap placeholder that outlines how conversational interview simulations will be integrated in future phases.
 
 ---
 
@@ -111,7 +111,7 @@ Launches the application using the local database `data/prepai.db`. If the datab
 ```
 
 #### Demo Launch (Pre-seeded with Sample Student Data)
-Launches the application and automatically seeds a comprehensive student profile (`Alex Mercer`) with 23 past quiz attempts spanning 7 days, complete category coverage, and realistic score distributions.
+Launches the application and automatically seeds a comprehensive student profile (`Ananya Kumar`) with 23 past quiz attempts spanning 75 days, complete category coverage, and realistic score distributions.
 
 ```bash
 # Windows
@@ -127,16 +127,16 @@ Launches the application and automatically seeds a comprehensive student profile
 
 | Flag | Argument | Description |
 |---|---|---|
-| `--seed-demo` | *(none)* | Automatically populates the database with demo user `Alex Mercer` and 23 past attempts. |
+| `--seed-demo` | *(none)* | Automatically populates the database with demo user `Ananya Kumar` and 23 past attempts. |
 | `--seconds-per-question=N` | Integer (e.g. `2`) | Sets custom countdown duration per question (useful for verifying timer expiration and auto-submit behavior). |
 | `--db=<path>` | File Path | Overrides the default SQLite database path (`data/prepai.db`) with a custom file location. |
 
 ### Demo Credentials
 
 When launched with `--seed-demo`, you can sign in using:
-- **Email:** `alex.mercer@example.com`
-- **Password:** `Password123`
-- **User Name:** Alex Mercer
+- **Email:** `demo@example.com`
+- **Password:** `Demo1234`
+- **User Name:** Ananya Kumar
 
 ---
 
@@ -576,19 +576,22 @@ erDiagram
 
 - **Database File:** `data/prepai.db`
   - Created automatically on first execution in the `data/` working directory.
-  - Automatically executes `/db/schema.sql` and `/db/seed/*.sql` scripts on initialization.
-- **Log Files:** `data/logs/prepai-1.log` and `data/logs/prepai-2.log`
+  - Automatically executes `src/main/resources/db/schema.sql` and `/db/seed/*.sql` scripts on initialization.
+- **Log Files:** `~/.prepai/logs/prepai.0.log` and `~/.prepai/logs/prepai.1.log`
   - Configured via `LoggingConfig` using standard `java.util.logging.FileHandler`.
   - Rotates across two 1 MB files using a concise one-line log format.
   - Falls back to `ConsoleHandler` (stdout/stderr) if directory creation or file logging fails.
+  - Specifying a custom `--db` path does not alter the log directory location.
 
 ---
 
 ## Known Limitations
 
-1. **Single-User Local Desktop Application:** PrepAI maintains a single active session per running process. It is intended for individual student preparation on a personal workstation.
-2. **Local SQLite Persistence:** Database storage is local to the machine; there is no cloud synchronization or remote multi-tenant backend.
-3. **Mock Interview Scope:** The Mock Interview view serves as an architectural placeholder and technical roadmap screen. Conversational question evaluation and speech synthesis require external generative AI integrations, which are scheduled for future major releases.
+1. **Sign In and Create Account Always Open in Light Mode:** Initial authentication screens always render in the default Light theme; user theme preferences are loaded and applied immediately upon sign-in.
+2. **Edited Seed Rows Do Not Reach Existing Databases:** Database schema initialization and question seeding execute strictly when creating a new database file. Subsequent changes to seed files do not alter an existing SQLite database file.
+3. **Question Pool Limits Per Subject:** The question bank provides 10 EASY, 10 MEDIUM, and 10 HARD questions per subject (30 per subject, 240 total). A practice quiz targeting a single subject permits at most 10 questions for a given difficulty level.
+4. **Single-Machine Desktop App:** User accounts and progress are stored entirely on the local computer. There is no password reset mechanism, remote cloud synchronization, or profile editing capability.
+5. **No AI Feature Implemented:** PrepAI is an offline practice and analytics platform. It does not run onboard neural networks, LLMs, or generative AI APIs; the Mock Interview view is an architectural roadmap placeholder.
 
 ---
 
@@ -606,3 +609,4 @@ PrepAI uses open-source software libraries and fonts. All third-party dependenci
 | **Newsreader Font** | `Newsreader-*.ttf` | SIL Open Font License 1.1 | Display Serif Typography (Production Type) |
 | **Geist Font** | `Geist-*.ttf` | SIL Open Font License 1.1 | Modern Sans-Serif Typography (Vercel) |
 | **JetBrains Mono Font** | `JetBrainsMono-*.ttf` | Apache 2.0 / SIL OFL 1.1 | Monospace Code Typography (JetBrains) |
+

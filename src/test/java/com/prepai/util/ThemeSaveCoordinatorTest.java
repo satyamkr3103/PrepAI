@@ -91,7 +91,7 @@ public class ThemeSaveCoordinatorTest {
         ThemeSaveCoordinator coordinator = new ThemeSaveCoordinator(
                 (userId, theme) -> {
                     if (shouldFail.get()) {
-                        throw new RuntimeException("Simulated network timeout");
+                        throw new RuntimeException("Simulated database timeout");
                     }
                     lastSaved.set(theme);
                 },
@@ -111,7 +111,7 @@ public class ThemeSaveCoordinatorTest {
 
         coordinator.requestSave(1, Theme.DARK);
         assertEquals(null, lastSaved.get());
-        assertEquals("Simulated network timeout", lastError.get().getMessage());
+        assertEquals("Simulated database timeout", lastError.get().getMessage());
         assertFalse(coordinator.isSaving());
 
         shouldFail.set(false);

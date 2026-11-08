@@ -5,6 +5,8 @@ target/
 *.db-shm
 *.db-wal
 *.sqlite
+data/
+dist/
 
 .idea/
 .vscode/
