@@ -1284,3 +1284,224 @@
     -fx-background-radius: 2px;
 }
 
+.settings-scroll {
+    -fx-background-color: transparent;
+    -fx-background: -color-window-bg;
+    -fx-border-color: transparent;
+}
+
+.settings-scroll > .viewport {
+    -fx-background-color: transparent;
+}
+
+.settings-anchor-item {
+    -fx-background-color: transparent;
+    -fx-text-fill: -color-text-muted;
+    -fx-font-family: -font-mono;
+    -fx-font-size: 12px;
+    -fx-alignment: CENTER_LEFT;
+    -fx-padding: 8px 12px;
+    -fx-cursor: hand;
+    -fx-border-width: 0 0 0 2px;
+    -fx-border-color: transparent;
+}
+
+.settings-anchor-item:hover {
+    -fx-text-fill: -color-text-primary;
+    -fx-background-color: -color-card-bg;
+}
+
+.settings-anchor-item.active {
+    -fx-text-fill: -color-vermilion;
+    -fx-border-color: -color-vermilion;
+    -fx-font-weight: bold;
+    -fx-background-color: -color-card-bg;
+}
+
+.settings-section-card {
+    -fx-background-color: -color-card-bg;
+    -fx-border-color: -color-card-border;
+    -fx-border-width: 1px;
+    -fx-border-radius: 4px;
+    -fx-background-radius: 4px;
+    -fx-padding: 24px;
+}
+
+.theme-card-option {
+    -fx-background-color: -color-card-bg;
+    -fx-border-color: -color-card-border;
+    -fx-border-width: 1.5px;
+    -fx-border-radius: 6px;
+    -fx-background-radius: 6px;
+    -fx-padding: 16px;
+    -fx-cursor: hand;
+}
+
+.theme-card-option:hover {
+    -fx-border-color: -color-text-muted;
+}
+
+.theme-card-option:focused {
+    -fx-border-color: -color-vermilion;
+}
+
+.theme-card-option.selected {
+    -fx-border-color: -color-vermilion;
+    -fx-border-width: 2px;
+}
+
+.theme-thumb-box {
+    -fx-pref-width: 200px;
+    -fx-pref-height: 110px;
+    -fx-min-width: 200px;
+    -fx-min-height: 110px;
+    -fx-max-width: 200px;
+    -fx-max-height: 110px;
+    -fx-border-radius: 4px;
+    -fx-background-radius: 4px;
+    -fx-padding: 6px;
+}
+
+.preview-thumb-light {
+    -fx-background-color: -preview-light-bg;
+    -fx-border-color: -preview-light-border;
+    -fx-border-width: 1px;
+}
+
+.preview-thumb-light .preview-sidebar {
+    -fx-background-color: -preview-light-sidebar;
+    -fx-background-radius: 2px;
+}
+
+.preview-thumb-light .preview-sidebar-accent {
+    -fx-background-color: -preview-light-accent;
+    -fx-background-radius: 1px;
+}
+
+.preview-thumb-light .preview-sidebar-line {
+    -fx-background-color: -preview-light-muted;
+    -fx-background-radius: 1px;
+}
+
+.preview-thumb-light .preview-workspace {
+    -fx-background-color: -preview-light-bg;
+}
+
+.preview-thumb-light .preview-card {
+    -fx-background-color: -preview-light-card;
+    -fx-border-color: -preview-light-border;
+    -fx-border-width: 1px;
+    -fx-border-radius: 2px;
+    -fx-background-radius: 2px;
+}
+
+.preview-thumb-light .preview-line-primary {
+    -fx-background-color: -preview-light-text;
+    -fx-background-radius: 1px;
+}
+
+.preview-thumb-light .preview-line-muted {
+    -fx-background-color: -preview-light-muted;
+    -fx-background-radius: 1px;
+}
+
+.preview-thumb-dark {
+    -fx-background-color: -preview-dark-bg;
+    -fx-border-color: -preview-dark-border;
+    -fx-border-width: 1px;
+}
+
+.preview-thumb-dark .preview-sidebar {
+    -fx-background-color: -preview-dark-sidebar;
+    -fx-background-radius: 2px;
+}
+
+.preview-thumb-dark .preview-sidebar-accent {
+    -fx-background-color: -preview-dark-accent;
+    -fx-background-radius: 1px;
+}
+
+.preview-thumb-dark .preview-sidebar-line {
+    -fx-background-color: -preview-dark-muted;
+    -fx-background-radius: 1px;
+}
+
+.preview-thumb-dark .preview-workspace {
+    -fx-background-color: -preview-dark-bg;
+}
+
+.preview-thumb-dark .preview-card {
+    -fx-background-color: -preview-dark-card;
+    -fx-border-color: -preview-dark-border;
+    -fx-border-width: 1px;
+    -fx-border-radius: 2px;
+    -fx-background-radius: 2px;
+}
+
+.preview-thumb-dark .preview-line-primary {
+    -fx-background-color: -preview-dark-text;
+    -fx-background-radius: 1px;
+}
+
+.preview-thumb-dark .preview-line-muted {
+    -fx-background-color: -preview-dark-muted;
+    -fx-background-radius: 1px;
+}
+
+.btn-logout-vermilion {
+    -fx-background-color: transparent;
+    -fx-border-color: -color-vermilion;
+    -fx-border-width: 1.5px;
+    -fx-border-radius: 4px;
+    -fx-background-radius: 4px;
+    -fx-text-fill: -color-vermilion;
+    -fx-font-family: -font-mono;
+    -fx-font-size: 13px;
+    -fx-font-weight: bold;
+    -fx-padding: 8px 16px;
+    -fx-cursor: hand;
+}
+
+.btn-logout-vermilion:hover {
+    -fx-background-color: -color-vermilion;
+    -fx-text-fill: -color-vermilion-text;
+}
+
+.mock-card {
+    -fx-background-color: -color-card-bg;
+    -fx-border-color: -color-card-border;
+    -fx-border-style: dashed;
+    -fx-border-width: 1.5px;
+    -fx-border-radius: 6px;
+    -fx-background-radius: 6px;
+    -fx-padding: 16px;
+}
+
+.mock-planned-badge {
+    -fx-border-color: -color-text-muted;
+    -fx-border-width: 1px;
+    -fx-border-radius: 3px;
+    -fx-background-radius: 3px;
+    -fx-padding: 2px 6px;
+    -fx-font-family: -font-mono;
+    -fx-font-size: 10px;
+    -fx-text-fill: -color-text-muted;
+}
+
+.tag-planned-vermilion {
+    -fx-border-color: -color-vermilion;
+    -fx-border-width: 1px;
+    -fx-border-radius: 3px;
+    -fx-background-radius: 3px;
+    -fx-background-color: -color-card-bg;
+    -fx-text-fill: -color-vermilion;
+    -fx-font-family: -font-mono;
+    -fx-font-size: 11px;
+    -fx-font-weight: bold;
+    -fx-padding: 3px 8px;
+}
+
+.icon-check-vermilion {
+    -fx-fill: -color-vermilion;
+}
+

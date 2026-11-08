@@ -49,6 +49,18 @@ public class DisplayFormatTest {
     }
 
     @Test
+    public void testFullDate() {
+        ZoneId zone = ZoneOffset.UTC;
+        Clock clock = Clock.fixed(Instant.parse("2026-11-08T12:00:00Z"), zone);
+        DisplayFormat df = new DisplayFormat(clock, zone);
+
+        assertEquals("8 Nov 2026", df.fullDate("2026-11-08T10:30:00Z"));
+        assertEquals("1 Jan 2025", df.fullDate("2025-01-01T00:00:00Z"));
+        assertEquals("", df.fullDate(null));
+        assertEquals("", df.fullDate(""));
+    }
+
+    @Test
     public void testDuration() {
         assertEquals("14m 22s", DisplayFormat.duration(862));
         assertEquals("0m 0s", DisplayFormat.duration(0));

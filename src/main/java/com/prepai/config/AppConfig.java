@@ -3,8 +3,8 @@ package com.prepai.config;
 public final class AppConfig {
 
     public static final String APP_NAME = "PrepAI";
-    public static final String APP_VERSION = "1.0.0";
-    public static final String APP_SUBTITLE = "AI-Powered Interview Preparation Platform";
+    public static final String APP_VERSION = "Version 1.0";
+    public static final String APP_SUBTITLE = "Interview preparation for students and job seekers.";
 
     public static final double DEFAULT_WINDOW_WIDTH = 1440.0;
     public static final double DEFAULT_WINDOW_HEIGHT = 900.0;

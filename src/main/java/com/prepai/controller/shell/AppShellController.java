@@ -6,22 +6,21 @@ import com.prepai.controller.analytics.ProgressAnalyticsController;
 import com.prepai.controller.BaseController;
 import com.prepai.controller.attempts.PastAttemptsController;
 import com.prepai.controller.dashboard.DashboardController;
+import com.prepai.controller.mock.MockInterviewController;
 import com.prepai.controller.practice.PracticeSetupController;
 import com.prepai.controller.quiz.QuizResultsController;
 import com.prepai.controller.review.AnswerReviewController;
+import com.prepai.controller.settings.SettingsController;
 import com.prepai.model.ReviewFilter;
 import com.prepai.model.User;
 import com.prepai.util.Icons;
 import com.prepai.util.ScreenNavigator;
 import javafx.fxml.FXML;
 import javafx.fxml.FXMLLoader;
-import javafx.geometry.Insets;
-import javafx.geometry.Pos;
 import javafx.scene.Node;
 import javafx.scene.Parent;
 import javafx.scene.control.Button;
 import javafx.scene.control.Label;
-import javafx.scene.layout.HBox;
 import javafx.scene.layout.StackPane;
 import javafx.scene.layout.VBox;
 import javafx.scene.shape.SVGPath;
@@ -54,6 +53,8 @@ public class AppShellController extends BaseController {
     private AnswerReviewController currentReviewController;
     private PastAttemptsController currentPastAttemptsController;
     private ProgressAnalyticsController currentAnalyticsController;
+    private SettingsController currentSettingsController;
+    private MockInterviewController currentMockInterviewController;
 
     @Override
     public void onInit() {
@@ -132,6 +133,13 @@ public class AppShellController extends BaseController {
         if (currentAnalyticsController != null) {
             currentAnalyticsController.onDeactivate();
             currentAnalyticsController = null;
+        }
+        if (currentSettingsController != null) {
+            currentSettingsController.onDeactivate();
+            currentSettingsController = null;
+        }
+        if (currentMockInterviewController != null) {
+            currentMockInterviewController = null;
         }
     }
 
@@ -246,19 +254,29 @@ public class AppShellController extends BaseController {
 
     @FXML
     public void onMockClick() {
-        showMockPlaceholder();
+        showMockInterview();
     }
 
     @FXML
     public void onSettingsClick() {
-        showSettingsPlaceholder();
+        showSettings();
     }
 
     @FXML
-    private void onLogoutClick() {
+    public void onLogoutClick() {
+        handleLogout();
+    }
+
+    public void handleLogout() {
+        deactivateCurrentViews();
         AppContext context = appContext != null ? appContext : AppContext.getInstance();
-        if (context != null && context.getSessionManager() != null) {
-            context.getSessionManager().clear();
+        if (context != null) {
+            if (context.getSessionManager() != null) {
+                context.getSessionManager().clear();
+            }
+            if (context.getNavigationState() != null) {
+                context.getNavigationState().reset();
+            }
         }
         if (navigator != null) {
             navigator.showFullScreen(ScreenNavigator.Screen.SIGN_IN);
@@ -311,54 +329,54 @@ public class AppShellController extends BaseController {
         return currentAnalyticsController;
     }
 
-    public void showMockPlaceholder() {
+    public void showMockInterview() {
         deactivateCurrentViews();
         setActiveNav(navMock);
 
-        Node node = createPlaceholderNode(
-                "Mock Interview",
-                "AI-powered mock interviews are planned for a future release.",
-                "Voice-enabled technical and HR interview simulation."
-        );
-        setContent(node);
+        try {
+            FXMLLoader loader = new FXMLLoader(getClass().getResource("/fxml/mock/mock-interview.fxml"));
+            Parent root = loader.load();
+
+            MockInterviewController controller = loader.getController();
+            controller.setNavigator(navigator);
+            controller.setAppShellController(this);
+            controller.setAppContext(appContext != null ? appContext : AppContext.getInstance());
+            this.currentMockInterviewController = controller;
+            controller.onInit();
+
+            setContent(root);
+        } catch (IOException e) {
+            LOGGER.log(Level.SEVERE, "Failed to load mock-interview.fxml", e);
+        }
     }
 
-    public void showSettingsPlaceholder() {
+    public void showSettings() {
         deactivateCurrentViews();
         setActiveNav(navSettings);
 
-        Node node = createPlaceholderNode(
-                "Settings",
-                "Application preferences and account management will be activated in Phase 7.",
-                "Password changes, theme selection, and profile configuration."
-        );
-        setContent(node);
+        try {
+            FXMLLoader loader = new FXMLLoader(getClass().getResource("/fxml/settings/settings.fxml"));
+            Parent root = loader.load();
+
+            SettingsController controller = loader.getController();
+            controller.setNavigator(navigator);
+            controller.setAppShellController(this);
+            controller.setAppContext(appContext != null ? appContext : AppContext.getInstance());
+            this.currentSettingsController = controller;
+            controller.onInit();
+
+            setContent(root);
+        } catch (IOException e) {
+            LOGGER.log(Level.SEVERE, "Failed to load settings.fxml", e);
+        }
     }
 
-    private Node createPlaceholderNode(String title, String subtitle, String details) {
-        VBox card = new VBox();
-        card.getStyleClass().add("placeholder-card");
-        card.setSpacing(12.0);
-        card.setMaxWidth(480.0);
-        card.setAlignment(Pos.CENTER);
+    public SettingsController getCurrentSettingsController() {
+        return currentSettingsController;
+    }
 
-        Label titleLabel = new Label(title);
-        titleLabel.getStyleClass().add("headline-md");
-
-        Label subLabel = new Label(subtitle);
-        subLabel.getStyleClass().addAll("body-md", "text-muted");
-        subLabel.setWrapText(true);
-
-        Label detailLabel = new Label(details);
-        detailLabel.getStyleClass().addAll("label-mono-sm", "text-muted");
-        detailLabel.setWrapText(true);
-
-        card.getChildren().addAll(titleLabel, subLabel, detailLabel);
-
-        StackPane wrapper = new StackPane(card);
-        wrapper.setAlignment(Pos.CENTER);
-        wrapper.setPadding(new Insets(48.0));
-        return wrapper;
+    public MockInterviewController getCurrentMockInterviewController() {
+        return currentMockInterviewController;
     }
 
     private void setActiveNav(Button activeButton) {

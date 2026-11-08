@@ -97,6 +97,48 @@ public final class Messages {
     public static final String ANALYTICS_CALLOUT_COUNT = "(%d of %d answered)";
     public static final String ANALYTICS_INSUFFICIENT_DATA_CALLOUT = "Answer at least 5 questions in two subjects to see your strongest and weakest subjects.";
 
+    public static final String SETTINGS_TITLE = "Settings";
+    public static final String SETTINGS_SUBTITLE = "Your account and how PrepAI looks.";
+    public static final String SETTINGS_NAV_PROFILE = "Profile";
+    public static final String SETTINGS_NAV_APPEARANCE = "Appearance";
+    public static final String SETTINGS_NAV_ABOUT = "About";
+    public static final String SETTINGS_NAV_SESSION = "Session";
+    public static final String SETTINGS_PROFILE_NAME = "Full name";
+    public static final String SETTINGS_PROFILE_EMAIL = "Email";
+    public static final String SETTINGS_PROFILE_MEMBER_SINCE = "Member since";
+    public static final String SETTINGS_THEME_LABEL = "Theme";
+    public static final String SETTINGS_THEME_LIGHT = "Light";
+    public static final String SETTINGS_THEME_DARK = "Dark";
+    public static final String SETTINGS_THEME_HELPER = "Applies immediately and is saved to your account.";
+    public static final String SETTINGS_SAVE_ERROR = "Theme changed, but we couldn't save it.";
+    public static final String SETTINGS_ABOUT_APP_NAME = "PrepAI";
+    public static final String SETTINGS_ABOUT_TAGLINE = "Interview preparation for students and job seekers.";
+    public static final String SETTINGS_ABOUT_VERSION = "Version 1.0";
+    public static final String SETTINGS_ABOUT_TECH_STACK = "Built with Java, JavaFX and SQLite.";
+    public static final String SETTINGS_ABOUT_STORAGE = "Your quizzes and results are stored only on this computer.";
+    public static final String SETTINGS_ABOUT_AI_PLANNED = "AI features are planned for a future version.";
+    public static final String SETTINGS_LOGOUT_BUTTON = "Log out";
+    public static final String SETTINGS_LOGOUT_SUBTEXT = "You'll return to the sign-in screen.";
+    public static final String SETTINGS_LOADING = "Loading your settings…";
+    public static final String SETTINGS_LOAD_ERROR = "Could not load settings";
+
+    public static final String MOCK_TITLE = "Mock Interview";
+    public static final String MOCK_BADGE = "PLANNED — NEXT PHASE";
+    public static final String MOCK_PARAGRAPH = "A future module for rehearsing a full interview, with follow-up questions based on your answers.";
+    public static final String MOCK_CARD_TAG = "PLANNED";
+    public static final String MOCK_CAP_1 = "AI-generated technical and aptitude questions";
+    public static final String MOCK_CAP_2 = "AI evaluation of descriptive answers";
+    public static final String MOCK_CAP_3 = "Personalised feedback and improvement suggestions";
+    public static final String MOCK_CAP_4 = "AI-powered mock interviews";
+    public static final String MOCK_CAP_5 = "Follow-up questions based on your previous answers";
+    public static final String MOCK_CAP_6 = "Resume upload and analysis";
+    public static final String MOCK_CAP_7 = "Interview questions based on your resume";
+    public static final String MOCK_CAP_8 = "Question difficulty that adapts to you";
+    public static final String MOCK_CAP_9 = "Personalised study plans";
+    public static final String MOCK_CAP_10 = "Coding question evaluation";
+    public static final String MOCK_START_BUTTON = "Start interview";
+    public static final String MOCK_BUTTON_TOOLTIP = "Not available yet";
+
     private Messages() {
     }
 }

@@ -18,6 +18,8 @@ public class DisplayFormat {
             DateTimeFormatter.ofPattern("d MMM, HH:mm", Locale.ENGLISH);
     private static final DateTimeFormatter PREVIOUS_YEAR_FORMAT =
             DateTimeFormatter.ofPattern("d MMM yyyy", Locale.ENGLISH);
+    private static final DateTimeFormatter FULL_DATE_FORMAT =
+            DateTimeFormatter.ofPattern("d MMM yyyy", Locale.ENGLISH);
 
     private final Clock clock;
     private final ZoneId zoneId;
@@ -64,6 +66,19 @@ public class DisplayFormat {
             return SAME_YEAR_FORMAT.format(zdt);
         }
         return PREVIOUS_YEAR_FORMAT.format(zdt);
+    }
+
+    public String fullDate(String isoUtc) {
+        if (isoUtc == null || isoUtc.isBlank()) {
+            return "";
+        }
+        Instant instant = Instant.parse(isoUtc);
+        ZonedDateTime zdt = instant.atZone(zoneId);
+        return FULL_DATE_FORMAT.format(zdt);
+    }
+
+    public static String formatFullDate(String isoUtc) {
+        return DEFAULT_INSTANCE.fullDate(isoUtc);
     }
 
     public static String duration(int seconds) {

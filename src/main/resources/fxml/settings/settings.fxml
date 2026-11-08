@@ -1,0 +1,195 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<?import javafx.geometry.Insets?>
+<?import javafx.scene.control.Button?>
+<?import javafx.scene.control.Label?>
+<?import javafx.scene.control.ScrollPane?>
+<?import javafx.scene.layout.HBox?>
+<?import javafx.scene.layout.Region?>
+<?import javafx.scene.layout.StackPane?>
+<?import javafx.scene.layout.VBox?>
+<?import javafx.scene.shape.SVGPath?>
+
+<VBox xmlns="http://javafx.com/javafx/21" xmlns:fx="http://javafx.com/fxml/1"
+      fx:controller="com.prepai.controller.settings.SettingsController"
+      spacing="24.0" styleClass="screen-container">
+    <padding>
+        <Insets top="32.0" right="48.0" bottom="32.0" left="48.0"/>
+    </padding>
+
+    <VBox spacing="4.0">
+        <Label fx:id="titleLabel" text="Settings" styleClass="headline-lg"/>
+        <Label fx:id="subtitleLabel" text="Your account and how PrepAI looks." styleClass="label-mono-sm, text-muted"/>
+    </VBox>
+
+    <HBox spacing="36.0" VBox.vgrow="ALWAYS">
+        <VBox fx:id="anchorNavBox" spacing="4.0" prefWidth="180.0" minWidth="180.0" maxWidth="180.0">
+            <Button fx:id="navProfileBtn" text="01. PROFILE" styleClass="settings-anchor-item, active" maxWidth="Infinity" onAction="#onAnchorProfileClick"/>
+            <Button fx:id="navAppearanceBtn" text="02. APPEARANCE" styleClass="settings-anchor-item" maxWidth="Infinity" onAction="#onAnchorAppearanceClick"/>
+            <Button fx:id="navAboutBtn" text="03. ABOUT" styleClass="settings-anchor-item" maxWidth="Infinity" onAction="#onAnchorAboutClick"/>
+            <Button fx:id="navSessionBtn" text="04. SESSION" styleClass="settings-anchor-item" maxWidth="Infinity" onAction="#onAnchorSessionClick"/>
+        </VBox>
+
+        <ScrollPane fx:id="settingsScrollPane" styleClass="settings-scroll" fitToWidth="true" HBox.hgrow="ALWAYS">
+            <VBox fx:id="contentBox" spacing="32.0">
+                <padding>
+                    <Insets right="24.0" bottom="48.0"/>
+                </padding>
+
+                <VBox fx:id="loadingBox" spacing="12.0" alignment="CENTER" prefHeight="200.0" visible="false" managed="false">
+                    <Label fx:id="loadingLabel" text="Loading your settings…" styleClass="body-md, text-muted"/>
+                </VBox>
+
+                <VBox fx:id="errorBox" spacing="12.0" alignment="CENTER" prefHeight="200.0" visible="false" managed="false">
+                    <Label fx:id="errorLabel" text="Could not load settings" styleClass="body-md, text-error"/>
+                    <Button fx:id="retryLoadBtn" text="Try again" styleClass="btn-secondary" onAction="#onRetryLoadClick"/>
+                </VBox>
+
+                <VBox fx:id="sectionsBox" spacing="32.0">
+                    <VBox fx:id="profileSection" spacing="16.0">
+                        <Label fx:id="profileHeaderLabel" text="Profile" styleClass="headline-md"/>
+                        <VBox styleClass="settings-section-card" spacing="16.0">
+                            <VBox spacing="4.0">
+                                <Label fx:id="profileNameTitle" text="Full name" styleClass="label-mono-sm, text-muted"/>
+                                <Label fx:id="profileNameValue" text="—" styleClass="body-md"/>
+                            </VBox>
+                            <Region styleClass="hairline-h"/>
+                            <VBox spacing="4.0">
+                                <Label fx:id="profileEmailTitle" text="Email" styleClass="label-mono-sm, text-muted"/>
+                                <Label fx:id="profileEmailValue" text="—" styleClass="body-md"/>
+                            </VBox>
+                            <Region styleClass="hairline-h"/>
+                            <VBox spacing="4.0">
+                                <Label fx:id="profileMemberSinceTitle" text="Member since" styleClass="label-mono-sm, text-muted"/>
+                                <Label fx:id="profileMemberSinceValue" text="—" styleClass="body-md"/>
+                            </VBox>
+                        </VBox>
+                    </VBox>
+
+                    <Region styleClass="hairline-h"/>
+
+                    <VBox fx:id="appearanceSection" spacing="16.0">
+                        <Label fx:id="appearanceHeaderLabel" text="Appearance" styleClass="headline-md"/>
+                        <VBox styleClass="settings-section-card" spacing="16.0">
+                            <Label fx:id="themeLabel" text="Theme" styleClass="label-mono-sm, text-muted"/>
+
+                            <HBox fx:id="saveErrorBox" spacing="12.0" alignment="CENTER_LEFT" visible="false" managed="false" styleClass="status-banner-error">
+                                <padding>
+                                    <Insets top="8.0" right="12.0" bottom="8.0" left="12.0"/>
+                                </padding>
+                                <Label fx:id="saveErrorLabel" text="Theme changed, but we couldn't save it." styleClass="body-sm, text-error"/>
+                                <Button fx:id="retrySaveBtn" text="Try again" styleClass="btn-link" onAction="#onRetrySaveClick"/>
+                            </HBox>
+
+                            <HBox spacing="24.0">
+                                <VBox fx:id="lightCardBox" styleClass="theme-card-option" spacing="12.0" HBox.hgrow="ALWAYS" focusTraversable="true" onMouseClicked="#onLightCardClick">
+                                    <HBox alignment="CENTER_LEFT">
+                                        <Label fx:id="lightOptionLabel" text="Light" styleClass="body-md"/>
+                                        <Region HBox.hgrow="ALWAYS"/>
+                                        <SVGPath fx:id="lightCheckIcon" content="M9 16.17L4.83 12l-1.42 1.41L9 19 21 7l-1.41-1.41z" styleClass="icon-check-vermilion"/>
+                                    </HBox>
+                                    <HBox styleClass="theme-thumb-box, preview-thumb-light" spacing="4.0">
+                                        <VBox styleClass="preview-sidebar" prefWidth="36.0" minWidth="36.0" spacing="3.0">
+                                            <padding>
+                                                <Insets top="4.0" right="3.0" bottom="4.0" left="3.0"/>
+                                            </padding>
+                                            <Region styleClass="preview-sidebar-accent" prefHeight="4.0" prefWidth="12.0"/>
+                                            <Region styleClass="preview-sidebar-line" prefHeight="2.0" prefWidth="24.0"/>
+                                            <Region styleClass="preview-sidebar-line" prefHeight="2.0" prefWidth="18.0"/>
+                                            <Region styleClass="preview-sidebar-line" prefHeight="2.0" prefWidth="20.0"/>
+                                        </VBox>
+                                        <VBox styleClass="preview-workspace" HBox.hgrow="ALWAYS" spacing="4.0">
+                                            <padding>
+                                                <Insets top="4.0" right="4.0" bottom="4.0" left="4.0"/>
+                                            </padding>
+                                            <Region styleClass="preview-line-primary" prefHeight="4.0" prefWidth="50.0"/>
+                                            <Region styleClass="preview-line-muted" prefHeight="2.0" prefWidth="80.0"/>
+                                            <HBox spacing="4.0" VBox.vgrow="ALWAYS">
+                                                <VBox styleClass="preview-card" HBox.hgrow="ALWAYS" spacing="2.0">
+                                                    <padding><Insets top="3.0" right="3.0" bottom="3.0" left="3.0"/></padding>
+                                                    <Region styleClass="preview-sidebar-accent" prefHeight="3.0" prefWidth="16.0"/>
+                                                    <Region styleClass="preview-line-muted" prefHeight="2.0"/>
+                                                </VBox>
+                                                <VBox styleClass="preview-card" HBox.hgrow="ALWAYS" spacing="2.0">
+                                                    <padding><Insets top="3.0" right="3.0" bottom="3.0" left="3.0"/></padding>
+                                                    <Region styleClass="preview-sidebar-accent" prefHeight="3.0" prefWidth="16.0"/>
+                                                    <Region styleClass="preview-line-muted" prefHeight="2.0"/>
+                                                </VBox>
+                                            </HBox>
+                                        </VBox>
+                                    </HBox>
+                                </VBox>
+
+                                <VBox fx:id="darkCardBox" styleClass="theme-card-option" spacing="12.0" HBox.hgrow="ALWAYS" focusTraversable="true" onMouseClicked="#onDarkCardClick">
+                                    <HBox alignment="CENTER_LEFT">
+                                        <Label fx:id="darkOptionLabel" text="Dark" styleClass="body-md"/>
+                                        <Region HBox.hgrow="ALWAYS"/>
+                                        <SVGPath fx:id="darkCheckIcon" content="M9 16.17L4.83 12l-1.42 1.41L9 19 21 7l-1.41-1.41z" styleClass="icon-check-vermilion" visible="false"/>
+                                    </HBox>
+                                    <HBox styleClass="theme-thumb-box, preview-thumb-dark" spacing="4.0">
+                                        <VBox styleClass="preview-sidebar" prefWidth="36.0" minWidth="36.0" spacing="3.0">
+                                            <padding>
+                                                <Insets top="4.0" right="3.0" bottom="4.0" left="3.0"/>
+                                            </padding>
+                                            <Region styleClass="preview-sidebar-accent" prefHeight="4.0" prefWidth="12.0"/>
+                                            <Region styleClass="preview-sidebar-line" prefHeight="2.0" prefWidth="24.0"/>
+                                            <Region styleClass="preview-sidebar-line" prefHeight="2.0" prefWidth="18.0"/>
+                                            <Region styleClass="preview-sidebar-line" prefHeight="2.0" prefWidth="20.0"/>
+                                        </VBox>
+                                        <VBox styleClass="preview-workspace" HBox.hgrow="ALWAYS" spacing="4.0">
+                                            <padding>
+                                                <Insets top="4.0" right="4.0" bottom="4.0" left="4.0"/>
+                                            </padding>
+                                            <Region styleClass="preview-line-primary" prefHeight="4.0" prefWidth="50.0"/>
+                                            <Region styleClass="preview-line-muted" prefHeight="2.0" prefWidth="80.0"/>
+                                            <HBox spacing="4.0" VBox.vgrow="ALWAYS">
+                                                <VBox styleClass="preview-card" HBox.hgrow="ALWAYS" spacing="2.0">
+                                                    <padding><Insets top="3.0" right="3.0" bottom="3.0" left="3.0"/></padding>
+                                                    <Region styleClass="preview-sidebar-accent" prefHeight="3.0" prefWidth="16.0"/>
+                                                    <Region styleClass="preview-line-muted" prefHeight="2.0"/>
+                                                </VBox>
+                                                <VBox styleClass="preview-card" HBox.hgrow="ALWAYS" spacing="2.0">
+                                                    <padding><Insets top="3.0" right="3.0" bottom="3.0" left="3.0"/></padding>
+                                                    <Region styleClass="preview-sidebar-accent" prefHeight="3.0" prefWidth="16.0"/>
+                                                    <Region styleClass="preview-line-muted" prefHeight="2.0"/>
+                                                </VBox>
+                                            </HBox>
+                                        </VBox>
+                                    </HBox>
+                                </VBox>
+                            </HBox>
+
+                            <Label fx:id="themeHelperLabel" text="Applies immediately and is saved to your account." styleClass="body-xs, text-muted"/>
+                        </VBox>
+                    </VBox>
+
+                    <Region styleClass="hairline-h"/>
+
+                    <VBox fx:id="aboutSection" spacing="16.0">
+                        <Label fx:id="aboutHeaderLabel" text="About" styleClass="headline-md"/>
+                        <VBox styleClass="settings-section-card" spacing="12.0">
+                            <HBox alignment="CENTER_LEFT" spacing="12.0">
+                                <Label fx:id="aboutAppNameLabel" text="PrepAI" styleClass="headline-sm"/>
+                                <Label fx:id="aboutVersionLabel" text="Version 1.0" styleClass="label-mono-sm, pill-tag"/>
+                            </HBox>
+                            <Label fx:id="aboutTaglineLabel" text="Interview preparation for students and job seekers." styleClass="body-sm"/>
+                            <Label fx:id="aboutTechStackLabel" text="Built with Java, JavaFX and SQLite." styleClass="body-sm, text-muted"/>
+                            <Label fx:id="aboutStorageLabel" text="Your quizzes and results are stored only on this computer." styleClass="body-sm, text-muted"/>
+                            <Label fx:id="aboutAiPlannedLabel" text="AI features are planned for a future version." styleClass="body-sm, text-muted"/>
+                        </VBox>
+                    </VBox>
+
+                    <Region styleClass="hairline-h"/>
+
+                    <VBox fx:id="sessionSection" spacing="16.0">
+                        <Label fx:id="sessionHeaderLabel" text="Session" styleClass="headline-md"/>
+                        <VBox styleClass="settings-section-card" spacing="12.0">
+                            <Button fx:id="logoutButton" text="Log out" styleClass="btn-logout-vermilion" onAction="#onLogoutClick"/>
+                            <Label fx:id="logoutSubtextLabel" text="You'll return to the sign-in screen." styleClass="body-xs, text-muted"/>
+                        </VBox>
+                    </VBox>
+                </VBox>
+            </VBox>
+        </ScrollPane>
+    </HBox>
+</VBox>

@@ -445,46 +445,70 @@ An exhaustive audit of all 26 Stitch HTML screens (13 Light and 13 Dark) was con
 
 ### Screen 13: Mock Interview — Placeholder (`mock-interview.fxml`)
 * **Controller:** `com.prepai.controller.mock.MockInterviewController`
-* **Layout & Sizing:**
+* **Layout & Sizing (from Stitch HTML):**
   * Sidebar badge: `SOON` (JetBrains Mono 9px uppercase pill).
-  * Main Header: "Mock Interview" (Newsreader 32px), subtitle: "PLANNED — FUTURE EXPANSION" (Mono 11px uppercase vermilion).
-  * Notice Card: "A future module for practicing technical interviews with dynamic follow-ups based on your responses. This section outlines planned capabilities for upcoming academic phases."
-  * Grid of 8 Planned Feature Cards (Dashed border `-fx-border-style: dashed`, muted icons):
-    1. AI-Generated Questions (`PLANNED`)
-    2. Adaptive Answer Evaluation (`PLANNED`)
-    3. Real-Time Articulation Feedback (`PLANNED`)
-    4. Resume & Project Alignment (`PLANNED`)
-    5. Follow-Up Probing Questions (`PLANNED`)
-    6. Performance Rubric Breakdown (`PLANNED`)
-    7. Code Snippet Verification (`PLANNED`)
-    8. Personalized Study Roadmap (`PLANNED`)
-  * Action Button: Disabled button labeled `Start interview (Planned)`.
-  * Hard Rule: No fake waveforms, no microphone input, no mock interview sessions.
+  * Main Header: "Mock Interview" (Newsreader Serif 32px), tag: "PLANNED — NEXT PHASE" (Vermilion badge 10px uppercase).
+  * Editorial Paragraph: "A future module for rehearsing a full interview, with follow-up questions based on your answers." (14px serif/sans text, max-width 640px).
+  * Action Button: Disabled button labeled `Start interview` with tooltip `Not available yet`.
+  * Grid of 10 Planned Capability Cards (2 columns, dashed border `-fx-border-style: dashed; -fx-border-color: -color-hairline; -fx-border-radius: 8px;`, padding 16px):
+    1. AI-generated technical and aptitude questions (`PLANNED`)
+    2. AI evaluation of descriptive answers (`PLANNED`)
+    3. Personalised feedback and improvement suggestions (`PLANNED`)
+    4. AI-powered mock interviews (`PLANNED`)
+    5. Follow-up questions based on your previous answers (`PLANNED`)
+    6. Resume upload and analysis (`PLANNED`)
+    7. Interview questions based on your resume (`PLANNED`)
+    8. Question difficulty that adapts to you (`PLANNED`)
+    9. Personalised study plans (`PLANNED`)
+    10. Coding question evaluation (`PLANNED`)
+  * Hard Rule: No fake waveforms, no microphone input, no mock interview sessions, no fake audio transcript.
 
 ---
 
 ### Screen 14: Settings (`settings.fxml`)
 * **Controller:** `com.prepai.controller.settings.SettingsController`
-* **Layout & Sizing:**
-  * Section 1: User Profile (Read-only cards: Full Legal Name, University Email, Account Created Date).
-  * Section 2: Appearance & Theme:
-    * Radio tile selector:
-      * `Paper & Ink (Light)`: Archival study aesthetic (#FDF9F0 paper background).
-      * `Terminal Dark (Dark)`: High-density dark ink console (#0F1A15 background).
-    * Switching applies immediately via `ThemeManager.setTheme(Theme.LIGHT / Theme.DARK)` and updates the `user_preferences` SQLite table.
-  * Section 3: About Application:
-    * App Name: `PrepAI — AI-Powered Interview Preparation Platform`
-    * Version: `1.0.0`
-    * Stack Info: `Built with Java 21, JavaFX 21, SQLite JDBC, and Maven.`
-  * Section 4: Session Control:
-    * `Logout` button (Vermilion outline button). Clears `SessionManager` and returns to `sign-in.fxml`.
+* **Layout & Sizing (from Stitch HTML):**
+  * Header: Title "Settings" (Newsreader 28px serif), Subtitle "Your account and how PrepAI looks." (13px muted).
+  * Two-column split layout:
+    * Left anchor navigation (width: ~200px): `01. PROFILE`, `02. APPEARANCE`, `03. ABOUT`, `04. SESSION`. Clicking scrolls to corresponding section.
+    * Right vertical content (max-width: 720px, spacing 24px):
+  * Section 1: User Profile (`#profileSection`):
+    * Header: "Profile"
+    * Read-only rows: Full name, Email, Member since (formatted via `DisplayFormat.fullDate` as e.g. "8 Nov 2026").
+  * Section 2: Appearance & Theme (`#appearanceSection`):
+    * Header: "Appearance", label: "Theme"
+    * Miniature preview cards (Light and Dark) styled using preview tokens (`-preview-light-*` and `-preview-dark-*`) with identical hex in both theme stylesheets.
+    * Active theme card highlighted with 2px vermilion border and check icon.
+    * Helper line: "Applies immediately and is saved to your account."
+    * Full keyboard navigation (arrow keys, Enter/Space) with focus rings.
+    * Save failure message: "Theme changed, but we couldn't save it." with "Try again" button.
+  * Section 3: About Application (`#aboutSection`):
+    * Header: "About"
+    * Product name: "PrepAI"
+    * Tagline: "Interview preparation for students and job seekers."
+    * Version: "Version 1.0" (`AppConfig.VERSION`)
+    * Stack: "Built with Java, JavaFX and SQLite."
+    * Data note: "Your quizzes and results are stored only on this computer."
+    * AI note: "AI features are planned for a future version."
+  * Section 4: Session Control (`#sessionSection`):
+    * Header: "Session"
+    * "Log out" button (outlined vermilion text `.btn-logout-vermilion`).
+    * Helper note: "You'll return to the sign-in screen."
 * **Data Sources & Logic:**
-  * User Info: `SessionManager.getCurrentUser()`
-  * Theme Persistence:
+  * Profile Data: `SettingsService.load(userId)` -> `SqliteUserDao.findById`
     ```sql
-    INSERT INTO user_preferences (user_id, theme) VALUES (?, ?)
-    ON CONFLICT(user_id) DO UPDATE SET theme = excluded.theme
+    SELECT id, full_name, email, password_hash, created_at FROM users WHERE id = ?
     ```
+  * Theme Persistence: `SettingsService.saveTheme(userId, theme)` -> `SqliteUserPreferenceDao.saveTheme`
+    ```sql
+    INSERT INTO user_preferences (user_id, theme) VALUES (?, ?) ON CONFLICT(user_id) DO UPDATE SET theme = excluded.theme
+    ```
+  * Theme Retrieval: `SqliteUserPreferenceDao.getTheme`
+    ```sql
+    SELECT theme FROM user_preferences WHERE user_id = ?
+    ```
+* **Known Limitation:**
+  * Sign In and Create Account always open in Light theme. The saved theme loads after login (defaulting to Light if the user has no preference row). On logout, the current theme is preserved on the Sign In screen.
 
 ---
 

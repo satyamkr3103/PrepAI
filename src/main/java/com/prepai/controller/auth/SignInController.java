@@ -4,6 +4,7 @@ import com.prepai.config.AppContext;
 import com.prepai.controller.BaseController;
 import com.prepai.exception.AuthenticationException;
 import com.prepai.exception.ValidationException;
+import com.prepai.model.Theme;
 import com.prepai.model.User;
 import com.prepai.util.Messages;
 import com.prepai.util.ScreenNavigator;
@@ -162,10 +163,9 @@ public class SignInController extends BaseController {
             User user = loginTask.getValue();
             context.getSessionManager().setCurrentUser(user);
             try {
-                java.util.Optional<String> themePref = context.getUserPreferenceDao().getTheme(user.getId());
-                if (themePref.isPresent() && navigator != null && navigator.getMainScene() != null) {
-                    ThemeManager.Theme theme = ThemeManager.Theme.valueOf(themePref.get().toUpperCase());
-                    ThemeManager.applyTheme(navigator.getMainScene(), theme);
+                Theme userTheme = context.getSettingsService().getUserTheme(user.getId());
+                if (navigator != null && navigator.getMainScene() != null) {
+                    ThemeManager.applyTheme(navigator.getMainScene(), userTheme);
                 }
             } catch (Exception ex) {
                 LOGGER.log(Level.WARNING, "Failed to apply stored theme preference", ex);

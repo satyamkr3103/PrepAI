@@ -27,5 +27,21 @@
 
     -color-overlay-bg: rgba(10, 18, 14, 0.65);
 
+    -preview-light-bg: #F3EFE6;
+    -preview-light-card: #FFFFFF;
+    -preview-light-sidebar: #122018;
+    -preview-light-accent: #E4572E;
+    -preview-light-border: #D9D3C5;
+    -preview-light-text: #1C1C16;
+    -preview-light-muted: #8A857A;
+
+    -preview-dark-bg: #0F1A15;
+    -preview-dark-card: #15231C;
+    -preview-dark-sidebar: #0A120E;
+    -preview-dark-accent: #F26B43;
+    -preview-dark-border: #2B3C33;
+    -preview-dark-text: #F3EFE6;
+    -preview-dark-muted: #6E7D73;
+
     -fx-background-color: -color-window-bg;
 }

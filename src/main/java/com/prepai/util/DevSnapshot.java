@@ -5,10 +5,12 @@ import com.prepai.controller.BaseController;
 import com.prepai.controller.analytics.ProgressAnalyticsController;
 import com.prepai.controller.attempts.PastAttemptsController;
 import com.prepai.controller.dashboard.DashboardController;
+import com.prepai.controller.mock.MockInterviewController;
 import com.prepai.controller.practice.PracticeSetupController;
 import com.prepai.controller.quiz.ActiveQuizController;
 import com.prepai.controller.quiz.QuizResultsController;
 import com.prepai.controller.review.AnswerReviewController;
+import com.prepai.controller.settings.SettingsController;
 import com.prepai.controller.shell.AppShellController;
 import com.prepai.database.DatabaseManager;
 import com.prepai.database.DemoDataSeeder;
@@ -23,6 +25,7 @@ import com.prepai.model.QuizSession;
 import com.prepai.model.QuizSetup;
 import com.prepai.model.ReviewFilter;
 import com.prepai.model.SortDirection;
+import com.prepai.model.Theme;
 import com.prepai.model.User;
 import com.prepai.service.QuizService;
 import javafx.application.Platform;
@@ -78,6 +81,7 @@ public final class DevSnapshot {
             User cleanUser = context.getAuthService().register("New Student", "new@example.com", "Demo1234", "Demo1234");
             User firstUser = context.getAuthService().register("Single Attempt", "single@example.com", "Demo1234", "Demo1234");
             User heavyUser = context.getAuthService().register("Heavy User", "heavy@example.com", "Demo1234", "Demo1234");
+            User fixtureUser = context.getAuthService().register("Fixture Review", "fixture@example.com", "Demo1234", "Demo1234");
             Instant heavyBase = Instant.parse("2026-06-01T10:00:00Z");
             for (int i = 1; i <= 120; i++) {
                 String ts = heavyBase.plus(i * 12, ChronoUnit.HOURS).toString();
@@ -102,7 +106,7 @@ public final class DevSnapshot {
             int firstAttemptId = context.getQuizAttemptDao().saveAttempt(firstAtt, Set.of(1), firstAns);
 
             QuizAttempt notAnsAtt = new QuizAttempt(
-                    0, demoUser.getId(), Difficulty.MEDIUM, 10, 600, 480,
+                    0, fixtureUser.getId(), Difficulty.MEDIUM, 10, 600, 480,
                     6, 2, 2, 60.0, false, "2026-11-08T02:00:00Z"
             );
             List<AttemptAnswer> notAnsList = new ArrayList<>();
@@ -114,7 +118,7 @@ public final class DevSnapshot {
             int notAnsAttemptId = context.getQuizAttemptDao().saveAttempt(notAnsAtt, Set.of(1, 2), notAnsList);
 
             QuizAttempt autoAtt = new QuizAttempt(
-                    0, demoUser.getId(), Difficulty.HARD, 10, 600, 600,
+                    0, fixtureUser.getId(), Difficulty.HARD, 10, 600, 600,
                     5, 3, 2, 50.0, true, "2026-11-08T02:15:00Z"
             );
             List<AttemptAnswer> autoAnsList = new ArrayList<>();
@@ -126,7 +130,7 @@ public final class DevSnapshot {
             int autoAttemptId = context.getQuizAttemptDao().saveAttempt(autoAtt, Set.of(3), autoAnsList);
 
             QuizAttempt codeAtt = new QuizAttempt(
-                    0, demoUser.getId(), Difficulty.MEDIUM, 5, 300, 180,
+                    0, fixtureUser.getId(), Difficulty.MEDIUM, 5, 300, 180,
                     4, 1, 0, 80.0, false, "2026-11-08T02:30:00Z"
             );
             List<AttemptAnswer> codeAnsList = List.of(
@@ -143,9 +147,9 @@ public final class DevSnapshot {
                     {1280, 800}
             };
 
-            ThemeManager.Theme[] themes = {
-                    ThemeManager.Theme.LIGHT,
-                    ThemeManager.Theme.DARK
+            Theme[] themes = {
+                    Theme.LIGHT,
+                    Theme.DARK
             };
 
             String[] authScreens = {
@@ -155,7 +159,7 @@ public final class DevSnapshot {
 
             for (String screenName : authScreens) {
                 String fxmlPath = "/fxml/auth/" + screenName + ".fxml";
-                for (ThemeManager.Theme theme : themes) {
+                for (Theme theme : themes) {
                     for (int[] dim : dimensions) {
                         int width = dim[0];
                         int height = dim[1];
@@ -170,7 +174,7 @@ public final class DevSnapshot {
             };
 
             for (DashboardTarget target : dashboardTargets) {
-                for (ThemeManager.Theme theme : themes) {
+                for (Theme theme : themes) {
                     for (int[] dim : dimensions) {
                         int width = dim[0];
                         int height = dim[1];
@@ -179,7 +183,7 @@ public final class DevSnapshot {
                 }
             }
 
-            for (ThemeManager.Theme theme : themes) {
+            for (Theme theme : themes) {
                 for (int[] dim : dimensions) {
                     capturePracticeScreen(stage, context, demoUser, false, theme, dim[0], dim[1], outputDir);
                     capturePracticeScreen(stage, context, demoUser, true, theme, dim[0], dim[1], outputDir);
@@ -193,7 +197,7 @@ public final class DevSnapshot {
             };
 
             for (String variant : activeQuizVariants) {
-                for (ThemeManager.Theme theme : themes) {
+                for (Theme theme : themes) {
                     for (int[] dim : dimensions) {
                         captureActiveQuizScreen(stage, context, demoUser, variant, theme, dim[0], dim[1], outputDir);
                     }
@@ -208,24 +212,24 @@ public final class DevSnapshot {
             };
 
             for (String dialog : dialogs) {
-                for (ThemeManager.Theme theme : themes) {
+                for (Theme theme : themes) {
                     captureQuizDialog(stage, context, demoUser, dialog, theme, 1440, 900, outputDir);
                 }
             }
 
-            for (ThemeManager.Theme theme : themes) {
+            for (Theme theme : themes) {
                 captureResultsScreen(stage, context, "results-typical", demoUser, typicalAttemptId, theme, 1440, 900, outputDir);
                 captureResultsScreen(stage, context, "results-typical", demoUser, typicalAttemptId, theme, 1280, 800, outputDir);
                 captureResultsScreen(stage, context, "results-firstattempt", firstUser, firstAttemptId, theme, 1440, 900, outputDir);
-                captureResultsScreen(stage, context, "results-notanswered", demoUser, notAnsAttemptId, theme, 1440, 900, outputDir);
-                captureResultsScreen(stage, context, "results-autosubmitted", demoUser, autoAttemptId, theme, 1440, 900, outputDir);
+                captureResultsScreen(stage, context, "results-notanswered", fixtureUser, notAnsAttemptId, theme, 1440, 900, outputDir);
+                captureResultsScreen(stage, context, "results-autosubmitted", fixtureUser, autoAttemptId, theme, 1440, 900, outputDir);
 
-                captureReviewScreen(stage, context, "review-correct", demoUser, notAnsAttemptId, 1, ReviewFilter.ALL, theme, 1440, 900, outputDir);
-                captureReviewScreen(stage, context, "review-wrong", demoUser, notAnsAttemptId, 7, ReviewFilter.ALL, theme, 1440, 900, outputDir);
-                captureReviewScreen(stage, context, "review-wrong", demoUser, notAnsAttemptId, 7, ReviewFilter.ALL, theme, 1280, 800, outputDir);
-                captureReviewScreen(stage, context, "review-notanswered", demoUser, notAnsAttemptId, 9, ReviewFilter.ALL, theme, 1440, 900, outputDir);
-                captureReviewScreen(stage, context, "review-filtered-incorrect", demoUser, notAnsAttemptId, 7, ReviewFilter.INCORRECT, theme, 1440, 900, outputDir);
-                captureReviewScreen(stage, context, "review-codequestion", demoUser, codeAttemptId, 1, ReviewFilter.ALL, theme, 1440, 900, outputDir);
+                captureReviewScreen(stage, context, "review-correct", fixtureUser, notAnsAttemptId, 1, ReviewFilter.ALL, theme, 1440, 900, outputDir);
+                captureReviewScreen(stage, context, "review-wrong", fixtureUser, notAnsAttemptId, 7, ReviewFilter.ALL, theme, 1440, 900, outputDir);
+                captureReviewScreen(stage, context, "review-wrong", fixtureUser, notAnsAttemptId, 7, ReviewFilter.ALL, theme, 1280, 800, outputDir);
+                captureReviewScreen(stage, context, "review-notanswered", fixtureUser, notAnsAttemptId, 9, ReviewFilter.ALL, theme, 1440, 900, outputDir);
+                captureReviewScreen(stage, context, "review-filtered-incorrect", fixtureUser, notAnsAttemptId, 7, ReviewFilter.INCORRECT, theme, 1440, 900, outputDir);
+                captureReviewScreen(stage, context, "review-codequestion", fixtureUser, codeAttemptId, 1, ReviewFilter.ALL, theme, 1440, 900, outputDir);
 
                 capturePastAttemptsScreen(stage, context, "past-attempts-page1", demoUser,
                         new HistoryQuery(null, null, AttemptSort.DATE, SortDirection.DESC, 1, 12), theme, 1440, 900, outputDir);
@@ -245,7 +249,16 @@ public final class DevSnapshot {
                 captureAnalyticsScreen(stage, context, "analytics-oneattempt", firstUser, ScoreRange.LAST_30, theme, 1440, 900, outputDir);
                 captureAnalyticsScreen(stage, context, "analytics-heavy120-all", heavyUser, ScoreRange.ALL, theme, 1440, 900, outputDir);
                 captureAnalyticsScreen(stage, context, "analytics-typical", demoUser, ScoreRange.LAST_30, theme, 1280, 800, outputDir);
+
+                for (int[] dim : dimensions) {
+                    captureSettingsScreen(stage, context, "settings-lightselected", demoUser, Theme.LIGHT, false, theme, dim[0], dim[1], outputDir);
+                    captureSettingsScreen(stage, context, "settings-darkselected", demoUser, Theme.DARK, false, theme, dim[0], dim[1], outputDir);
+                    captureMockInterviewScreen(stage, context, "mock-interview", demoUser, theme, dim[0], dim[1], outputDir);
+                }
+                captureSettingsScreen(stage, context, "settings-saveerror", demoUser, Theme.DARK, true, theme, 1440, 900, outputDir);
             }
+
+            runLiveToggleParityCheck(stage, context, demoUser, fixtureUser, typicalAttemptId, notAnsAttemptId);
 
             LOGGER.info("DevSnapshot completed successfully. Snapshots saved to build-snapshots/");
         } catch (Exception e) {
@@ -262,7 +275,7 @@ public final class DevSnapshot {
     }
 
     private static void captureAuthScreen(Stage stage, AppContext context, String fxmlPath,
-                                          String screenName, ThemeManager.Theme theme,
+                                          String screenName, Theme theme,
                                           int width, int height, File outputDir) {
         try {
             FXMLLoader loader = new FXMLLoader(DevSnapshot.class.getResource(fxmlPath));
@@ -291,7 +304,7 @@ public final class DevSnapshot {
             WritableImage fxImage = root.snapshot(new SnapshotParameters(), null);
             BufferedImage bImage = toBufferedImage(fxImage);
 
-            String themeStr = theme == ThemeManager.Theme.LIGHT ? "light" : "dark";
+            String themeStr = theme == Theme.LIGHT ? "light" : "dark";
             String filename = String.format("%s-%s-%dx%d.png", screenName, themeStr, width, height);
             File outputFile = new File(outputDir, filename);
             ImageIO.write(bImage, "png", outputFile);
@@ -303,7 +316,7 @@ public final class DevSnapshot {
     }
 
     private static void captureDashboardScreen(Stage stage, AppContext context,
-                                               String prefix, User user, ThemeManager.Theme theme,
+                                               String prefix, User user, Theme theme,
                                                int width, int height, File outputDir) {
         try {
             context.getSessionManager().setCurrentUser(user);
@@ -337,7 +350,7 @@ public final class DevSnapshot {
             WritableImage fxImage = root.snapshot(new SnapshotParameters(), null);
             BufferedImage bImage = toBufferedImage(fxImage);
 
-            String themeStr = theme == ThemeManager.Theme.LIGHT ? "light" : "dark";
+            String themeStr = theme == Theme.LIGHT ? "light" : "dark";
             String filename = String.format("%s-%s-%dx%d.png", prefix, themeStr, width, height);
             File outputFile = new File(outputDir, filename);
             ImageIO.write(bImage, "png", outputFile);
@@ -349,7 +362,7 @@ public final class DevSnapshot {
     }
 
     private static void capturePracticeScreen(Stage stage, AppContext context, User user,
-                                              boolean preselected, ThemeManager.Theme theme,
+                                              boolean preselected, Theme theme,
                                               int width, int height, File outputDir) {
         try {
             context.getSessionManager().setCurrentUser(user);
@@ -388,7 +401,7 @@ public final class DevSnapshot {
             WritableImage fxImage = root.snapshot(new SnapshotParameters(), null);
             BufferedImage bImage = toBufferedImage(fxImage);
 
-            String themeStr = theme == ThemeManager.Theme.LIGHT ? "light" : "dark";
+            String themeStr = theme == Theme.LIGHT ? "light" : "dark";
             String prefix = preselected ? "practice-preselected" : "practice-default";
             String filename = String.format("%s-%s-%dx%d.png", prefix, themeStr, width, height);
             File outputFile = new File(outputDir, filename);
@@ -401,7 +414,7 @@ public final class DevSnapshot {
     }
 
     private static void captureActiveQuizScreen(Stage stage, AppContext context, User user,
-                                                String variant, ThemeManager.Theme theme,
+                                                String variant, Theme theme,
                                                 int width, int height, File outputDir) {
         try {
             context.getSessionManager().setCurrentUser(user);
@@ -442,7 +455,7 @@ public final class DevSnapshot {
             WritableImage fxImage = root.snapshot(new SnapshotParameters(), null);
             BufferedImage bImage = toBufferedImage(fxImage);
 
-            String themeStr = theme == ThemeManager.Theme.LIGHT ? "light" : "dark";
+            String themeStr = theme == Theme.LIGHT ? "light" : "dark";
             String filename = String.format("active-quiz-%s-%s-%dx%d.png", variant, themeStr, width, height);
             File outputFile = new File(outputDir, filename);
             ImageIO.write(bImage, "png", outputFile);
@@ -454,7 +467,7 @@ public final class DevSnapshot {
     }
 
     private static void captureQuizDialog(Stage stage, AppContext context, User user,
-                                          String dialogType, ThemeManager.Theme theme,
+                                          String dialogType, Theme theme,
                                           int width, int height, File outputDir) {
         try {
             context.getSessionManager().setCurrentUser(user);
@@ -498,7 +511,7 @@ public final class DevSnapshot {
             WritableImage fxImage = root.snapshot(new SnapshotParameters(), null);
             BufferedImage bImage = toBufferedImage(fxImage);
 
-            String themeStr = theme == ThemeManager.Theme.LIGHT ? "light" : "dark";
+            String themeStr = theme == Theme.LIGHT ? "light" : "dark";
             String filename = String.format("quiz-%s-%s-%dx%d.png", dialogType, themeStr, width, height);
             File outputFile = new File(outputDir, filename);
             ImageIO.write(bImage, "png", outputFile);
@@ -511,7 +524,7 @@ public final class DevSnapshot {
 
     private static void captureResultsScreen(Stage stage, AppContext context,
                                              String scenario, User user, int attemptId,
-                                             ThemeManager.Theme theme, int width, int height,
+                                             Theme theme, int width, int height,
                                              File outputDir) {
         try {
             context.getSessionManager().setCurrentUser(user);
@@ -546,7 +559,7 @@ public final class DevSnapshot {
             WritableImage fxImage = root.snapshot(new SnapshotParameters(), null);
             BufferedImage bImage = toBufferedImage(fxImage);
 
-            String themeStr = theme == ThemeManager.Theme.LIGHT ? "light" : "dark";
+            String themeStr = theme == Theme.LIGHT ? "light" : "dark";
             String filename = String.format("%s-%s-%dx%d.png", scenario, themeStr, width, height);
             File outputFile = new File(outputDir, filename);
             ImageIO.write(bImage, "png", outputFile);
@@ -560,7 +573,7 @@ public final class DevSnapshot {
     private static void captureReviewScreen(Stage stage, AppContext context,
                                             String scenario, User user, int attemptId,
                                             int position, ReviewFilter filter,
-                                            ThemeManager.Theme theme, int width, int height,
+                                            Theme theme, int width, int height,
                                             File outputDir) {
         try {
             context.getSessionManager().setCurrentUser(user);
@@ -595,7 +608,7 @@ public final class DevSnapshot {
             WritableImage fxImage = root.snapshot(new SnapshotParameters(), null);
             BufferedImage bImage = toBufferedImage(fxImage);
 
-            String themeStr = theme == ThemeManager.Theme.LIGHT ? "light" : "dark";
+            String themeStr = theme == Theme.LIGHT ? "light" : "dark";
             String filename = String.format("%s-%s-%dx%d.png", scenario, themeStr, width, height);
             File outputFile = new File(outputDir, filename);
             ImageIO.write(bImage, "png", outputFile);
@@ -608,7 +621,7 @@ public final class DevSnapshot {
 
     private static void capturePastAttemptsScreen(Stage stage, AppContext context,
                                                   String scenario, User user, HistoryQuery query,
-                                                  ThemeManager.Theme theme, int width, int height,
+                                                  Theme theme, int width, int height,
                                                   File outputDir) {
         try {
             context.getSessionManager().setCurrentUser(user);
@@ -643,7 +656,7 @@ public final class DevSnapshot {
             WritableImage fxImage = root.snapshot(new SnapshotParameters(), null);
             BufferedImage bImage = toBufferedImage(fxImage);
 
-            String themeStr = theme == ThemeManager.Theme.LIGHT ? "light" : "dark";
+            String themeStr = theme == Theme.LIGHT ? "light" : "dark";
             String filename = String.format("%s-%s-%dx%d.png", scenario, themeStr, width, height);
             File outputFile = new File(outputDir, filename);
             ImageIO.write(bImage, "png", outputFile);
@@ -656,7 +669,7 @@ public final class DevSnapshot {
 
     private static void captureAnalyticsScreen(Stage stage, AppContext context,
                                                String scenario, User user, ScoreRange range,
-                                               ThemeManager.Theme theme, int width, int height,
+                                               Theme theme, int width, int height,
                                                File outputDir) {
         try {
             context.getSessionManager().setCurrentUser(user);
@@ -698,7 +711,7 @@ public final class DevSnapshot {
             WritableImage fxImage = root.snapshot(new SnapshotParameters(), null);
             BufferedImage bImage = toBufferedImage(fxImage);
 
-            String themeStr = theme == ThemeManager.Theme.LIGHT ? "light" : "dark";
+            String themeStr = theme == Theme.LIGHT ? "light" : "dark";
             String filename = String.format("%s-%s-%dx%d.png", scenario, themeStr, width, height);
             File outputFile = new File(outputDir, filename);
             ImageIO.write(bImage, "png", outputFile);
@@ -707,6 +720,231 @@ public final class DevSnapshot {
         } catch (Exception e) {
             LOGGER.log(Level.SEVERE, "Error capturing analytics snapshot: " + scenario, e);
         }
+    }
+
+    private static void captureSettingsScreen(Stage stage, AppContext context,
+                                              String scenario, User user, Theme selectedTheme,
+                                              boolean showSaveError,
+                                              Theme theme, int width, int height,
+                                              File outputDir) {
+        try {
+            context.getSessionManager().setCurrentUser(user);
+            FXMLLoader loader = new FXMLLoader(DevSnapshot.class.getResource("/fxml/shell/app-shell.fxml"));
+            Parent root = loader.load();
+
+            Scene scene = new Scene(root, width, height);
+            ScreenNavigator navigator = new ScreenNavigator(scene, context);
+
+            AppShellController shell = loader.getController();
+            shell.setNavigator(navigator);
+            shell.setAppContext(context);
+            navigator.setAppShellController(shell);
+            shell.onInit();
+
+            shell.showSettings();
+            SettingsController settingsController = shell.getCurrentSettingsController();
+            if (settingsController != null) {
+                settingsController.loadSync(user.getId());
+                if (selectedTheme == Theme.DARK) {
+                    settingsController.onDarkCardClick();
+                } else {
+                    settingsController.onLightCardClick();
+                }
+                if (showSaveError) {
+                    settingsController.showSaveErrorForSnapshot();
+                }
+            }
+
+            ThemeManager.applyTheme(scene, theme);
+
+            stage.setScene(scene);
+            stage.setWidth(width);
+            stage.setHeight(height);
+            stage.show();
+
+            root.applyCss();
+            root.layout();
+
+            WritableImage fxImage = root.snapshot(new SnapshotParameters(), null);
+            BufferedImage bImage = toBufferedImage(fxImage);
+
+            String themeStr = theme == Theme.LIGHT ? "light" : "dark";
+            String filename = String.format("%s-%s-%dx%d.png", scenario, themeStr, width, height);
+            File outputFile = new File(outputDir, filename);
+            ImageIO.write(bImage, "png", outputFile);
+
+            LOGGER.info("Captured snapshot: " + filename);
+        } catch (Exception e) {
+            LOGGER.log(Level.SEVERE, "Error capturing settings snapshot: " + scenario, e);
+        }
+    }
+
+    private static void captureMockInterviewScreen(Stage stage, AppContext context,
+                                                   String scenario, User user,
+                                                   Theme theme, int width, int height,
+                                                   File outputDir) {
+        try {
+            context.getSessionManager().setCurrentUser(user);
+            FXMLLoader loader = new FXMLLoader(DevSnapshot.class.getResource("/fxml/shell/app-shell.fxml"));
+            Parent root = loader.load();
+
+            Scene scene = new Scene(root, width, height);
+            ScreenNavigator navigator = new ScreenNavigator(scene, context);
+
+            AppShellController shell = loader.getController();
+            shell.setNavigator(navigator);
+            shell.setAppContext(context);
+            navigator.setAppShellController(shell);
+            shell.onInit();
+
+            shell.showMockInterview();
+
+            ThemeManager.applyTheme(scene, theme);
+
+            stage.setScene(scene);
+            stage.setWidth(width);
+            stage.setHeight(height);
+            stage.show();
+
+            root.applyCss();
+            root.layout();
+
+            WritableImage fxImage = root.snapshot(new SnapshotParameters(), null);
+            BufferedImage bImage = toBufferedImage(fxImage);
+
+            String themeStr = theme == Theme.LIGHT ? "light" : "dark";
+            String filename = String.format("%s-%s-%dx%d.png", scenario, themeStr, width, height);
+            File outputFile = new File(outputDir, filename);
+            ImageIO.write(bImage, "png", outputFile);
+
+            LOGGER.info("Captured snapshot: " + filename);
+        } catch (Exception e) {
+            LOGGER.log(Level.SEVERE, "Error capturing mock interview snapshot: " + scenario, e);
+        }
+    }
+
+    private static void runLiveToggleParityCheck(Stage stage, AppContext context,
+                                                User demoUser, User fixtureUser,
+                                                int typicalAttemptId, int notAnsAttemptId) {
+        LOGGER.info("Starting Live-Toggle Parity Check on 6 screens...");
+        String[] screens = {
+                "Dashboard",
+                "Practice",
+                "Analytics",
+                "Past Attempts",
+                "Review",
+                "Results"
+        };
+
+        for (String screenName : screens) {
+            try {
+                BufferedImage darkFresh = renderScreenForParity(stage, context, demoUser, fixtureUser, typicalAttemptId, notAnsAttemptId, screenName, false);
+                BufferedImage darkToggled = renderScreenForParity(stage, context, demoUser, fixtureUser, typicalAttemptId, notAnsAttemptId, screenName, true);
+
+                int diffCount = 0;
+                int w = darkFresh.getWidth();
+                int h = darkFresh.getHeight();
+                for (int y = 0; y < h; y++) {
+                    for (int x = 0; x < w; x++) {
+                        if (darkFresh.getRGB(x, y) != darkToggled.getRGB(x, y)) {
+                            diffCount++;
+                        }
+                    }
+                }
+                LOGGER.info(String.format("PARITY_CHECK: %-15s -> differing pixels: %d / %d (%.2f%%)",
+                        screenName, diffCount, (w * h), (diffCount * 100.0) / (w * h)));
+            } catch (Exception e) {
+                LOGGER.log(Level.SEVERE, "Error in parity check for " + screenName, e);
+            }
+        }
+    }
+
+    private static BufferedImage renderScreenForParity(Stage stage, AppContext context,
+                                                       User demoUser, User fixtureUser,
+                                                       int typicalAttemptId, int notAnsAttemptId,
+                                                       String screenName, boolean liveToggle) throws Exception {
+        User user = "Review".equals(screenName) ? fixtureUser : demoUser;
+        context.getSessionManager().setCurrentUser(user);
+
+        FXMLLoader loader = new FXMLLoader(DevSnapshot.class.getResource("/fxml/shell/app-shell.fxml"));
+        Parent root = loader.load();
+
+        Scene scene = new Scene(root, 1440, 900);
+        ScreenNavigator navigator = new ScreenNavigator(scene, context);
+
+        AppShellController shell = loader.getController();
+        shell.setNavigator(navigator);
+        shell.setAppContext(context);
+        navigator.setAppShellController(shell);
+        shell.onInit();
+
+        switch (screenName) {
+            case "Dashboard" -> {
+                shell.showDashboard();
+                DashboardController c = shell.getCurrentDashboardController();
+                if (c != null) {
+                    c.loadDashboardDataSync(demoUser.getId());
+                }
+            }
+            case "Practice" -> {
+                context.getNavigationState().setPendingQuizSetup(null);
+                shell.showPractice();
+            }
+            case "Analytics" -> {
+                shell.showAnalytics();
+                ProgressAnalyticsController c = shell.getCurrentAnalyticsController();
+                if (c != null) {
+                    c.loadAnalyticsSync(demoUser.getId());
+                    c.onLast30Click();
+                }
+            }
+            case "Past Attempts" -> {
+                shell.showPastAttempts();
+                PastAttemptsController c = shell.getCurrentPastAttemptsController();
+                if (c != null) {
+                    c.loadHistoryDataSync(demoUser.getId(), new HistoryQuery(null, null, AttemptSort.DATE, SortDirection.DESC, 1, 12));
+                }
+            }
+            case "Review" -> {
+                shell.showReview(notAnsAttemptId, 1, ReviewFilter.ALL);
+                AnswerReviewController c = shell.getCurrentReviewController();
+                if (c != null) {
+                    c.loadReviewDataSync(fixtureUser.getId(), notAnsAttemptId, 1, ReviewFilter.ALL);
+                }
+            }
+            case "Results" -> {
+                shell.showResults(typicalAttemptId);
+                QuizResultsController c = shell.getCurrentResultsController();
+                if (c != null) {
+                    c.loadResultDataSync(demoUser.getId(), typicalAttemptId);
+                }
+            }
+        }
+
+        if (liveToggle) {
+            ThemeManager.applyTheme(scene, Theme.LIGHT);
+            stage.setScene(scene);
+            stage.setWidth(1440);
+            stage.setHeight(900);
+            stage.show();
+            root.applyCss();
+            root.layout();
+
+            ThemeManager.setTheme(scene, Theme.DARK);
+            root.applyCss();
+            root.layout();
+        } else {
+            ThemeManager.applyTheme(scene, Theme.DARK);
+            stage.setScene(scene);
+            stage.setWidth(1440);
+            stage.setHeight(900);
+            stage.show();
+            root.applyCss();
+            root.layout();
+        }
+
+        WritableImage fxImage = root.snapshot(new SnapshotParameters(), null);
+        return toBufferedImage(fxImage);
     }
 
     private static BufferedImage toBufferedImage(WritableImage fxImage) {

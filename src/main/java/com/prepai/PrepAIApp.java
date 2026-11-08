@@ -5,6 +5,7 @@ import com.prepai.config.AppContext;
 import com.prepai.config.LaunchOptions;
 import com.prepai.database.DatabaseManager;
 import com.prepai.exception.DatabaseException;
+import com.prepai.model.Theme;
 import com.prepai.util.FontLoader;
 import com.prepai.util.ScreenNavigator;
 import com.prepai.util.ThemeManager;
@@ -111,7 +112,7 @@ public class PrepAIApp extends Application {
         StackPane root = new StackPane();
         Scene scene = new Scene(root, AppConfig.DEFAULT_WINDOW_WIDTH, AppConfig.DEFAULT_WINDOW_HEIGHT);
 
-        ThemeManager.applyTheme(scene, ThemeManager.Theme.LIGHT);
+        ThemeManager.applyTheme(scene, Theme.LIGHT);
 
         navigator = new ScreenNavigator(scene);
         navigator.showFullScreen(ScreenNavigator.Screen.SIGN_IN);

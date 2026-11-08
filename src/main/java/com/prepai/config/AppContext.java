@@ -21,6 +21,7 @@ import com.prepai.service.DashboardService;
 import com.prepai.service.PracticeService;
 import com.prepai.service.QuizService;
 import com.prepai.service.SessionManager;
+import com.prepai.service.SettingsService;
 import com.prepai.util.AppExecutor;
 import com.prepai.util.PasswordHasher;
 
@@ -42,6 +43,7 @@ public class AppContext {
     private final PracticeService practiceService;
     private final AttemptService attemptService;
     private final AnalyticsService analyticsService;
+    private final SettingsService settingsService;
     private final SessionManager sessionManager;
     private final AppExecutor appExecutor;
     private final NavigationState navigationState;
@@ -66,6 +68,7 @@ public class AppContext {
         this.practiceService = new PracticeService(this.categoryDao, this.analyticsDao);
         this.attemptService = new AttemptService(this.quizAttemptDao, this.analyticsDao, this.categoryDao);
         this.analyticsService = new AnalyticsService(this.analyticsDao, this.categoryDao);
+        this.settingsService = new SettingsService(this.userDao, this.userPreferenceDao);
         this.sessionManager = new SessionManager();
         this.appExecutor = new AppExecutor();
         this.navigationState = new NavigationState();
@@ -136,6 +139,10 @@ public class AppContext {
 
     public AnalyticsService getAnalyticsService() {
         return analyticsService;
+    }
+
+    public SettingsService getSettingsService() {
+        return settingsService;
     }
 
     public SessionManager getSessionManager() {

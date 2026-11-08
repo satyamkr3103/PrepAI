@@ -52,6 +52,10 @@ public class NavigationState {
     }
 
     public void clear() {
+        reset();
+    }
+
+    public void reset() {
         this.pendingQuizSetup = null;
         this.targetAttemptId = null;
         this.lastAttemptId = null;

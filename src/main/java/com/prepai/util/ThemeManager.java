@@ -1,5 +1,6 @@
 package com.prepai.util;
 
+import com.prepai.model.Theme;
 import javafx.scene.Scene;
 
 import java.util.Objects;
@@ -8,11 +9,6 @@ import java.util.logging.Logger;
 public final class ThemeManager {
 
     private static final Logger LOGGER = Logger.getLogger(ThemeManager.class.getName());
-
-    public enum Theme {
-        LIGHT,
-        DARK
-    }
 
     private static Theme currentTheme = Theme.LIGHT;
 
@@ -44,16 +40,16 @@ public final class ThemeManager {
 
     public static void setTheme(Scene scene, Theme theme) {
         if (scene == null || scene.getRoot() == null) return;
-        currentTheme = theme;
+        currentTheme = (theme != null) ? theme : Theme.LIGHT;
 
-        if (theme == Theme.DARK) {
+        if (currentTheme == Theme.DARK) {
             if (!scene.getRoot().getStyleClass().contains("dark")) {
                 scene.getRoot().getStyleClass().add("dark");
             }
         } else {
             scene.getRoot().getStyleClass().remove("dark");
         }
-        LOGGER.info("Theme switched to: " + theme);
+        LOGGER.info("Theme switched to: " + currentTheme);
     }
 
     public static void toggleTheme(Scene scene) {
