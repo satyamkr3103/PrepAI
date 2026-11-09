@@ -480,6 +480,15 @@ public class ActiveQuizController extends BaseController {
         removeKeyboardShortcuts();
         removeWindowCloseHandler();
 
+        if (appContext != null) {
+            appContext.getAppExecutor().execute(() -> {
+                try {
+                    appContext.getQuestionDao().deleteUnreferencedAiQuestions();
+                } catch (Exception ignored) {
+                }
+            });
+        }
+
         if (isWindowClose) {
             Platform.exit();
         } else {

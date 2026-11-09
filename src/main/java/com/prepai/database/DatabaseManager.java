@@ -101,17 +101,37 @@ public class DatabaseManager {
         try (Connection conn = getConnection()) {
             conn.setAutoCommit(false);
             try {
-                executeScript(conn, "/db/schema.sql");
+                int currentVersion = 0;
+                try (Statement stmt = conn.createStatement();
+                     ResultSet rs = stmt.executeQuery("PRAGMA user_version;")) {
+                    if (rs.next()) {
+                        currentVersion = rs.getInt(1);
+                    }
+                }
 
-                int questionCount = countRows(conn, "questions");
-                if (questionCount == 0) {
-                    for (String seedFile : SEED_FILES) {
-                        executeScript(conn, seedFile);
+                if (currentVersion == 0) {
+                    executeScript(conn, "/db/schema.sql");
+
+                    int questionCount = countBankQuestions(conn);
+                    if (questionCount == 0) {
+                        for (String seedFile : SEED_FILES) {
+                            executeScript(conn, seedFile);
+                        }
+                    }
+
+                    try (Statement stmt = conn.createStatement()) {
+                        stmt.execute("PRAGMA user_version = 2;");
+                    }
+                } else if (currentVersion == 1) {
+                    try (Statement stmt = conn.createStatement()) {
+                        stmt.execute("ALTER TABLE questions ADD COLUMN source TEXT NOT NULL DEFAULT 'BANK' CHECK (source IN ('BANK', 'AI'));");
+                        stmt.execute("ALTER TABLE quiz_attempts ADD COLUMN topic TEXT NULL;");
+                        stmt.execute("PRAGMA user_version = 2;");
                     }
                 }
 
                 try (Statement stmt = conn.createStatement()) {
-                    stmt.execute("PRAGMA user_version = 1;");
+                    stmt.execute("DELETE FROM questions WHERE source = 'AI' AND id NOT IN (SELECT DISTINCT question_id FROM attempt_answers);");
                 }
 
                 conn.commit();
@@ -143,7 +163,7 @@ public class DatabaseManager {
 
     public int getQuestionCount() throws DatabaseException {
         try (Connection conn = getConnection()) {
-            return countRows(conn, "questions");
+            return countBankQuestions(conn);
         } catch (SQLException e) {
             throw new DatabaseException("Failed to count questions", e);
         }
@@ -154,6 +174,16 @@ public class DatabaseManager {
             return countRows(conn, "categories");
         } catch (SQLException e) {
             throw new DatabaseException("Failed to count categories", e);
+        }
+    }
+
+    private int countBankQuestions(Connection conn) throws SQLException {
+        try (Statement stmt = conn.createStatement();
+             ResultSet rs = stmt.executeQuery("SELECT COUNT(*) FROM questions WHERE source = 'BANK'")) {
+            if (rs.next()) {
+                return rs.getInt(1);
+            }
+            return 0;
         }
     }
 

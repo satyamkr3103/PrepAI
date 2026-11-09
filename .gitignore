@@ -26,3 +26,9 @@ Desktop.ini
 __pycache__/
 *.pyc
 build-snapshots/
+
+config/groq.properties
+groq.properties
+.env
+*.key
+

@@ -608,6 +608,7 @@ PrepAI uses open-source software libraries and fonts. All third-party dependenci
 | **JavaFX FXML** | `org.openjfx:javafx-fxml:21.0.13` | GPL v2 with Classpath Exception | FXML Layout Engine |
 | **JavaFX Graphics** | `org.openjfx:javafx-graphics:21.0.13` | GPL v2 with Classpath Exception | Scene Graph & CSS Engine |
 | **SQLite JDBC** | `org.xerial:sqlite-jdbc:3.54.1.0` | Apache License 2.0 | Embedded SQLite Database Driver |
+| **Google Gson** | `com.google.code.gson:gson:2.12.1` | Apache License 2.0 | JSON Parsing (Tree API) |
 | **JUnit Jupiter** | `org.junit.jupiter:junit-jupiter:5.14.4` | Eclipse Public License 2.0 | Automated Testing Framework |
 | **Newsreader Font** | `Newsreader-*.ttf` | SIL Open Font License 1.1 | Display Serif Typography (Production Type) |
 | **Geist Font** | `Geist-*.ttf` | SIL Open Font License 1.1 | Modern Sans-Serif Typography (Vercel) |

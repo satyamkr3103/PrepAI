@@ -22,7 +22,8 @@ CREATE TABLE IF NOT EXISTS questions (
     option_c TEXT NOT NULL,
     option_d TEXT NOT NULL,
     correct_option TEXT NOT NULL CHECK (correct_option IN ('A', 'B', 'C', 'D')),
-    explanation TEXT NOT NULL
+    explanation TEXT NOT NULL,
+    source TEXT NOT NULL DEFAULT 'BANK' CHECK (source IN ('BANK', 'AI'))
 );
 
 CREATE TABLE IF NOT EXISTS quiz_attempts (
@@ -38,6 +39,7 @@ CREATE TABLE IF NOT EXISTS quiz_attempts (
     score_percent REAL NOT NULL,
     auto_submitted INTEGER NOT NULL CHECK (auto_submitted IN (0, 1)),
     submitted_at TEXT NOT NULL,
+    topic TEXT NULL,
     CHECK (correct_count + wrong_count + unanswered_count = question_count)
 );
 

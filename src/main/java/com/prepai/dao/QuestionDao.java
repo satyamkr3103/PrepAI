@@ -13,5 +13,13 @@ public interface QuestionDao {
             throws DatabaseException;
 
     int countAvailable(Set<Integer> categoryIds, Difficulty difficulty) throws DatabaseException;
-}
 
+    default List<McqQuestion> insertAiQuestions(int subjectId, Difficulty difficulty, List<McqQuestion> questions)
+            throws DatabaseException {
+        return List.of();
+    }
+
+    default int deleteUnreferencedAiQuestions() throws DatabaseException {
+        return 0;
+    }
+}

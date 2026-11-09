@@ -48,6 +48,16 @@ public final class Messages {
     public static final String NO_QUESTIONS_IN_FILTER = "No questions in this filter.";
 
     public static final String PAST_ATTEMPTS_TITLE = "Past attempts";
+
+    public static final String AI_ERROR_NOT_CONFIGURED = "Groq API key is not configured. Add your key to config/groq.properties or set the GROQ_API_KEY environment variable.";
+    public static final String AI_ERROR_INVALID_KEY = "Your Groq API key is invalid or unauthorized. Please verify your key in config/groq.properties.";
+    public static final String AI_ERROR_MODEL_UNAVAILABLE = "The configured Groq model is unavailable. Change groq.model in config/groq.properties.";
+    public static final String AI_ERROR_RATE_LIMITED = "Groq API rate limit reached. Please wait a few moments and try again.";
+    public static final String AI_ERROR_SERVER_ERROR = "Groq server encountered an error. Please try again shortly.";
+    public static final String AI_ERROR_NETWORK = "Could not connect to Groq. Please check your internet connection.";
+    public static final String AI_ERROR_TIMEOUT = "The request to Groq timed out. Please try again.";
+    public static final String AI_ERROR_OFF_TOPIC = "The requested topic does not match the chosen subject. Please try a relevant topic.";
+    public static final String AI_ERROR_BAD_RESPONSE = "Received an invalid question response from Groq. Please try again.";
     public static final String SUMMARY_STRIP = "%d QUIZZES · AVERAGE %s · BEST %s";
     public static final String SUMMARY_STRIP_EMPTY = "0 QUIZZES · AVERAGE — · BEST —";
     public static final String ALL_SUBJECTS = "All subjects";

@@ -39,6 +39,7 @@ erDiagram
         string option_d "TEXT NOT NULL"
         string correct_option "TEXT NOT NULL ('A','B','C','D')"
         string explanation "TEXT NOT NULL"
+        string source "TEXT NOT NULL DEFAULT 'BANK' ('BANK','AI')"
     }
 
     QUIZ_ATTEMPTS {
@@ -54,6 +55,7 @@ erDiagram
         real score_percent "REAL NOT NULL (exact percentage)"
         int auto_submitted "INTEGER NOT NULL (0 or 1)"
         string submitted_at "TEXT NOT NULL (ISO-8601 UTC)"
+        string topic "TEXT NULL"
     }
 
     QUIZ_ATTEMPT_CATEGORIES {
@@ -98,6 +100,14 @@ Stores the detailed question-by-question audit trail for each attempt. If a ques
 
 ### `user_preferences`
 Key-value preferences for each user (such as active UI theme: `LIGHT` or `DARK`).
+
+## 3. Schema Versioning & Migrations (v2)
+
+- **Version 1**: Initial baseline release with static question bank.
+- **Version 2**: Adds AI question generation and topic metadata.
+  - `questions.source`: `TEXT NOT NULL DEFAULT 'BANK' CHECK (source IN ('BANK', 'AI'))` isolates bank questions from generated AI questions.
+  - `quiz_attempts.topic`: `TEXT NULL` records custom student study topics.
+  - Automatic migration: Existing v1 databases are upgraded via `ALTER TABLE` in `DatabaseManager.initialize()` inside a transaction and stamped with `PRAGMA user_version = 2`.
 
 ## 3. Performance Indexes
 

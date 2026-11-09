@@ -16,12 +16,12 @@ class SchemaInitTest {
         DatabaseManager dbManager = new DatabaseManager(dbPath);
 
         dbManager.initialize();
-        assertEquals(1, dbManager.getUserVersion());
+        assertEquals(2, dbManager.getUserVersion());
         int firstCount = dbManager.getQuestionCount();
         assertTrue(firstCount >= 240, "Initial seed should have at least 240 questions");
 
         dbManager.initialize();
-        assertEquals(1, dbManager.getUserVersion());
+        assertEquals(2, dbManager.getUserVersion());
         int secondCount = dbManager.getQuestionCount();
         assertEquals(firstCount, secondCount, "Second initialization must not duplicate records");
     }

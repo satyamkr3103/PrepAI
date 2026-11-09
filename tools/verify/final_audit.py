@@ -1,5 +1,6 @@
 import os
 import re
+import check_secrets
 
 TEXT_EXTENSIONS = ('.java', '.css', '.fxml', '.xml', '.sql', '.properties')
 
@@ -112,6 +113,9 @@ if __name__ == '__main__':
     todos = check_todo_fixme()
     all_consts, unused_consts = check_messages_constants()
     test_classes, test_count = count_tests()
+    secret_tracked = check_secrets.check_tracked_files()
+    secret_logs = check_secrets.check_git_log()
+    secret_violations = len(secret_tracked) + len(secret_logs)
     
     md_content = f"""# PrepAI Final Codebase Audit Report
 
@@ -127,6 +131,7 @@ if __name__ == '__main__':
 | **Unused Messages Constants** | 0 | {len(unused_consts)} | {'PASS' if len(unused_consts) == 0 else 'INFO'} |
 | **Total Test Classes** | — | {test_classes} | INFO |
 | **Total Automated Tests** | — | {test_count} | PASS |
+| **Secret Leaks (gsk_*)** | 0 | {secret_violations} | {'PASS' if secret_violations == 0 else 'FAIL'} |
 
 ## Details
 
@@ -153,4 +158,5 @@ if __name__ == '__main__':
     print(f"TODO/FIXME count: {len(todos)}")
     print(f"Unused Messages constants: {len(unused_consts)}")
     print(f"Test classes: {test_classes}, Test methods: {test_count}")
+    print(f"Secret pattern violations: {secret_violations}")
     print("Report written to docs/final-audit.md")

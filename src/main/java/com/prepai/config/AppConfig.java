@@ -14,6 +14,8 @@ public final class AppConfig {
     public static final int SECONDS_PER_QUESTION = 75;
     public static final int MIN_QUESTIONS = 5;
     public static final int MAX_QUESTIONS = 30;
+    public static final int AI_MIN_QUESTIONS = 5;
+    public static final int AI_MAX_QUESTIONS = 20;
     public static final int TIMER_WARNING_SECONDS = 120;
     public static final int PBKDF2_ITERATIONS = 600000;
 

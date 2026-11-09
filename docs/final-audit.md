@@ -8,10 +8,11 @@
 | **Hex Colours / Effects outside theme files** | 0 | 0 | PASS |
 | **System.out / System.err / printStackTrace** | 0 | 0 | PASS |
 | **TODO / FIXME / XXX Markers** | 0 | 0 | PASS |
-| **Total Messages Constants** | — | 125 | INFO |
+| **Total Messages Constants** | — | 134 | INFO |
 | **Unused Messages Constants** | 0 | 0 | PASS |
-| **Total Test Classes** | — | 45 | INFO |
-| **Total Automated Tests** | — | 195 | PASS |
+| **Total Test Classes** | — | 53 | INFO |
+| **Total Automated Tests** | — | 229 | PASS |
+| **Secret Leaks (gsk_*)** | 0 | 0 | PASS |
 
 ## Details
 

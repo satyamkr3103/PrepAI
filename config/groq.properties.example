@@ -1,0 +1,7 @@
+# Get your Groq API key from the developer console:
+# https://console.groq.com/keys
+# Copy this file to config/groq.properties and replace the placeholder below.
+groq.api.key=YOUR_GROQ_API_KEY_HERE
+groq.model=llama-3.3-70b-versatile
+groq.timeout.seconds=45
+

@@ -115,6 +115,7 @@ public class QuizService {
         int limit = session.getTimeLimitSeconds();
         int timeTaken = autoSubmitted ? limit : Math.min(limit, Math.max(0, elapsedSeconds));
 
+        String topic = (session.getSetup() != null) ? session.getSetup().topic() : null;
         QuizAttempt attempt = new QuizAttempt(
                 0,
                 userId,
@@ -127,7 +128,8 @@ public class QuizService {
                 score.unansweredCount(),
                 score.scorePercent(),
                 autoSubmitted,
-                submittedAtIso
+                submittedAtIso,
+                topic
         );
 
         return new AttemptSubmission(attempt, categoryIds, attemptAnswers);

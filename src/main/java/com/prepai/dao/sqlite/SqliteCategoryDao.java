@@ -51,7 +51,7 @@ public class SqliteCategoryDao implements CategoryDao {
 
     @Override
     public Map<Integer, Map<Difficulty, Integer>> questionCountsByCategoryAndDifficulty() throws DatabaseException {
-        String sql = "SELECT category_id, difficulty, COUNT(*) AS cnt FROM questions GROUP BY category_id, difficulty";
+        String sql = "SELECT category_id, difficulty, COUNT(*) AS cnt FROM questions WHERE source = 'BANK' GROUP BY category_id, difficulty";
         Map<Integer, Map<Difficulty, Integer>> result = new HashMap<>();
         try (Connection conn = databaseManager.getConnection();
              PreparedStatement ps = conn.prepareStatement(sql);

@@ -40,7 +40,7 @@ public class SqliteQuizAttemptDao implements QuizAttemptDao {
             throws DatabaseException {
         String insertAttemptSql = "INSERT INTO quiz_attempts (user_id, difficulty, question_count, "
                 + "time_limit_seconds, time_taken_seconds, correct_count, wrong_count, unanswered_count, "
-                + "score_percent, auto_submitted, submitted_at) VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?)";
+                + "score_percent, auto_submitted, submitted_at, topic) VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?)";
 
         String insertCategorySql = "INSERT INTO quiz_attempt_categories (attempt_id, category_id) VALUES (?, ?)";
 
@@ -63,6 +63,11 @@ public class SqliteQuizAttemptDao implements QuizAttemptDao {
                     ps.setDouble(9, attempt.getScorePercent());
                     ps.setInt(10, attempt.isAutoSubmitted() ? 1 : 0);
                     ps.setString(11, attempt.getSubmittedAt());
+                    if (attempt.getTopic() != null) {
+                        ps.setString(12, attempt.getTopic());
+                    } else {
+                        ps.setNull(12, java.sql.Types.VARCHAR);
+                    }
 
                     ps.executeUpdate();
                     try (ResultSet rs = ps.getGeneratedKeys()) {
@@ -121,7 +126,7 @@ public class SqliteQuizAttemptDao implements QuizAttemptDao {
     @Override
     public Optional<QuizAttempt> findById(int id) throws DatabaseException {
         String sql = "SELECT id, user_id, difficulty, question_count, time_limit_seconds, time_taken_seconds, "
-                + "correct_count, wrong_count, unanswered_count, score_percent, auto_submitted, submitted_at "
+                + "correct_count, wrong_count, unanswered_count, score_percent, auto_submitted, submitted_at, topic "
                 + "FROM quiz_attempts WHERE id = ?";
         try (Connection conn = databaseManager.getConnection();
              PreparedStatement ps = conn.prepareStatement(sql)) {
@@ -140,7 +145,8 @@ public class SqliteQuizAttemptDao implements QuizAttemptDao {
                             rs.getInt("unanswered_count"),
                             rs.getDouble("score_percent"),
                             rs.getInt("auto_submitted") == 1,
-                            rs.getString("submitted_at")
+                            rs.getString("submitted_at"),
+                            rs.getString("topic")
                     ));
                 }
             }

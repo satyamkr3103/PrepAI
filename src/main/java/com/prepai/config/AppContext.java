@@ -1,5 +1,6 @@
 package com.prepai.config;
 
+import com.prepai.ai.GroqClient;
 import com.prepai.dao.AnalyticsDao;
 import com.prepai.dao.CategoryDao;
 import com.prepai.dao.QuestionDao;
@@ -47,6 +48,9 @@ public class AppContext {
     private final SessionManager sessionManager;
     private final AppExecutor appExecutor;
     private final NavigationState navigationState;
+    private final GroqConfig groqConfig;
+    private final GroqClient groqClient;
+    private final com.prepai.service.AiQuizService aiQuizService;
 
     public AppContext() {
         this(DatabaseManager.getInstance());
@@ -72,6 +76,9 @@ public class AppContext {
         this.sessionManager = new SessionManager();
         this.appExecutor = new AppExecutor();
         this.navigationState = new NavigationState();
+        this.groqConfig = GroqConfig.load();
+        this.groqClient = new com.prepai.ai.GroqClient(this.groqConfig);
+        this.aiQuizService = new com.prepai.service.AiQuizService(this.questionDao, this.categoryDao, this.groqClient);
     }
 
     public static synchronized AppContext getInstance() {
@@ -149,6 +156,18 @@ public class AppContext {
 
     public NavigationState getNavigationState() {
         return navigationState;
+    }
+
+    public GroqConfig getGroqConfig() {
+        return groqConfig;
+    }
+
+    public com.prepai.ai.GroqClient getGroqClient() {
+        return groqClient;
+    }
+
+    public com.prepai.service.AiQuizService getAiQuizService() {
+        return aiQuizService;
     }
 
     private volatile com.prepai.service.QuizTimer activeQuizTimer;
